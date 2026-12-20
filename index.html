@@ -382,6 +382,132 @@ section{scroll-margin-top:20px}
  .intake,.offer-l,.offer-r{padding:32px 22px}.cmp{overflow-x:auto}.fgrid{grid-template-columns:1fr 1fr}
 }
 
+
+/* ===== v4: hero after = real desktop dashboard ===== */
+.ba{grid-template-columns:480px 90px 630px}
+.ba .panel{height:412px}
+.ba .mid{height:412px}
+.appwin{padding:0!important;display:flex;flex-direction:column;background:#0a0c0e!important;font-family:var(--sans)}
+.appwin .chrome{height:32px;flex-shrink:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 12px;background:#111315;border-bottom:1px solid rgba(255,255,255,.07)}
+.appwin .dots{display:flex;gap:6px}
+.appwin .dots i{width:9px;height:9px;border-radius:50%;background:#3a3d40}
+.appwin .dots i:nth-child(1){background:#ff5f57}.appwin .dots i:nth-child(2){background:#febc2e}.appwin .dots i:nth-child(3){background:#28c840}
+.appwin .url{display:flex;align-items:center;gap:6px;height:20px;padding:0 12px;border-radius:6px;background:#0a0b0c;border:1px solid rgba(255,255,255,.06);font-family:var(--mono);font-size:10px;color:#9aa0a6;min-width:190px;justify-content:center}
+.appwin .url svg{width:9px;height:9px;color:#4ade80}
+.appwin .sample{justify-self:end;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--acc);display:flex;align-items:center;gap:5px}
+.appwin .sample i{width:5px;height:5px;border-radius:50%;background:var(--acc);box-shadow:0 0 7px var(--acc)}
+.app{flex:1;display:grid;grid-template-columns:124px 1fr;min-height:0}
+.side{background:#0c0e10;border-right:1px solid rgba(255,255,255,.06);padding:12px 9px;display:flex;flex-direction:column;gap:2px}
+.side .brand{display:flex;align-items:center;gap:7px;font-weight:700;font-size:12px;letter-spacing:-.02em;padding:2px 6px 12px}
+.side .brand b{width:18px;height:18px;border-radius:5px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:10px}
+.side .grp{font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:#5f6368;padding:4px 8px 5px}
+.side .nv{display:flex;align-items:center;gap:8px;height:27px;padding:0 8px;border-radius:7px;font-size:11px;color:#9a9d98}
+.side .nv svg{width:12px;height:12px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8}
+.side .nv.on{background:rgba(34,211,238,.12);color:#e8fbfe;font-weight:600;box-shadow:inset 0 0 0 1px rgba(34,211,238,.25)}
+.side .nv.on svg{stroke:var(--acc)}
+.side .nv .bdg{margin-left:auto;font-family:var(--mono);font-size:8.5px;background:var(--acc);color:var(--acc-ink);border-radius:999px;padding:1px 5px;font-weight:600}
+.side .user{margin-top:auto;display:flex;align-items:center;gap:7px;padding:8px 6px 0;border-top:1px solid rgba(255,255,255,.06);font-size:10px;color:#b9bcb6}
+.side .user b{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#8b7cff,#22d3ee);display:block;flex-shrink:0}
+.side .user small{display:block;font-size:8.5px;color:#6f726d}
+.main{display:flex;flex-direction:column;min-width:0;background:#0a0c0e}
+.ahdr{height:40px;flex-shrink:0;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.ahdr .ttl{font-weight:600;font-size:12.5px;letter-spacing:-.01em;margin-right:auto}
+.ahdr .srch{display:flex;align-items:center;gap:6px;height:24px;width:150px;padding:0 9px;border-radius:7px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);font-size:10px;color:#6f726d}
+.ahdr .srch svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2}
+.ahdr .date{display:flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:7px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);font-size:10px;color:#c3c5be;white-space:nowrap}
+.ahdr .new{height:24px;padding:0 10px;border-radius:7px;background:var(--acc);color:var(--acc-ink);font-size:10.5px;font-weight:600;display:flex;align-items:center;white-space:nowrap}
+.abody{padding:11px 12px 12px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.k4 .kpi{padding:8px 9px 7px;border-radius:9px;background:#0f1113}
+.k4 .kpi .k{font-size:9.5px;color:#8a8d88}
+.k4 .kpi .v{font-size:17px;margin-top:2px;color:var(--fg)}
+.k4 .kpi .d{font-size:9px;margin-top:1px;white-space:nowrap}
+.k4 .kpi .d.n{color:#8a8d88}
+.split{display:grid;grid-template-columns:1fr 1.08fr;gap:8px;flex:1;min-height:0}
+.pcard{border:1px solid var(--line);border-radius:9px;background:#0f1113;padding:9px 10px;min-width:0;display:flex;flex-direction:column}
+.pcard .ph{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:600;color:#e3e5df;margin-bottom:6px;white-space:nowrap}
+.pcard .ph small{font-weight:400;font-size:9px;color:#7e807b}
+.bars{display:flex;align-items:flex-end;gap:9px;flex:1;padding-top:4px;border-bottom:1px solid rgba(255,255,255,.06);min-height:90px}
+.bars .g{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100%}
+.bars .g i{width:9px;border-radius:2px 2px 0 0;background:var(--acc);display:block}
+.bars .g i.c{background:rgba(139,124,255,.55);width:7px}
+.xl2{display:flex;justify-content:space-between;padding:0 2px;margin-top:4px;font-family:var(--mono);font-size:8px;color:#6f726d}
+.leg{display:flex;gap:9px;font-size:8.5px;color:#8a8d88}
+.leg span{display:flex;align-items:center;gap:4px}
+.leg i{width:6px;height:6px;border-radius:2px;background:var(--acc)}
+.leg i.c{background:rgba(139,124,255,.6)}
+table.jt{width:100%;border-collapse:collapse;font-size:9.5px}
+table.jt th{text-align:left;font-weight:500;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:#6f726d;padding:3px 4px 5px;border-bottom:1px solid rgba(255,255,255,.06)}
+table.jt td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.04);color:#c3c5be;white-space:nowrap}
+table.jt tr:last-child td{border-bottom:none}
+table.jt td.amt{color:#eceee8;font-variant-numeric:tabular-nums}
+.st{font-family:var(--mono);font-size:8px;letter-spacing:.05em;border-radius:999px;padding:2px 6px;text-transform:uppercase}
+.st.paid{color:#4ade80;background:rgba(74,222,128,.12)}
+.st.sched{color:#5fd0ff;background:rgba(95,208,255,.12)}
+.st.draft{color:#ffb547;background:rgba(255,181,71,.12)}
+
+/* ===== v4: what we fix = 6-card before -> after grid ===== */
+.fixgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fx{position:relative;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,#0e1011,#0b0c0d);padding:24px 24px 26px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.fx:after{content:"";position:absolute;left:24px;right:24px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,.35),transparent)}
+.fx .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fx .painp{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:#f0a58a;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.2);border-radius:999px;padding:6px 11px;white-space:nowrap}
+.fx .painp:before{content:"";width:6px;height:6px;border-radius:50%;background:#f87171;opacity:.8}
+.fx .num{font-family:var(--mono);font-size:12px;color:var(--fg-4)}
+.fx .ba2{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-4)}
+.fx .ba2 .to{color:var(--acc)}
+.fx h3{font-family:var(--display);font-weight:600;font-size:23px;line-height:1.15;letter-spacing:-.02em;margin-top:-4px}
+.fx p{color:var(--fg-3);font-size:15.5px;line-height:1.55}
+
+/* ===== v4: compact showcase grid + lightbox ===== */
+.show{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.showcard{border-radius:20px;transition:border-color .2s,transform .2s}
+.showcard:hover{border-color:rgba(34,211,238,.35);transform:translateY(-2px)}
+.showcard .shot{position:relative;display:block;width:100%;aspect-ratio:16/10;overflow:hidden;cursor:zoom-in;border:none;padding:0;background:#eef3fb;border-bottom:1px solid var(--line)}
+.showcard .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.showcard .exp{position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(7,8,8,.78);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);color:#f4f5f0;font-family:var(--mono);font-size:11px;letter-spacing:.06em;opacity:.92;transition:opacity .2s,background .2s}
+.showcard .shot:hover .exp{opacity:1;background:rgba(7,8,8,.92)}
+.smeta{display:flex;flex-direction:column;gap:0;padding:20px 22px 22px}
+.smeta .row1{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.smeta .ind{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.06);border-radius:999px;padding:5px 10px}
+.smeta .num{font-family:var(--mono);font-size:12px;color:var(--fg-4)}
+.smeta h3{font-size:22px;margin-top:14px;line-height:1.2}
+.smeta .repl{margin-top:9px;font-size:14.5px;color:var(--fg-3)}
+.smeta .repl b{color:var(--fg-2);font-weight:500}
+.lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:40px 84px;background:rgba(3,4,4,.88);backdrop-filter:blur(10px)}
+.lb.open{display:flex}
+.lb figure{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lb img{display:block;max-width:min(1280px,calc(100vw - 168px));max-height:calc(100vh - 150px);width:auto;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 100px -30px #000}
+.lb figcaption{font-size:15px;color:var(--fg-2);text-align:center}
+.lb figcaption b{color:var(--acc);font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-right:10px}
+.lb button{position:absolute;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(20,22,23,.9);color:#f4f5f0;cursor:pointer;font-family:inherit}
+.lb .close{top:20px;right:24px;width:44px;height:44px;font-size:22px}
+.lb .prev,.lb .next{top:50%;transform:translateY(-50%);width:50px;height:50px;font-size:22px}
+.lb .prev{left:20px}.lb .next{right:20px}
+.lb button:hover{border-color:rgba(34,211,238,.5);color:var(--acc)}
+.lb .cnt{position:absolute;left:28px;top:30px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--fg-3)}
+body.lbopen{overflow:hidden}
+@media (max-width:1100px){
+ .fixgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .show{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ba{grid-template-columns:minmax(0,1fr);width:100%;max-width:680px;gap:28px}
+ .ba .panel{height:412px}
+ .app{grid-template-columns:124px 1fr}
+}
+@media (max-width:720px){
+ .fixgrid,.show{grid-template-columns:1fr}
+ .lb{padding:60px 14px 20px}
+ .lb img{max-width:100%;max-height:calc(100vh - 170px)}
+ .lb .prev,.lb .next{top:auto;bottom:16px;transform:none;width:44px;height:44px}
+ .lb .prev{left:calc(50% - 54px)}.lb .next{right:calc(50% - 54px)}
+ .app{grid-template-columns:1fr}.side{display:none}
+ .ahdr .srch{display:none}
+ .split{grid-template-columns:1fr}.split .pcard:first-child{display:none}
+ .k4{grid-template-columns:repeat(2,1fr)}
+ .ba .panel{height:auto;min-height:412px}
+ .fx .painp{white-space:normal}
+}
+
 </style>
 </head>
 <body>
@@ -428,24 +554,65 @@ section{scroll-margin-top:20px}
     <div class="mid"><div class="ln"></div><div class="dot" style="left:14px;opacity:.5"></div><div class="dot" style="right:14px"></div><div class="hub"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></div></div>
     <div>
       <div class="lbl after"><span class="sl"></span>After: Custom web software you own — built in days</div>
-      <div class="panel afterp dash">
-        <div class="top"><div class="t">Operations overview</div><div class="live"><i></i>LIVE · SAMPLE DATA</div></div>
-        <div class="kpis">
-          <div class="kpi"><div class="k">Open jobs</div><div class="v">14</div><div class="d">3 scheduled today</div></div>
-          <div class="kpi"><div class="k">Invoiced this week</div><div class="v">$18,450</div><div class="d">▲ 8.2%</div></div>
-          <div class="kpi"><div class="k">Collected</div><div class="v">$15,920</div><div class="d">96.5% collected</div></div>
+      <div class="panel afterp appwin" aria-label="Custom operations web dashboard in a browser window (sample data)">
+        <div class="chrome">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>app.internal/ops</div>
+          <div class="sample"><i></i>SAMPLE DATA</div>
         </div>
-        <div class="chart">
-          <div class="ct"><span>Revenue vs. collected · weekly</span><span>Auto-updated</span></div>
-          <svg viewBox="0 0 460 110" width="100%" height="96"><defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>
-            <path d="M0 80 C40 70 60 60 100 64 S160 50 200 46 S260 52 300 38 S380 30 460 20 L460 110 L0 110Z" fill="url(#g1)"/>
-            <path d="M0 80 C40 70 60 60 100 64 S160 50 200 46 S260 52 300 38 S380 30 460 20" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
-            <path d="M0 92 C50 88 80 84 120 82 S200 76 240 72 S340 66 460 58" fill="none" stroke="#8b7cff" stroke-width="2" stroke-dasharray="5 5"/>
-          </svg>
-        </div>
-        <div class="rows3">
-          <div class="r3"><span>Job #231 · finished, invoice drafted</span><span class="pillok">AUTO</span></div>
-          <div class="r3"><span>Payment in · $2,400 · status updated</span><span class="pillok">SYNCED</span></div>
+        <div class="app">
+          <aside class="side">
+            <div class="brand"><b>O</b>Ops Hub</div>
+            <div class="grp">WORKSPACE</div>
+            <div class="nv on"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</div>
+            <div class="nv"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Jobs<span class="bdg">14</span></div>
+            <div class="nv"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Invoices</div>
+            <div class="nv"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>Crew</div>
+            <div class="nv"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</div>
+            <div class="user"><b></b><div>Ops Admin<small>Owner</small></div></div>
+          </aside>
+          <div class="main">
+            <div class="ahdr">
+              <div class="ttl">Overview</div>
+              <div class="srch"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search jobs, clients…</div>
+              <div class="date"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>This week ▾</div>
+              <div class="new">+ New Job</div>
+            </div>
+            <div class="abody">
+              <div class="k4">
+                <div class="kpi"><div class="k">Open jobs</div><div class="v">14</div><div class="d">▲ 3 scheduled today</div></div>
+                <div class="kpi"><div class="k">Invoiced</div><div class="v">$18,450</div><div class="d">▲ 8.2% vs last week</div></div>
+                <div class="kpi"><div class="k">Collected</div><div class="v">$15,920</div><div class="d">96.5% collected</div></div>
+                <div class="kpi"><div class="k">Margin</div><div class="v">41.8%</div><div class="d">▲ 2.1 pts</div></div>
+              </div>
+              <div class="split">
+                <div class="pcard">
+                  <div class="ph"><span>Revenue vs. crew cost</span><span class="leg"><span><i></i>Revenue</span><span><i class="c"></i>Cost</span></span></div>
+                  <div class="bars">
+                    <div class="g"><i style="height:52%"></i><i class="c" style="height:31%"></i></div>
+                    <div class="g"><i style="height:70%"></i><i class="c" style="height:36%"></i></div>
+                    <div class="g"><i style="height:60%"></i><i class="c" style="height:34%"></i></div>
+                    <div class="g"><i style="height:86%"></i><i class="c" style="height:42%"></i></div>
+                    <div class="g"><i style="height:74%"></i><i class="c" style="height:40%"></i></div>
+                    <div class="g"><i style="height:48%"></i><i class="c" style="height:26%"></i></div>
+                    <div class="g"><i style="height:30%"></i><i class="c" style="height:16%"></i></div>
+                  </div>
+                  <div class="xl2"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                </div>
+                <div class="pcard">
+                  <div class="ph"><span>Live jobs &amp; invoices</span><small>Auto-synced</small></div>
+                  <table class="jt">
+                    <tr><th>Job</th><th>Client</th><th>Amount</th><th>Status</th></tr>
+                    <tr><td>#231</td><td>Klang install</td><td class="amt">$1,820</td><td><span class="st paid">Paid</span></td></tr>
+                    <tr><td>#232</td><td>Harbour audit</td><td class="amt">$3,100</td><td><span class="st sched">Scheduled</span></td></tr>
+                    <tr><td>#233</td><td>Lumen Studio</td><td class="amt">$2,450</td><td><span class="st draft">Drafted</span></td></tr>
+                    <tr><td>#234</td><td>Orchid Cafe</td><td class="amt">$980</td><td><span class="st paid">Paid</span></td></tr>
+                    <tr><td>#235</td><td>Cedar Yoga</td><td class="amt">$1,260</td><td><span class="st sched">Scheduled</span></td></tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -455,48 +622,45 @@ section{scroll-margin-top:20px}
 <section id="fix"><div class="wrap">
   <div class="head">
     <div><div class="eyebrow"><span class="sl"></span>What we fix</div><h2>Running the business<br><span class="dim">out of spreadsheets?</span></h2></div>
-    <p class="lead">Five spreadsheet problems owners describe to us all the time, and the custom web software we build to replace them.</p>
+    <p class="lead">Six spreadsheet problems owners describe to us all the time, and the custom web software we build to replace each one.</p>
   </div>
-  <div class="fix">
-    <div class="pains">
-      <div class="pain on"><span class="n">01</span><span class="q">“Our numbers live in five different spreadsheets.”</span></div>
-      <div class="pain"><span class="n">02</span><span class="q">“The team retypes the same data every day.”</span></div>
-      <div class="pain"><span class="n">03</span><span class="q">“Every Monday starts with another CSV export.”</span></div>
-      <div class="pain"><span class="n">04</span><span class="q">“Formulas break and nobody knows which version is newest.”</span></div>
-      <div class="pain"><span class="n">05</span><span class="q">“We're paying per seat for software that doesn't fit.”</span></div>
-    </div>
-    <div class="fixpanel">
-      <div class="fixvis">
-        <div class="sheet">
-          <div class="fname">master_numbers_v3_USE_THIS.xlsx · 4 tabs</div>
-          <table class="xl">
-            <tr><td class="h"></td><td class="h">A</td><td class="h">B</td><td class="h">C</td><td class="h">D</td></tr>
-            <tr><td class="h">1</td><td>Klang install</td><td class="q">tbc?</td><td>$1,820</td><td class="warn">follow up</td></tr>
-            <tr><td class="h">2</td><td>Harbour audit</td><td>wip</td><td class="bad">#VALUE!</td><td></td></tr>
-            <tr><td class="h">3</td><td>Lumen Studio</td><td class="q">done maybe</td><td>$3,100</td><td class="warn">invoiced?</td></tr>
-            <tr><td class="h">4</td><td>T. Wong</td><td></td><td>540</td><td>ask Mei</td></tr>
-            <tr><td class="h">5</td><td>Orchid Cafe</td><td class="q">dup row?</td><td>$2,450</td><td></td></tr>
-            <tr><td class="h">6</td><td>Cedar Yoga</td><td>??</td><td class="bad">#VALUE!</td><td class="warn">remind</td></tr>
-            <tr><td class="h">7</td><td colspan="4">4 tabs · updated by ??? · 3 broken links</td></tr>
-          </table>
-        </div>
-        <div class="scan"></div>
-        <div class="clean">
-          <div class="t">Live dashboard <span>SYNCED</span></div>
-          <div class="mini2">
-            <div class="kpi"><div class="k">Open jobs</div><div class="v">14</div><div class="d">▲ 3 today</div></div>
-            <div class="kpi"><div class="k">Invoiced</div><div class="v">$18,450</div><div class="d">▲ 8.2%</div></div>
-            <div class="kpi"><div class="k">Collected</div><div class="v">$15,920</div><div class="d">96.5%</div></div>
-            <div class="kpi"><div class="k">Crew use</div><div class="v">91%</div><div class="d">▲ 6 pts</div></div>
-          </div>
-        </div>
-        <div class="toast"><i>✓</i>Weekly report generated and sent. No copy-paste.</div>
-      </div>
-      <div class="fixdesc">
-        <div><div class="k">SPREADSHEET → SOFTWARE</div><h3>Every number in one live screen.</h3><p>We turn your sheets, CSV exports and manual ops trackers into one custom web dashboard, shaped around how your team already works.</p></div>
-        <ul><li>Live KPIs instead of weekly copy-paste</li><li>Clean views for owners and staff</li><li>Reports that update on their own</li><li>Your existing data cleaned up and migrated</li></ul>
-      </div>
-    </div>
+  <div class="fixgrid">
+    <article class="fx">
+      <div class="top"><span class="painp">5 tabs, 3 “FINAL” files</span><span class="num">01</span></div>
+      <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
+      <h3>One live database for every number</h3>
+      <p>Your tabs, copies and exports get merged into a single database, so everyone works from the same up-to-date record.</p>
+    </article>
+    <article class="fx">
+      <div class="top"><span class="painp">Monday CSV copy-paste</span><span class="num">02</span></div>
+      <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
+      <h3>Reports that build themselves</h3>
+      <p>Weekly reports generate straight from live data and land in your inbox. No exporting, pasting or reformatting.</p>
+    </article>
+    <article class="fx">
+      <div class="top"><span class="painp">Broken formulas &amp; #VALUE!</span><span class="num">03</span></div>
+      <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
+      <h3>Validated fields, reliable totals</h3>
+      <p>Totals, margins and statuses are calculated by the software with input checks, so a stray edit can’t break a formula.</p>
+    </article>
+    <article class="fx">
+      <div class="top"><span class="painp">WhatsApp status chasing</span><span class="num">04</span></div>
+      <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
+      <h3>Live job and payment status</h3>
+      <p>Jobs, invoices and payments update in real time, so nobody has to message around asking where things stand.</p>
+    </article>
+    <article class="fx">
+      <div class="top"><span class="painp">Everyone edits everything</span><span class="num">05</span></div>
+      <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
+      <h3>Role-based permissions</h3>
+      <p>Owners, staff and crew each see and edit only what they should, with a change history showing who changed what.</p>
+    </article>
+    <article class="fx">
+      <div class="top"><span class="painp">Zero live margin view</span><span class="num">06</span></div>
+      <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
+      <h3>Real-time margin dashboard</h3>
+      <p>Revenue, costs and margin per job update as work happens, so you see profit today instead of at month-end.</p>
+    </article>
   </div>
 </div></section>
 
@@ -508,69 +672,51 @@ section{scroll-margin-top:20px}
   <div class="note"><span class="sl"></span><div><b>About these builds:</b> concept builds that show the kind of custom web software we deliver, filled with sample data and generic business names. None of the figures are client results.</div></div>
   <div class="show">
     <article class="showcard">
-      <a class="shot" href="assets/home-services-dispatch.webp" target="_blank" rel="noopener"><img src="assets/home-services-dispatch.webp" width="2000" height="1125" loading="eager" decoding="async" alt="Home Services web dashboard showcase: Dispatch board for crews, jobs and margins."></a>
+      <button type="button" class="shot" data-lb="0" aria-label="Expand Home Services showcase"><img src="assets/home-services-dispatch.webp" width="2000" height="1125" loading="eager" decoding="async" alt="Home Services web dashboard showcase: Dispatch board for crews, jobs and margins."><span class="exp">Expand ↗</span></button>
       <div class="smeta">
-        <div class="stext">
-          <div class="cat">01 · Home Services</div>
-          <h3>Dispatch board for crews, jobs and margins.</h3>
-          <p>Built for a home services business to see crew margins, weekly revenue vs. crew cost, and today's jobs on one live dispatch board.</p>
-        </div>
-        <div class="stags"><span>Crew margins &amp; weekly revenue</span><span>Jobs &amp; dispatch board</span><span>Replaces a 6-tab ops spreadsheet</span></div>
+        <div class="row1"><span class="ind">Home Services</span><span class="num">01 / 06</span></div>
+        <h3>Dispatch board for crews, jobs and margins.</h3>
+        <p class="repl"><b>Replaced:</b> a 6-tab ops spreadsheet</p>
       </div>
     </article>
     <article class="showcard">
-      <a class="shot" href="assets/ecommerce-profit.webp" target="_blank" rel="noopener"><img src="assets/ecommerce-profit.webp" width="2000" height="1125" loading="eager" decoding="async" alt="E-Commerce web dashboard showcase: True net profit after every cost."></a>
+      <button type="button" class="shot" data-lb="1" aria-label="Expand E-Commerce showcase"><img src="assets/ecommerce-profit.webp" width="2000" height="1125" loading="eager" decoding="async" alt="E-Commerce web dashboard showcase: True net profit after every cost."><span class="exp">Expand ↗</span></button>
       <div class="smeta">
-        <div class="stext">
-          <div class="cat">02 · E-Commerce</div>
-          <h3>True net profit after every cost.</h3>
-          <p>Built for an e-commerce business to see true net profit after COGS, fees and ad spend, plus SKU margins and blended ROAS in one place.</p>
-        </div>
-        <div class="stags"><span>Net profit, margin &amp; ROAS</span><span>Top SKU profitability</span><span>Store + ad spend in one view</span></div>
+        <div class="row1"><span class="ind">E-Commerce</span><span class="num">02 / 06</span></div>
+        <h3>True net profit after every cost.</h3>
+        <p class="repl"><b>Replaced:</b> manual profit and ad spend sheets</p>
       </div>
     </article>
     <article class="showcard">
-      <a class="shot" href="assets/clinic-operations.webp" target="_blank" rel="noopener"><img src="assets/clinic-operations.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="Clinic Ops web dashboard showcase: Chair utilization and daily revenue by location."></a>
+      <button type="button" class="shot" data-lb="2" aria-label="Expand Clinic Ops showcase"><img src="assets/clinic-operations.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="Clinic Ops web dashboard showcase: Chair utilization and daily revenue by location."><span class="exp">Expand ↗</span></button>
       <div class="smeta">
-        <div class="stext">
-          <div class="cat">03 · Clinic Ops</div>
-          <h3>Chair utilization and daily revenue by location.</h3>
-          <p>Built for a clinic group to track chair utilization, a live room and chair schedule, and daily revenue across all 3 clinics.</p>
-        </div>
-        <div class="stags"><span>Live room &amp; chair schedule</span><span>Daily revenue by location</span><span>Appointments &amp; check-ins</span></div>
+        <div class="row1"><span class="ind">Clinic Ops</span><span class="num">03 / 06</span></div>
+        <h3>Chair utilization and daily revenue by location.</h3>
+        <p class="repl"><b>Replaced:</b> paper schedules and daily tally sheets</p>
       </div>
     </article>
     <article class="showcard">
-      <a class="shot" href="assets/logistics-warehouse.webp" target="_blank" rel="noopener"><img src="assets/logistics-warehouse.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="Logistics &amp; Warehouse web dashboard showcase: Stock across every warehouse, plus incoming shipments."></a>
+      <button type="button" class="shot" data-lb="3" aria-label="Expand Logistics &amp; Warehouse showcase"><img src="assets/logistics-warehouse.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="Logistics &amp; Warehouse web dashboard showcase: Stock across every warehouse, plus incoming shipments."><span class="exp">Expand ↗</span></button>
       <div class="smeta">
-        <div class="stext">
-          <div class="cat">04 · Logistics &amp; Warehouse</div>
-          <h3>Stock across every warehouse, plus incoming shipments.</h3>
-          <p>Built for a logistics business to see stock across all 4 warehouses, catch low-stock SKUs early, and track every incoming shipment.</p>
-        </div>
-        <div class="stags"><span>Capacity &amp; stock vs. reorder point</span><span>Low-stock alerts</span><span>Incoming shipments &amp; restock queue</span></div>
+        <div class="row1"><span class="ind">Logistics &amp; Warehouse</span><span class="num">04 / 06</span></div>
+        <h3>Stock across every warehouse, plus incoming shipments.</h3>
+        <p class="repl"><b>Replaced:</b> separate stock sheets per warehouse</p>
       </div>
     </article>
     <article class="showcard">
-      <a class="shot" href="assets/property-management.webp" target="_blank" rel="noopener"><img src="assets/property-management.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="Property Management web dashboard showcase: Rent roll, leases and work orders across the portfolio."></a>
+      <button type="button" class="shot" data-lb="4" aria-label="Expand Property Management showcase"><img src="assets/property-management.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="Property Management web dashboard showcase: Rent roll, leases and work orders across the portfolio."><span class="exp">Expand ↗</span></button>
       <div class="smeta">
-        <div class="stext">
-          <div class="cat">05 · Property Management</div>
-          <h3>Rent roll, leases and work orders across the portfolio.</h3>
-          <p>Built for a property management business to track rent collected vs. target, expiring leases, and open work orders across all 18 properties.</p>
-        </div>
-        <div class="stags"><span>Occupancy &amp; rent collected</span><span>Lease expiry tracker</span><span>Maintenance priority queue</span></div>
+        <div class="row1"><span class="ind">Property Management</span><span class="num">05 / 06</span></div>
+        <h3>Rent roll, leases and work orders across the portfolio.</h3>
+        <p class="repl"><b>Replaced:</b> a rent roll spreadsheet and email threads</p>
       </div>
     </article>
     <article class="showcard">
-      <a class="shot" href="assets/auto-fleet-rental.webp" target="_blank" rel="noopener"><img src="assets/auto-fleet-rental.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="Auto Fleet web dashboard showcase: Fleet availability, returns and service schedules."></a>
+      <button type="button" class="shot" data-lb="5" aria-label="Expand Auto Fleet showcase"><img src="assets/auto-fleet-rental.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="Auto Fleet web dashboard showcase: Fleet availability, returns and service schedules."><span class="exp">Expand ↗</span></button>
       <div class="smeta">
-        <div class="stext">
-          <div class="cat">06 · Auto Fleet</div>
-          <h3>Fleet availability, returns and service schedules.</h3>
-          <p>Built for a car rental business to track fleet availability, daily rates, returns, and service schedules across all 28 vehicles.</p>
-        </div>
-        <div class="stags"><span>Fleet status &amp; utilization</span><span>Pickups &amp; returns today</span><span>Weekly revenue</span></div>
+        <div class="row1"><span class="ind">Auto Fleet</span><span class="num">06 / 06</span></div>
+        <h3>Fleet availability, returns and service schedules.</h3>
+        <p class="repl"><b>Replaced:</b> a shared fleet booking spreadsheet</p>
       </div>
     </article>
   </div>
@@ -740,5 +886,37 @@ section{scroll-margin-top:20px}
 })();
 </script>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Showcase preview" aria-hidden="true">
+  <span class="cnt" id="lbCnt">01 / 06</span>
+  <button type="button" class="close" id="lbClose" aria-label="Close">×</button>
+  <button type="button" class="prev" id="lbPrev" aria-label="Previous showcase">‹</button>
+  <button type="button" class="next" id="lbNext" aria-label="Next showcase">›</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</div>
+
+<script>
+(function(){
+  var items=Array.prototype.map.call(document.querySelectorAll('.showcard .shot'),function(b){
+    var c=b.closest('.showcard');
+    return {src:b.querySelector('img').getAttribute('src'),alt:b.querySelector('img').alt,ind:c.querySelector('.ind').textContent,title:c.querySelector('h3').textContent,btn:b};
+  });
+  var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),cnt=document.getElementById('lbCnt'),cur=0,last=null;
+  function pad(n){return (n<10?'0':'')+n;}
+  function show(i){cur=(i+items.length)%items.length;var it=items[cur];img.src=it.src;img.alt=it.alt;cap.innerHTML='<b>'+it.ind+'</b>'+it.title;cnt.textContent=pad(cur+1)+' / '+pad(items.length);}
+  function open(i){last=document.activeElement;show(i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.classList.add('lbopen');document.getElementById('lbClose').focus();}
+  function close(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.classList.remove('lbopen');if(last&&last.focus)last.focus();}
+  items.forEach(function(it,i){it.btn.addEventListener('click',function(){open(i);});});
+  document.getElementById('lbClose').addEventListener('click',close);
+  document.getElementById('lbPrev').addEventListener('click',function(e){e.stopPropagation();show(cur-1);});
+  document.getElementById('lbNext').addEventListener('click',function(e){e.stopPropagation();show(cur+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.tagName==='FIGURE')close();});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowLeft')show(cur-1);
+    else if(e.key==='ArrowRight')show(cur+1);
+  });
+})();
+</script>
 </body>
 </html>
