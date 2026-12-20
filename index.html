@@ -486,7 +486,6 @@ table.jt td.amt{color:#eceee8;font-variant-numeric:tabular-nums}
 .lb .prev{left:20px}.lb .next{right:20px}
 .lb button:hover{border-color:rgba(34,211,238,.5);color:var(--acc)}
 .lb .cnt{position:absolute;left:28px;top:30px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--fg-3)}
-body.lbopen{overflow:hidden}
 @media (max-width:1100px){
  .fixgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .show{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -749,6 +748,274 @@ footer{background:transparent}
 /* showcase: soft ambient backdrop glow + crisp rim */
 .showcard{border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 70px -30px rgba(0,0,0,.85),0 0 0 1px rgba(148,190,255,.04),0 0 70px -18px rgba(59,130,246,.38),0 0 120px -40px rgba(34,211,238,.30)}
 .showcard:hover{border-color:rgba(34,211,238,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 34px 80px -30px rgba(0,0,0,.85),0 0 80px -16px rgba(34,211,238,.48)}
+
+/* ===== v7: neutral studio palette, white hero sheets, showcase details, footer ===== */
+:root{
+ --bg:#0b0b0d;--surface:#131417;--surface-2:#17181d;--surface-3:#1c1d23;--line:rgba(255,255,255,.08);--line-2:#2a2b31;
+ --fg:#f4f4f5;--fg-2:#d4d4d8;--fg-3:#a1a1aa;--fg-4:#8b8b94;
+ --acc:#e4e4e7;--acc-soft:#f4f4f5;--acc-ink:#0b0b0d;
+}
+html,body{background:var(--bg)!important}
+body{background:var(--bg)!important;color:var(--fg)}
+section{overflow:visible!important}
+#fix:before,#work:before,#pricing:before,#intake:before,#how:before,#why:before,#faq:before,.hero:after{display:none!important;content:none!important}
+.hero{background:none!important}
+::selection{background:rgba(255,255,255,.18);color:#fff}
+
+/* rhythm + hairlines */
+section[id]{padding-top:112px;padding-bottom:112px;border-top:1px solid rgba(255,255,255,.07)}
+.hero{padding-top:88px}
+
+/* typography */
+h1,h2,h3{color:#fafafa}
+h1 .grad,h1 span.grad,.grad{background:none!important;-webkit-text-fill-color:#fafafa!important;color:#fafafa!important}
+h2 .dim{color:#8b8b94}
+.sub,.head .lead,.faq .left p,.cta p{color:#a1a1aa}
+.micro{color:#8b8b94}
+.eyebrow{color:#a1a1aa!important}
+.eyebrow .sl,.lbl .sl{background:#71717a!important;box-shadow:none!important}
+.logo b{color:#fafafa!important}
+nav{background:rgba(11,11,13,.82)!important;border-bottom:1px solid rgba(255,255,255,.07)!important;backdrop-filter:blur(14px)}
+
+/* buttons: single restrained accent = crisp white primary */
+.btn.acc{background:#f4f4f5!important;color:#0b0b0d!important;border:1px solid #f4f4f5!important;box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 8px 24px -12px rgba(0,0,0,.8)!important;text-shadow:none!important}
+.btn.acc:hover{background:#fff!important;border-color:#fff!important}
+.btn.ghost{background:rgba(255,255,255,.02)!important;border-color:rgba(255,255,255,.14)!important;color:#e4e4e7!important;box-shadow:none!important}
+.btn.ghost:hover{border-color:rgba(255,255,255,.28)!important;background:rgba(255,255,255,.05)!important}
+
+/* hero labels */
+.ba .lbl{color:#8b8b94!important;white-space:normal}
+.ba .lbl.after{color:#d4d4d8!important}
+.ba .mid .hub{background:#f4f4f5!important;color:#0b0b0d!important;box-shadow:0 0 0 6px #0b0b0d,0 0 0 7px rgba(255,255,255,.14)!important}
+.ba .mid .ln{background:rgba(255,255,255,.14)!important}
+.ba .mid .dot{background:#a1a1aa!important;box-shadow:none!important}
+
+/* hero panels */
+.ba .panel{border:1px solid rgba(255,255,255,.10)!important;border-radius:20px!important;box-shadow:0 30px 70px -36px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)!important;overflow:hidden}
+.ba .panel.messy{background:#16171b!important;padding:0!important}
+.wxl{position:absolute;left:16px;top:16px;right:16px;bottom:16px;background:#fff;border-radius:9px;border:1px solid #cfd3d9;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);overflow:hidden;display:flex;flex-direction:column;color:#202124;font-family:Arial,'Geist',sans-serif;transform:rotate(-.6deg)}
+.wxl .tbar{height:30px;flex:0 0 30px;background:#1d6f42;color:#fff;display:flex;align-items:center;gap:9px;padding:0 11px;font-size:11.5px}
+.wxl .dots{display:flex;gap:5px}
+.wxl .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55)}
+.wxl .ic{width:16px;height:16px;border-radius:3px;background:#fff;color:#1d6f42;font-weight:700;font-size:10px;display:grid;place-items:center}
+.wxl .fn{font-weight:600;letter-spacing:.01em}
+.wxl .saved{margin-left:auto;font-size:10px;opacity:.8}
+.wxl .ribbon{height:24px;flex:0 0 24px;background:#f8f9fa;border-bottom:1px solid #e2e5ea;display:flex;align-items:center;font-size:10.5px;color:#5f6368}
+.wxl .ribbon .fxb{padding:0 10px;font-style:italic;border-right:1px solid #e2e5ea;height:100%;display:flex;align-items:center}
+.wxl .ribbon .fml{padding:0 10px;border-right:1px solid #e2e5ea;height:100%;display:flex;align-items:center;min-width:46px}
+.wxl .ribbon .fw{padding:0 10px;color:#202124}
+.wxl table{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed;flex:1 1 auto}
+.wxl td{border-right:1px solid #e2e5ea;border-bottom:1px solid #e2e5ea;padding:0 7px;height:27px;color:#202124;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff}
+.wxl td.h{background:#f3f4f6;color:#6b7280;text-align:center;font-size:10px;padding:0}
+.wxl tr td.h:first-child{width:30px}
+.wxl td.h.sel{background:#e6f4ea;color:#1d6f42;box-shadow:inset 0 -2px 0 #1d6f42}
+.wxl td.hd{font-weight:700;background:#f8f9fa}
+.wxl td.r{text-align:right}
+.wxl td.yl{background:#fff2a8;color:#6b4f00}
+.wxl td.er{background:#fdecea;color:#c5221f;font-weight:600}
+.wxl td.or{color:#b45309;font-style:italic}
+.wxl td.bl{color:#1d4ed8;text-decoration:underline}
+.wxl td.st{color:#188038}
+.wxl .tabs{height:28px;flex:0 0 28px;background:#f3f4f6;border-top:1px solid #e2e5ea;display:flex;align-items:center;gap:2px;padding:0 8px;font-size:10.5px;color:#5f6368}
+.wxl .tabs span{padding:4px 9px;border-radius:3px}
+.wxl .tabs .on{background:#fff;color:#1d6f42;font-weight:700;box-shadow:inset 0 -2px 0 #1d6f42}
+.wxl .tabs .old{color:#9aa0a6;text-decoration:line-through}
+.csv2{position:absolute;left:26px;bottom:50px;width:232px;background:#fff;border:1px solid #cfd3d9;border-radius:7px;box-shadow:0 18px 34px -12px rgba(0,0,0,.55);transform:rotate(-3deg);overflow:hidden;color:#202124;font-family:Arial,'Geist',sans-serif;z-index:2}
+.csv2 .cbar{height:24px;background:#188038;color:#fff;display:flex;align-items:center;gap:7px;padding:0 9px;font-size:10.5px;font-weight:600}
+.csv2 .cbar .ic{font-size:8px;background:#fff;color:#188038;border-radius:2px;padding:1px 3px;font-weight:700}
+.csv2 .cgrid{display:grid;grid-template-columns:22px 1fr 1fr 1fr;font-size:10px}
+.csv2 .cgrid span{border-right:1px solid #e2e5ea;border-bottom:1px solid #e2e5ea;padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:20px}
+.csv2 .cgrid span.h{background:#f3f4f6;color:#6b7280;text-align:center;padding:3px 0}
+.csv2 .cgrid span.er{background:#fdecea;color:#c5221f;font-weight:600}
+.bub{position:absolute;z-index:3;border-radius:12px;padding:8px 11px 9px;font-size:12px;line-height:1.35;max-width:200px;box-shadow:0 14px 28px -10px rgba(0,0,0,.6);font-family:var(--sans)}
+.bub .who{font-size:10px;font-weight:600;margin-bottom:2px;letter-spacing:.01em}
+.bub .tm{display:block;text-align:right;font-size:9px;opacity:.6;margin-top:2px}
+.bub.wa{background:#d9fdd3;color:#111b21;border:1px solid #bfe9b8}
+.bub.wa .who{color:#1f7a4d}
+.bub.em{background:#fff;color:#1f2328;border:1px solid #d5d8de}
+.bub.em .who{color:#5f6368}
+.bub.b1{right:26px;top:58px;transform:rotate(1.5deg)}
+.bub.b2{right:40px;top:146px;transform:rotate(-1.2deg)}
+.bub.b3{right:22px;bottom:56px;transform:rotate(1deg)}
+@media (max-width:560px){
+ .bub{font-size:11px;max-width:160px;padding:7px 9px}
+ .bub.b1{right:14px;top:52px}
+ .bub.b2{right:20px;top:132px}
+ .bub.b3{right:12px;bottom:50px}
+ .csv2{left:14px;bottom:44px;width:190px}
+ .wxl{left:10px;right:10px;top:10px;bottom:10px}
+ .wxl td{font-size:10.5px;padding:0 5px}
+}
+
+/* What we fix cards */
+.fx{background:#131417!important;border:1px solid rgba(255,255,255,.09)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 18px 40px -30px rgba(0,0,0,.9)!important;transition:border-color .2s}
+.fx:hover{border-color:rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 40px -30px rgba(0,0,0,.9)!important;transform:none!important}
+.fx:after{background:none!important;display:none!important}
+.fx h3{color:#fafafa}
+.fx p{color:#a1a1aa!important}
+.fx .num{color:#8b8b94!important}
+.fx .ba2{color:#8b8b94!important}
+.fx .mv,.fx .mv *{animation:none!important;transition:none!important}
+.fx .mv{background:#1c1d23!important;border:1px solid rgba(255,255,255,.11)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 18px -12px rgba(0,0,0,.8)!important;color:#c9c9d0!important}
+.fx .mv .mh,.fx .mv.feed .fr .id,.fx .mv.roles .hd{color:#a1a1aa!important}
+.fx .mv .mh .rt{color:#d4d4d8!important}
+.fx .mv .dot{background:#d4d4d8!important;box-shadow:none!important}
+.fx .mv .arr{color:#a1a1aa!important}
+.fx .mv.merge .t{color:#c9c9d0!important;border-color:rgba(255,255,255,.26)!important;background:rgba(255,255,255,.04)!important}
+.fx .mv.merge .t:before{border-color:#8b8b94!important}
+.fx .mv.merge .t.f{color:#f0b39f!important;border-color:rgba(248,113,113,.42)!important}
+.fx .mv.merge .db{border-color:rgba(255,255,255,.18)!important;background:rgba(255,255,255,.04)!important}
+.fx .mv.merge .dbh{color:#e4e4e7!important}
+.fx .mv.merge .dbh svg{color:#d4d4d8}
+.fx .mv.merge .dr span{color:#b4b4bd!important}
+.fx .mv.merge .dr i{background:rgba(255,255,255,.16)!important}
+.fx .mv.merge .dr b{background:#d4d4d8!important}
+.fx .mv.rep .rc{border-color:rgba(255,255,255,.12)!important;background:rgba(255,255,255,.035)!important}
+.fx .mv.rep .cal{background:#131417!important;border-color:rgba(255,255,255,.2)!important}
+.fx .mv.rep .cal em{background:rgba(255,255,255,.1)!important;color:#e4e4e7!important}
+.fx .mv.rep .rt2 span,.fx .mv.roles .perm{color:#b4b4bd!important}
+.fx .mv.rep .trk i.on{background:#e4e4e7!important;border-color:#e4e4e7!important}
+.fx .mv.rep .trk s.on{background:rgba(255,255,255,.45)!important}
+.fx .mv.rep .tl,.fx .mv.val .k,.fx .mv.mgn .kpi .k,.fx .mv.mgn .xl{color:#a1a1aa!important}
+.fx .mv.rep .tl b{color:#e4e4e7!important}
+.fx .mv .pill.c{color:#e4e4e7!important;background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.18)!important}
+.fx .mv .pill.b{color:#d4d4d8!important;background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.16)!important}
+.fx .mv.feed .fr .nm,.fx .mv.roles .who{color:#ececf0!important}
+.fx .mv.roles .tg.off{background:rgba(255,255,255,.18)!important}
+.fx .mv.roles .tg.off:after{background:#a1a1aa!important}
+
+/* showcase */
+.showcard{background:#131417!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:18px!important;box-shadow:0 20px 50px -34px rgba(0,0,0,.9)!important;transform:none!important;overflow:hidden;transition:border-color .2s}
+.showcard:before{display:none!important}
+.showcard:hover{border-color:rgba(255,255,255,.16)!important;box-shadow:0 20px 50px -34px rgba(0,0,0,.9)!important;transform:none!important}
+.showcard .shot{display:block!important;position:relative;width:100%;aspect-ratio:16/9!important;overflow:hidden;cursor:default!important;background:#0f0f11!important;border:none!important;border-bottom:1px solid rgba(255,255,255,.08)!important;padding:0}
+.showcard .shot img{display:block;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+.smeta{padding:22px 24px 24px!important}
+.smeta .ind{color:#d4d4d8!important}
+.smeta .num{color:#8b8b94!important}
+.smeta h3{color:#fafafa;margin-top:8px}
+.smeta .repl{color:#a1a1aa!important;margin-top:10px!important}
+.smeta .repl b{color:#e4e4e7!important;font-weight:500}
+.smeta .inc{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07)}
+.smeta .ih{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8b8b94;margin-bottom:10px}
+.smeta .inc ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.smeta .inc li{position:relative;padding-left:18px;color:#b4b4bd;font-size:14.5px;line-height:1.5}
+.smeta .inc li:before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;border:1.5px solid #71717a}
+.note{background:#131417!important;border-color:rgba(255,255,255,.09)!important;color:#b4b4bd!important}
+.note b{color:#f4f4f5!important}
+.note .sl{background:#71717a!important;box-shadow:none!important}
+
+/* other cards */
+.why .pcard,.step{background:#131417!important;border-color:rgba(255,255,255,.09)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)!important}
+.why .pcard p,.step p,.offer-r span:not(.chk),.intake-l p,.qa{color:#b4b4bd!important}
+.step .n{background:#1c1d23!important;color:#d4d4d8!important;border-color:rgba(255,255,255,.12)!important}
+.cmp{border-color:rgba(255,255,255,.09)!important;background:#131417!important}
+.cmp .c{color:#a1a1aa!important}
+.cmp .rl{color:#d4d4d8!important}
+.cmp .us,.cmp .c.us{background:rgba(255,255,255,.03)!important}
+.offer{background:#131417!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 30px 70px -44px rgba(0,0,0,.9)!important}
+.offer-r{background:rgba(255,255,255,.015)!important;border-left-color:rgba(255,255,255,.08)!important}
+.offer-r .oh{color:#a1a1aa!important}
+.intake{background:#131417!important;border-color:rgba(255,255,255,.10)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 30px 70px -44px rgba(0,0,0,.9)!important}
+.iform input[type=text],.iform input[type=email],.iform textarea,.iform select{background:#0f0f11!important;border-color:rgba(255,255,255,.12)!important;color:#f4f4f5!important}
+.iform input::placeholder,.iform textarea::placeholder{color:#71717a!important}
+.iform input:focus,.iform textarea:focus{border-color:rgba(255,255,255,.32)!important;box-shadow:0 0 0 3px rgba(255,255,255,.06)!important;outline:none}
+.faq .q{border-color:rgba(255,255,255,.08)!important}
+.faq .ic{color:#a1a1aa!important;border-color:rgba(255,255,255,.14)!important;background:transparent!important}
+.faq .q.open .ic{color:#f4f4f5!important}
+
+/* CTA band */
+.cta{margin-top:0!important;padding:112px 0!important;overflow:visible!important;border-top:1px solid rgba(255,255,255,.07);background:#0e0e10!important}
+.cta h2{font-size:64px}
+.cta h2 .dim{color:#8b8b94}
+.cta p{color:#a1a1aa!important}
+
+/* footer */
+footer{position:relative;background:#0b0b0d!important;border-top:1px solid rgba(255,255,255,.08)!important;padding:72px 0 36px!important}
+.ftop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:start}
+.fbrand .logo{font-size:24px}
+.fbrand p{margin-top:14px;color:#a1a1aa;font-size:15px;line-height:1.55;max-width:420px}
+.fnav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px 28px;padding-top:6px}
+.fnav a{color:#a1a1aa;font-size:14.5px;text-decoration:none;white-space:nowrap;transition:color .15s}
+.fnav a:hover{color:#fafafa}
+.fnav a.fx2{color:#e4e4e7}
+.fbot{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;align-items:center;gap:16px;color:#8b8b94;font-size:13.5px}
+@media (max-width:900px){
+ .ftop{grid-template-columns:1fr;gap:32px}
+ .fnav{justify-content:flex-start}
+}
+@media (max-width:640px){
+ .fbot{flex-direction:column;align-items:flex-start;gap:8px;margin-top:40px}
+ footer{padding:56px 0 32px!important}
+ section[id]{padding-top:80px;padding-bottom:80px}
+ .cta{padding:80px 0!important}
+ .cta h2{font-size:42px}
+}
+
+/* ===== v7b: fixes ===== */
+h1 .flow{background:none!important;background-image:none!important;-webkit-text-fill-color:#fafafa!important;color:#fafafa!important;animation:none!important}
+.cmp .hl{border:1px solid rgba(255,255,255,.22)!important;background:rgba(255,255,255,.025)!important;box-shadow:none!important}
+.cmp .hd.us{color:#fafafa!important}
+.cmp .us .ck{color:#fafafa!important}
+.fbrand p{max-width:none}
+@media (min-width:901px){.fbrand p{white-space:nowrap}}
+
+/* hero before: let more of the sheet read through */
+.wxl td{font-size:11px}
+.bub{max-width:186px}
+.bub.b1{right:20px;top:44px}
+.bub.b2{right:30px;top:128px}
+.bub.b3{right:18px;bottom:44px}
+.csv2{bottom:46px}
+
+.cmpm{display:none}
+@media (max-width:900px){
+ .head{flex-direction:column;align-items:flex-start;gap:18px}
+ .head .lead{max-width:560px}
+ .cmp{display:none!important}
+ .cmpm{display:grid;gap:12px;margin-top:8px}
+ .cmpr{border:1px solid rgba(255,255,255,.09);border-radius:16px;background:#131417;padding:16px 16px 14px}
+ .cmpr .k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8b8b94;margin-bottom:12px}
+ .cmpr .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .cmpr .v{border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:10px 11px;background:rgba(255,255,255,.015);min-width:0}
+ .cmpr .v.us{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.05)}
+ .cmpr .o{display:block;font-size:11.5px;color:#8b8b94;margin-bottom:4px;line-height:1.3}
+ .cmpr .v.us .o{color:#f4f4f5;font-weight:500}
+ .cmpr .t{display:block;font-size:13.5px;line-height:1.4;color:#b4b4bd}
+ .cmpr .v.us .t{color:#f4f4f5}
+ .cmpr .ck{color:#fafafa;font-weight:700;margin-right:5px}
+}
+@media (max-width:420px){.cmpr .g{grid-template-columns:1fr}}
+@media (max-width:720px){
+ .wrap{padding:0 20px}
+ nav .wrap{gap:12px}
+ nav .logo{font-size:19px;white-space:nowrap}
+ .navcta .btn{padding:0 14px!important;font-size:13.5px!important;white-space:nowrap}
+ .micro{letter-spacing:.12em;font-size:10.5px;white-space:normal}
+}
+
+/* hero before: bubbles hug the right edge so the sheet stays readable */
+.bub{max-width:168px;font-size:11.5px}
+.bub.b1{right:12px;top:104px}
+.bub.b2{right:12px;top:168px}
+.bub.b3{right:12px;bottom:40px;max-width:176px}
+.csv2{left:24px;bottom:44px;width:226px}
+.wxl table{flex:1 1 auto;height:auto}
+.wxl .tabs{margin-top:auto}
+@media (max-width:560px){
+ .bub{font-size:10.5px;max-width:140px}
+ .bub.b1{right:8px;top:96px}.bub.b2{right:8px;top:150px}.bub.b3{right:8px;bottom:40px;max-width:146px}
+ .csv2{left:12px;bottom:42px;width:176px}
+ .wxl td{font-size:9.5px;padding:0 4px}
+}
+
+/* hero before: separate the two WhatsApp bubbles */
+.bub.b2{top:206px}
+@media (max-width:560px){.bub.b2{top:184px}}
+
+/* neutral toggles in What we fix card 05 */
+.fx .mv.roles .tg{background:#d4d4d8!important}
+.fx .mv.roles .tg:after{background:#131417!important}
 </style>
 </head>
 <body>
@@ -774,22 +1041,31 @@ footer{background:transparent}
     <div>
       <div class="lbl">Before: Messy spreadsheets, chat threads &amp; manual CSVs</div>
       <div class="panel messy">
-        <div class="sheet">
-          <div class="fname">ops_tracker_v3_USE_THIS.xlsx</div>
-          <table class="xl">
-            <tr><td class="h"></td><td class="h">A</td><td class="h">B</td><td class="h">C</td><td class="h">D</td></tr>
-            <tr><td class="h">1</td><td>Klang install</td><td class="q">tbc?</td><td>$1,820</td><td class="warn">follow up</td></tr>
-            <tr><td class="h">2</td><td>Harbour audit</td><td>wip</td><td class="bad">#VALUE!</td><td></td></tr>
-            <tr><td class="h">3</td><td>Lumen Studio</td><td class="q">done maybe</td><td>$3,100</td><td class="warn">invoiced?</td></tr>
-            <tr><td class="h">4</td><td>T. Wong</td><td></td><td>540</td><td>ask Mei</td></tr>
-            <tr><td class="h">5</td><td>Orchid Cafe</td><td class="q">dup row?</td><td class="bad">#VALUE!</td><td></td></tr>
-            <tr><td class="h">6</td><td>Cedar Yoga</td><td>??</td><td>$980</td><td class="warn">remind</td></tr>
+        <div class="wxl">
+          <div class="tbar"><span class="dots"><i></i><i></i><i></i></span><span class="ic">X</span><span class="fn">ops_tracker_v3_USE_THIS.xlsx</span><span class="saved">Saved to desktop</span></div>
+          <div class="ribbon"><span class="fxb">fx</span><span class="fml">B3</span><span class="fw">tbc?</span></div>
+          <table>
+            <tr><td class="h"></td><td class="h">A</td><td class="h">B</td><td class="h sel">C</td><td class="h">D</td><td class="h">E</td></tr>
+            <tr><td class="h">1</td><td class="hd">Job</td><td class="hd">Status</td><td class="hd">Amount</td><td class="hd">Invoice</td><td class="hd">Owner</td></tr>
+            <tr><td class="h">2</td><td>Klang install</td><td class="yl">tbc?</td><td class="r">$1,820</td><td class="or">follow up</td><td>Mei</td></tr>
+            <tr><td class="h">3</td><td>Harbour audit</td><td>wip</td><td class="er">#VALUE!</td><td></td><td class="bl">Aiman</td></tr>
+            <tr><td class="h">4</td><td>Lumen Co.</td><td class="yl">check??</td><td class="r">$3,100</td><td class="or">invoiced?</td><td></td></tr>
+            <tr><td class="h">5</td><td>T. Wong</td><td class="st">done</td><td class="r">540</td><td>paid??</td><td>ask Mei</td></tr>
+            <tr><td class="h">6</td><td>Orchid Cafe</td><td class="yl">dup row?</td><td class="er">#REF!</td><td></td><td></td></tr>
+            <tr><td class="h">7</td><td>Cedar Yoga</td><td>??</td><td class="r">$980</td><td class="or">remind</td><td>Jon</td></tr>
+            <tr><td class="h">8</td><td>Bayu Logistics</td><td>pending</td><td class="r">$2,450</td><td></td><td class="bl">???</td></tr>
+            <tr><td class="h">9</td><td></td><td></td><td class="er">#VALUE!</td><td></td><td></td></tr>
+            <tr><td class="h">10</td><td></td><td></td><td></td><td></td><td></td></tr>
           </table>
+          <div class="tabs"><span>+</span><span class="on">Sheet1</span><span>FINAL_v2</span><span>COPY_USE_THIS</span><span class="old">old</span></div>
         </div>
-        <div class="chat c1"><div class="who">WHATSAPP · OPS GROUP</div>Did anyone send the invoice to Aiman?</div>
-        <div class="chat c2"><div class="who">WHATSAPP · MEI</div>Is this the newest version?</div>
-        <div class="csv"><div class="fname">leads_export_oct.csv</div><div class="rows">name,source,status,value<br>?,?,manual,<br>copied 14 Oct…</div></div>
-        <div class="chat c3"><div class="who">EMAIL</div>Can you resend last month's report?</div>
+        <div class="csv2">
+          <div class="cbar"><span class="ic">CSV</span><span>leads_export_oct.csv</span></div>
+          <div class="cgrid"><span class="h"></span><span class="h">A</span><span class="h">B</span><span class="h">C</span><span class="h">1</span><span>name</span><span>source</span><span>status</span><span class="h">2</span><span>?</span><span>?</span><span>manual</span><span class="h">3</span><span class="er">#N/A</span><span>copied 14 Oct</span><span></span></div>
+        </div>
+        <div class="bub wa b1"><div class="who">Ops group · WhatsApp</div>Did anyone send the invoice to Aiman?<span class="tm">09:41</span></div>
+        <div class="bub wa b2"><div class="who">Mei · WhatsApp</div>Is this the newest version?<span class="tm">09:43</span></div>
+        <div class="bub em b3"><div class="who">Email · Accounts</div>Can you resend last month's report?</div>
       </div>
     </div>
     <div class="mid"><div class="ln"></div><div class="dot" style="left:14px;opacity:.5"></div><div class="dot" style="right:14px"></div><div class="hub"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></div></div>
@@ -846,7 +1122,7 @@ footer{background:transparent}
                     <tr><th>Job</th><th>Client</th><th>Amount</th><th>Status</th></tr>
                     <tr><td>#231</td><td>Klang install</td><td class="amt">$1,820</td><td><span class="st paid">Paid</span></td></tr>
                     <tr><td>#232</td><td>Harbour audit</td><td class="amt">$3,100</td><td><span class="st sched">Scheduled</span></td></tr>
-                    <tr><td>#233</td><td>Lumen Studio</td><td class="amt">$2,450</td><td><span class="st draft">Drafted</span></td></tr>
+                    <tr><td>#233</td><td>Lumen Co.</td><td class="amt">$2,450</td><td><span class="st draft">Drafted</span></td></tr>
                     <tr><td>#234</td><td>Orchid Cafe</td><td class="amt">$980</td><td><span class="st paid">Paid</span></td></tr>
                     <tr><td>#235</td><td>Cedar Yoga</td><td class="amt">$1,260</td><td><span class="st sched">Scheduled</span></td></tr>
                   </table>
@@ -964,51 +1240,57 @@ footer{background:transparent}
   <div class="note"><span class="sl"></span><div><b>About these builds:</b> concept builds that show the kind of custom web software we deliver, filled with sample data and generic business names. None of the figures are client results.</div></div>
   <div class="show">
     <article class="showcard">
-      <button type="button" class="shot" data-lb="0" aria-label="Expand Home Services showcase"><img src="assets/home-services-dispatch.webp" width="2000" height="1125" loading="eager" decoding="async" alt="Home Services web dashboard showcase: Dispatch board for crews, jobs and margins."><span class="exp">Expand ↗</span></button>
+      <div class="shot"><img src="assets/home-services-dispatch.webp" width="2000" height="1125" loading="eager" decoding="async" alt="Home Services web dashboard showcase: Dispatch board for crews, jobs and margins."></div>
       <div class="smeta">
         <div class="row1"><span class="ind">Home Services</span><span class="num">01 / 06</span></div>
         <h3>Dispatch board for crews, jobs and margins.</h3>
         <p class="repl"><b>Replaced:</b> a 6-tab ops spreadsheet</p>
+        <div class="inc"><div class="ih">Includes</div><ul><li>Live dispatch board of today's jobs with crew, time window, margin and status</li><li>Weekly revenue vs. crew cost chart and average crew margin</li><li>Jobs &amp; dispatch table with paid, in-progress and scheduled states</li></ul></div>
       </div>
     </article>
     <article class="showcard">
-      <button type="button" class="shot" data-lb="1" aria-label="Expand E-Commerce showcase"><img src="assets/ecommerce-profit.webp" width="2000" height="1125" loading="eager" decoding="async" alt="E-Commerce web dashboard showcase: True net profit after every cost."><span class="exp">Expand ↗</span></button>
+      <div class="shot"><img src="assets/ecommerce-profit.webp" width="2000" height="1125" loading="eager" decoding="async" alt="E-Commerce web dashboard showcase: True net profit after every cost."></div>
       <div class="smeta">
         <div class="row1"><span class="ind">E-Commerce</span><span class="num">02 / 06</span></div>
         <h3>True net profit after every cost.</h3>
         <p class="repl"><b>Replaced:</b> manual profit and ad spend sheets</p>
+        <div class="inc"><div class="ih">Includes</div><ul><li>Net profit, true margin, blended ROAS and ad spend KPIs</li><li>Revenue vs. true net profit trend after COGS, shipping, fees and ads</li><li>Top SKU profitability table by net profit and margin</li></ul></div>
       </div>
     </article>
     <article class="showcard">
-      <button type="button" class="shot" data-lb="2" aria-label="Expand Clinic Ops showcase"><img src="assets/clinic-operations.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="Clinic Ops web dashboard showcase: Chair utilization and daily revenue by location."><span class="exp">Expand ↗</span></button>
+      <div class="shot"><img src="assets/clinic-operations.webp" width="2000" height="1125" loading="eager" decoding="async" alt="Clinic Ops web dashboard showcase: Chair utilization and daily revenue by location."></div>
       <div class="smeta">
         <div class="row1"><span class="ind">Clinic Ops</span><span class="num">03 / 06</span></div>
         <h3>Chair utilization and daily revenue by location.</h3>
         <p class="repl"><b>Replaced:</b> paper schedules and daily tally sheets</p>
+        <div class="inc"><div class="ih">Includes</div><ul><li>Chair utilization, appointments, daily revenue and on-time rate</li><li>Live room &amp; chair schedule across the clinic</li><li>Daily revenue by location and upcoming check-ins</li></ul></div>
       </div>
     </article>
     <article class="showcard">
-      <button type="button" class="shot" data-lb="3" aria-label="Expand Logistics &amp; Warehouse showcase"><img src="assets/logistics-warehouse.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="Logistics &amp; Warehouse web dashboard showcase: Stock across every warehouse, plus incoming shipments."><span class="exp">Expand ↗</span></button>
+      <div class="shot"><img src="assets/logistics-warehouse.webp" width="2000" height="1125" loading="eager" decoding="async" alt="Logistics &amp; Warehouse web dashboard showcase: Stock across every warehouse, plus incoming shipments."></div>
       <div class="smeta">
         <div class="row1"><span class="ind">Logistics &amp; Warehouse</span><span class="num">04 / 06</span></div>
         <h3>Stock across every warehouse, plus incoming shipments.</h3>
         <p class="repl"><b>Replaced:</b> separate stock sheets per warehouse</p>
+        <div class="inc"><div class="ih">Includes</div><ul><li>Units in stock, low-stock SKUs, active shipments and on-time fill</li><li>Warehouse capacity vs. stock vs. reorder point per hub</li><li>Incoming shipments and restock queue with ETAs</li></ul></div>
       </div>
     </article>
     <article class="showcard">
-      <button type="button" class="shot" data-lb="4" aria-label="Expand Property Management showcase"><img src="assets/property-management.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="Property Management web dashboard showcase: Rent roll, leases and work orders across the portfolio."><span class="exp">Expand ↗</span></button>
+      <div class="shot"><img src="assets/property-management.webp" width="2000" height="1125" loading="eager" decoding="async" alt="Property Management web dashboard showcase: Rent roll, leases and work orders across the portfolio."></div>
       <div class="smeta">
         <div class="row1"><span class="ind">Property Management</span><span class="num">05 / 06</span></div>
         <h3>Rent roll, leases and work orders across the portfolio.</h3>
         <p class="repl"><b>Replaced:</b> a rent roll spreadsheet and email threads</p>
+        <div class="inc"><div class="ih">Includes</div><ul><li>Occupancy, rent collected, leases expiring and open work orders</li><li>Monthly rent collection vs. target over the last six months</li><li>Active rent roll and lease tracker plus maintenance priority</li></ul></div>
       </div>
     </article>
     <article class="showcard">
-      <button type="button" class="shot" data-lb="5" aria-label="Expand Auto Fleet showcase"><img src="assets/auto-fleet-rental.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="Auto Fleet web dashboard showcase: Fleet availability, returns and service schedules."><span class="exp">Expand ↗</span></button>
+      <div class="shot"><img src="assets/auto-fleet-rental.webp" width="2000" height="1125" loading="eager" decoding="async" alt="Auto Fleet web dashboard showcase: Fleet availability, returns and service schedules."></div>
       <div class="smeta">
         <div class="row1"><span class="ind">Auto Fleet</span><span class="num">06 / 06</span></div>
         <h3>Fleet availability, returns and service schedules.</h3>
         <p class="repl"><b>Replaced:</b> a shared fleet booking spreadsheet</p>
+        <div class="inc"><div class="ih">Includes</div><ul><li>Fleet utilization, weekly revenue and vehicles due for service</li><li>Vehicle cards with availability, rental rate and return date</li><li>Today's pickups and returns, plus weekly revenue chart</li></ul></div>
       </div>
     </article>
   </div>
@@ -1050,6 +1332,38 @@ footer{background:transparent}
     <div class="c rl">Price</div><div class="c us"><span class="ck">✓</span>One fixed price from $450, agreed upfront</div><div class="c">Estimates that grow with scope</div><div class="c">Monthly fees per seat, forever</div><div class="c">Hours of staff time every week</div>
     <div class="c rl">Meetings</div><div class="c us"><span class="ck">✓</span>Zero sales calls</div><div class="c">Workshops and weekly status calls</div><div class="c">Onboarding and sales demos</div><div class="c">Whoever maintains the sheet</div>
     <div class="c rl last">Ownership</div><div class="c us last"><span class="ck">✓</span>Full source code is yours</div><div class="c last">Depends on the contract</div><div class="c last">You rent access</div><div class="c last">Lives on one person's laptop</div>
+  </div>
+  <div class="cmpm" aria-label="Comparison">
+    <div class="cmpr"><div class="k">Kickoff</div><div class="g">
+      <div class="v us"><span class="o">WeBuildWhat</span><span class="t"><span class="ck">✓</span>Send your spreadsheet, async</span></div>
+      <div class="v "><span class="o">Traditional agency</span><span class="t">Paid discovery and a long proposal</span></div>
+      <div class="v "><span class="o">Off-the-shelf SaaS</span><span class="t">Fixed features your team adjusts to</span></div>
+      <div class="v "><span class="o">Staying on spreadsheets</span><span class="t">The files and habits already in place</span></div>
+    </div></div>
+    <div class="cmpr"><div class="k">Time to launch</div><div class="g">
+      <div class="v us"><span class="o">WeBuildWhat</span><span class="t"><span class="ck">✓</span>Live in days</span></div>
+      <div class="v "><span class="o">Traditional agency</span><span class="t">Often several months</span></div>
+      <div class="v "><span class="o">Off-the-shelf SaaS</span><span class="t">Ready today, but one-size-fits-all</span></div>
+      <div class="v "><span class="o">Staying on spreadsheets</span><span class="t">Never</span></div>
+    </div></div>
+    <div class="cmpr"><div class="k">Price</div><div class="g">
+      <div class="v us"><span class="o">WeBuildWhat</span><span class="t"><span class="ck">✓</span>One fixed price from $450, agreed upfront</span></div>
+      <div class="v "><span class="o">Traditional agency</span><span class="t">Estimates that grow with scope</span></div>
+      <div class="v "><span class="o">Off-the-shelf SaaS</span><span class="t">Monthly fees per seat, forever</span></div>
+      <div class="v "><span class="o">Staying on spreadsheets</span><span class="t">Hours of staff time every week</span></div>
+    </div></div>
+    <div class="cmpr"><div class="k">Meetings</div><div class="g">
+      <div class="v us"><span class="o">WeBuildWhat</span><span class="t"><span class="ck">✓</span>Zero sales calls</span></div>
+      <div class="v "><span class="o">Traditional agency</span><span class="t">Workshops and weekly status calls</span></div>
+      <div class="v "><span class="o">Off-the-shelf SaaS</span><span class="t">Onboarding and sales demos</span></div>
+      <div class="v "><span class="o">Staying on spreadsheets</span><span class="t">Whoever maintains the sheet</span></div>
+    </div></div>
+    <div class="cmpr"><div class="k">Ownership</div><div class="g">
+      <div class="v us"><span class="o">WeBuildWhat</span><span class="t"><span class="ck">✓</span>Full source code is yours</span></div>
+      <div class="v "><span class="o">Traditional agency</span><span class="t">Depends on the contract</span></div>
+      <div class="v "><span class="o">Off-the-shelf SaaS</span><span class="t">You rent access</span></div>
+      <div class="v "><span class="o">Staying on spreadsheets</span><span class="t">Lives on one person's laptop</span></div>
+    </div></div>
   </div>
 </div></section>
 
@@ -1096,7 +1410,7 @@ footer{background:transparent}
         <label>Name<input name="name" type="text" placeholder="Your name" required autocomplete="name"></label>
         <label>Email<input name="email" type="email" placeholder="you@company.com" required autocomplete="email"></label>
       </div>
-      <label>Industry<input name="industry" type="text" placeholder="e.g. Home services, e-commerce, logistics"></label>
+      <label>Industry<input name="industry" type="text" placeholder="e.g. Home services, logistics"></label>
       <label>Spreadsheet or workflow summary<textarea name="summary" rows="5" placeholder="Which sheets or CSVs do you use today, and what should the software show or do?" required></textarea></label>
       <label class="file">Spreadsheet or CSV (optional)<input name="file" type="file" accept=".xlsx,.xls,.csv,.ods,.numbers"><span class="fname2" id="fname">No file selected</span></label>
       <div class="ferr" id="ferr" hidden>Please add your name, a valid email and a short summary.</div>
@@ -1133,24 +1447,19 @@ footer{background:transparent}
 </div></section>
 
 <div class="cta">
-  <div class="arcglow"></div>
   <div style="position:relative;z-index:2">
     <h2>Still running on<br><span class="dim">spreadsheets?</span></h2>
     <p>Send your spreadsheet and get a fixed quote, a 2-minute Loom walkthrough and a payment link within 24 hours. Zero sales calls.</p>
     <div class="ctas"><a class="btn acc" href="#intake">Send your spreadsheet →</a><a class="btn ghost" href="#work">See the showcases</a></div>
   </div>
-  <div class="arc"></div>
-  <div class="arcline"></div>
 </div>
 
 <footer><div class="wrap">
-  <div class="fgrid">
-    <div><a class="logo" href="#">webuild<b>what.</b></a><p class="fdesc">An AI developer agency turning messy spreadsheets into custom web software you own. Fixed price from $450, live in days.</p></div>
-    <div class="fcol"><h4>Offer</h4><div><a href="#pricing">Spreadsheet-to-Software</a><span>Starting from $450</span><span>Fixed price, agreed upfront</span><span>Full code ownership</span></div></div>
-    <div class="fcol"><h4>Showcase</h4><div><a href="#work">Home Services</a><a href="#work">E-Commerce</a><a href="#work">Clinic Ops</a><a href="#work">Logistics &amp; Warehouse</a><a href="#work">Property Management</a><a href="#work">Auto Fleet</a></div></div>
-    <div class="fcol"><h4>Company</h4><div><a href="#fix">What we fix</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a class="acc" href="#intake">Send your spreadsheet →</a></div></div>
+  <div class="ftop">
+    <div class="fbrand"><a class="logo" href="#">webuild<b>what.</b></a><p>AI developer agency. Custom web software from messy spreadsheets.</p></div>
+    <nav class="fnav" aria-label="Footer"><a href="#fix">What we fix</a><a href="#work">Showcase</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="fx2" href="https://x.com/JacksonOnAds" target="_blank" rel="noopener">@JacksonOnAds ↗</a></nav>
   </div>
-  <div class="fbottom"><span>© 2026 WeBuildWhat · Spreadsheet-to-Software, delivered in days</span><span>webuildwhat.com</span></div>
+  <div class="fbot"><span>© 2026 WeBuildWhat. All rights reserved.</span><span>Fixed-price builds from $450 · No sales calls.</span></div>
 </div></footer>
 
 <script>
@@ -1178,37 +1487,5 @@ footer{background:transparent}
 })();
 </script>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Showcase preview" aria-hidden="true">
-  <span class="cnt" id="lbCnt">01 / 06</span>
-  <button type="button" class="close" id="lbClose" aria-label="Close">×</button>
-  <button type="button" class="prev" id="lbPrev" aria-label="Previous showcase">‹</button>
-  <button type="button" class="next" id="lbNext" aria-label="Next showcase">›</button>
-  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
-</div>
-
-<script>
-(function(){
-  var items=Array.prototype.map.call(document.querySelectorAll('.showcard .shot'),function(b){
-    var c=b.closest('.showcard');
-    return {src:b.querySelector('img').getAttribute('src'),alt:b.querySelector('img').alt,ind:c.querySelector('.ind').textContent,title:c.querySelector('h3').textContent,btn:b};
-  });
-  var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),cnt=document.getElementById('lbCnt'),cur=0,last=null;
-  function pad(n){return (n<10?'0':'')+n;}
-  function show(i){cur=(i+items.length)%items.length;var it=items[cur];img.src=it.src;img.alt=it.alt;cap.innerHTML='<b>'+it.ind+'</b>'+it.title;cnt.textContent=pad(cur+1)+' / '+pad(items.length);}
-  function open(i){last=document.activeElement;show(i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.classList.add('lbopen');document.getElementById('lbClose').focus();}
-  function close(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.classList.remove('lbopen');if(last&&last.focus)last.focus();}
-  items.forEach(function(it,i){it.btn.addEventListener('click',function(){open(i);});});
-  document.getElementById('lbClose').addEventListener('click',close);
-  document.getElementById('lbPrev').addEventListener('click',function(e){e.stopPropagation();show(cur-1);});
-  document.getElementById('lbNext').addEventListener('click',function(e){e.stopPropagation();show(cur+1);});
-  lb.addEventListener('click',function(e){if(e.target===lb||e.target.tagName==='FIGURE')close();});
-  document.addEventListener('keydown',function(e){
-    if(!lb.classList.contains('open'))return;
-    if(e.key==='Escape')close();
-    else if(e.key==='ArrowLeft')show(cur-1);
-    else if(e.key==='ArrowRight')show(cur+1);
-  });
-})();
-</script>
 </body>
 </html>
