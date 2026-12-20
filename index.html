@@ -1016,6 +1016,212 @@ h1 .flow{background:none!important;background-image:none!important;-webkit-text-
 /* neutral toggles in What we fix card 05 */
 .fx .mv.roles .tg{background:#d4d4d8!important}
 .fx .mv.roles .tg:after{background:#131417!important}
+
+/* ===== v8: mobile craft pass (mobile only; desktop untouched) ===== */
+.micro span+span:before{content:" · "}
+@media (max-width:768px){
+ /* navbar */
+ nav .wrap{height:58px!important}
+ nav{height:auto}
+ .navcta .btn.sm{height:38px!important;padding:0 15px!important;font-size:13.5px!important}
+
+ /* hero */
+ .hero{padding-top:36px!important;padding-bottom:56px!important}
+ .hero .badge{height:30px;padding:0 12px;gap:8px;font-size:10.5px;letter-spacing:.1em;white-space:nowrap}
+ .hero h1{font-size:42px!important;line-height:1.02;margin-top:20px!important}
+ .hero .sub{font-size:16.5px!important;line-height:1.5;margin-top:16px!important}
+ .hero .ctas{margin-top:24px!important;gap:10px!important;width:100%;align-items:stretch!important;padding:0 20px}
+ .hero .ctas .btn{width:100%;height:50px}
+ .micro{margin-top:18px!important;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;font-size:10px!important;letter-spacing:.1em!important;padding:0 16px}
+ .micro span{white-space:nowrap}
+ .micro span+span:before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:#52525b;margin:0 9px;vertical-align:middle}
+
+ /* before -> after stacked with downward arrow */
+ .ba{margin-top:40px!important;gap:0!important;row-gap:0!important;padding:0 20px}
+ .ba .lbl{margin-bottom:10px!important;font-size:10.5px!important;white-space:normal!important}
+ .ba .mid{display:grid!important;height:64px!important;place-items:center;position:relative}
+ .ba .mid .ln{display:block;left:50%!important;right:auto!important;top:0!important;width:1px;height:100%;background:rgba(255,255,255,.12)!important}
+ .ba .mid .dot{display:none!important}
+ .ba .mid .hub{width:40px!important;height:40px!important}
+ .ba .mid .hub svg{transform:rotate(90deg);width:18px;height:18px}
+
+ /* before sheet readability */
+ .ba .panel.messy{min-height:0!important;height:400px!important}
+ .wxl{left:8px!important;right:8px!important;top:8px!important;bottom:8px!important}
+ .wxl td{font-size:10.5px!important;padding:0 5px!important}
+ .wxl tr td.h:first-child{width:22px!important}
+ .bub{font-size:11px!important;line-height:1.3;padding:6px 9px 7px!important;max-width:150px!important}
+
+ /* after dashboard: chart restored, stacked under KPIs */
+ .ba .panel.afterp{min-height:0!important;height:auto!important}
+ .split{grid-template-columns:1fr!important;gap:8px!important}
+ .split .pcard:first-child{display:flex!important}
+ .split .bars{min-height:96px;height:96px;flex:0 0 96px}
+ table.jt{font-size:11px!important}
+ table.jt th{font-size:9px!important}
+ .k4 .kpi .k{font-size:10.5px!important}
+ .k4 .kpi .v{font-size:19px!important}
+ .k4 .kpi .d{font-size:10px!important}
+
+ /* sections rhythm */
+ section[id]{padding-top:56px!important;padding-bottom:56px!important}
+ .cta{padding:60px 0!important}
+ .head{margin-bottom:32px!important;gap:14px!important}
+ .eyebrow{margin-bottom:14px!important}
+ h2,.cta h2{font-size:34px!important;line-height:1.04!important}
+ .head .lead{font-size:16px!important}
+
+ /* what we fix */
+ .fixgrid{gap:14px!important}
+ .fx{padding:20px 18px 18px!important}
+
+ /* showcase */
+ .show{gap:16px!important}
+ .smeta{padding:18px 18px 20px!important}
+
+ /* steps */
+ .steps.three{gap:12px!important}
+ .step h3{margin-top:14px!important}
+ .why{gap:12px!important}
+ .why .pcard{padding:22px 20px 22px!important}
+ .why .pcard h3{margin-top:10px!important}
+
+ /* comparison */
+ .cmpm{gap:10px!important}
+
+ /* pricing + intake */
+ .offer-l,.offer-r{padding:26px 20px!important}
+ .intake{padding:26px 20px!important;gap:32px!important;row-gap:32px!important}
+ .iform{gap:14px!important}
+
+ /* faq */
+ .qh{padding:18px 2px!important;font-size:18px!important;gap:14px!important}
+ .qh .ic{width:30px!important;height:30px!important;font-size:17px!important}
+ .qa{padding:0 4px 20px 34px!important;font-size:15.5px!important;line-height:1.55!important}
+ .faq{gap:28px!important;row-gap:28px!important}
+
+ /* cta band buttons */
+ .cta .ctas{align-items:stretch!important;padding:0 20px;gap:10px!important}
+ .cta .ctas .btn{width:100%}
+
+ /* footer */
+ footer{padding:40px 0 28px!important}
+ .ftop{gap:22px!important;row-gap:22px!important}
+ .fnav{row-gap:10px!important}
+ .fbot{margin-top:26px!important;padding-top:18px!important}
+}
+@media (max-width:420px){
+ .wrap{padding:0 18px!important}
+ .ba{padding:0 14px!important}
+ .hero .ctas,.cta .ctas{padding:0 18px}
+}
+@media (max-width:380px){
+ .hero h1{font-size:39px!important}
+ .hero .badge{font-size:10px;letter-spacing:.08em}
+}
+
+/* v8b: badge fits, sheet title bar one line, mobile bubble layout */
+@media (max-width:768px){
+ .hero .badge{white-space:normal!important;height:auto!important;max-width:calc(100% - 36px);justify-content:center;text-align:center;flex-wrap:wrap;row-gap:2px;padding:6px 14px!important;line-height:1.45;border-radius:16px;font-size:10.5px!important;letter-spacing:.1em!important}
+ .wxl .saved{display:none!important}
+ .wxl .tbar{font-size:11px!important}
+ .wxl .fn{white-space:nowrap}
+}
+
+/* v8c */
+@media (max-width:768px){
+ .hero .badge{row-gap:1px;column-gap:7px;padding:7px 16px!important}
+ .hero .badge .bsep{display:none}
+ .hero .badge .bt2{flex-basis:100%}
+}
+@media (max-width:420px){
+ .micro{display:grid!important;grid-template-columns:auto auto;justify-content:center;column-gap:22px;row-gap:7px}
+ .micro span+span:before{display:none}
+ .micro span{position:relative}
+ .micro span:nth-child(even):after{content:"";position:absolute;left:-12px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:#52525b}
+}
+
+/* v8d: before sheet readable on phones — bubbles sit over the lower rows, csv card docks to the bottom band */
+@media (max-width:768px){
+ .ba .panel.messy{height:548px!important}
+ .wxl table tr:nth-child(n+3) td:nth-child(2){font-size:10px!important;padding:0 3px!important;letter-spacing:-.01em}
+ .wxl td:nth-child(2){width:30%!important}
+ .bub{max-width:142px!important;font-size:11px!important}
+ .bub .who{font-size:9.5px!important}
+ .bub.b1{top:auto!important;bottom:150px!important;right:10px!important}
+ .bub.b2{top:auto!important;bottom:74px!important;right:10px!important}
+ .bub.b3{top:auto!important;bottom:8px!important;right:10px!important}
+ .csv2{left:8px!important;bottom:8px!important;width:166px!important}
+ .csv2 .cgrid{font-size:9.5px!important}
+}
+
+/* v8e */
+@media (max-width:768px){
+ .wxl table{flex:0 0 auto!important;height:auto!important}
+ .wxl table tr td{height:30px!important}
+ .wxl table tr:first-child td{height:22px!important}
+ .wxl td:nth-child(2){width:29%!important}
+ .wxl td:nth-child(4){width:19%!important}
+ .wxl td:nth-child(n+3){padding:0 4px!important}
+ .wxl .tabs{margin-top:auto}
+ .csv2{bottom:44px!important}
+}
+
+/* v8f */
+@media (max-width:768px){
+ .wxl table tr td{height:28px!important}
+ .wxl td{font-size:10px!important;padding:0 3px!important}
+ .wxl td.h{font-size:9.5px!important;padding:0!important;text-overflow:clip!important}
+ .wxl td:nth-child(2){width:28%!important}
+ .wxl td:nth-child(3){width:17%!important}
+ .wxl td:nth-child(4){width:17.5%!important}
+ .wxl td:nth-child(5){width:18.5%!important}
+ .wxl table tr:nth-child(n+3) td:nth-child(2){font-size:10px!important}
+ .bub.b3{bottom:40px!important}
+ .csv2{bottom:44px!important}
+ .ba .panel.messy{height:524px!important}
+}
+
+/* v8g */
+@media (max-width:768px){
+ .wxl td:nth-child(2){width:26%!important}
+ .wxl td:nth-child(3){width:16.5%!important}
+ .wxl td:nth-child(4){width:17%!important}
+ .wxl td:nth-child(5){width:18%!important}
+ .bub{padding:5px 9px 6px!important;line-height:1.25!important}
+ .bub.b1{bottom:176px!important}
+ .bub.b2{bottom:106px!important}
+ .bub.b3{bottom:42px!important}
+}
+
+/* v8h */
+@media (max-width:768px){
+ .appwin .sample{white-space:nowrap!important;letter-spacing:.08em!important;font-size:8.5px!important}
+}
+
+/* v8i: pricing price block + full-width offer button */
+@media (max-width:768px){
+ .oprice{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+ .oprice span{white-space:nowrap!important}
+ .offer-l .btn{width:100%!important;justify-content:center}
+ .omicro{text-align:center}
+}
+
+/* v8j: keep desktop badge identical (single text flex item) */
+.badge .btx{display:inline}
+@media (max-width:768px){
+ .badge .btx{display:contents}
+}
+
+/* v8k: one-line Before/After labels, tighter offer headline on phones */
+@media (max-width:768px){
+ .ba .lbl{font-size:10px!important;letter-spacing:.01em!important;gap:8px!important}
+ .offer-l h3{font-size:32px!important;line-height:1.08!important;letter-spacing:-.03em!important}
+}
+@media (max-width:380px){
+ .ba .lbl{font-size:9.5px!important;letter-spacing:0!important}
+ .offer-l h3{font-size:30px!important}
+}
 </style>
 </head>
 <body>
@@ -1028,14 +1234,14 @@ h1 .flow{background:none!important;background-image:none!important;-webkit-text-
 </div></nav>
 
 <header class="hero">
-  <div class="badge"><span class="sl"></span>AI developer agency · Spreadsheet-to-Software · From $450</div>
+  <div class="badge"><span class="sl"></span><span class="btx"><span class="bt1">AI developer agency</span><span class="bsep"> · </span><span class="bt2">Spreadsheet-to-Software · From $450</span></span></div>
   <h1>Messy spreadsheets into<br><span class="flow">custom web software.</span></h1>
   <p class="sub">WeBuildWhat is an AI developer agency that turns messy spreadsheets, CSVs and manual ops sheets into custom web software you own outright. One flat price from $450. Live in days. Zero sales calls.</p>
   <div class="ctas">
     <a class="btn acc" href="#intake">Send your spreadsheet →</a>
     <a class="btn ghost" href="#work">See the showcases →</a>
   </div>
-  <div class="micro">FIXED PRICE UPFRONT · LIVE IN DAYS · YOU OWN THE CODE · NO SALES CALLS</div>
+  <div class="micro"><span>FIXED PRICE UPFRONT</span><span>LIVE IN DAYS</span><span>YOU OWN THE CODE</span><span>NO SALES CALLS</span></div>
 
   <div class="ba">
     <div>
