@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeBuildWhat — Spreadsheet-to-Software · AI developer agency</title>
+<meta name="description" content="WeBuildWhat is an AI developer agency that turns messy spreadsheets into custom web software you own. One flat offer, starting from $450. Live in days. Zero sales calls.">
+<meta property="og:title" content="WeBuildWhat — Messy spreadsheets into custom web software">
+<meta property="og:description" content="Spreadsheet-to-Software, starting from $450. Fixed price agreed upfront, live in days, full code ownership.">
+<meta property="og:image" content="https://webuildwhat.vercel.app/assets/home-services-dispatch.webp">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23070808'/><text x='16' y='23' font-family='sans-serif' font-weight='700' font-size='20' fill='%2322d3ee' text-anchor='middle'>w</text></svg>">
+<style>
+
+@font-face{font-family:'Bricolage Grotesque';src:url('assets/fonts/bricolage.woff2') format('woff2');font-weight:200 800}
+@font-face{font-family:'Geist';src:url('assets/fonts/geist.woff2') format('woff2');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url('assets/fonts/geist-mono.woff2') format('woff2');font-weight:100 900}
+:root{
+ --bg:#070808;--surface:#0d0e0f;--surface-2:#121415;--surface-3:#1a1c1e;--line:rgba(255,255,255,.08);--line-2:#2c2f32;
+ --fg:#f4f5f0;--fg-2:#c3c5be;--fg-3:#9c9e98;--fg-4:#7e807b;
+ --acc:#22d3ee;--acc-soft:#8be9f7;--acc-ink:#03161a;--vio:#8b7cff;--blue:#5fd0ff;--amber:#ffb547;
+ --display:'Bricolage Grotesque','Geist',system-ui,sans-serif;--sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1320px;margin:0 auto;padding:0 60px}
+.mono{font-family:var(--mono)}
+
+nav{height:72px;position:relative;z-index:5}
+nav .wrap{height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.logo{font-family:var(--sans);font-weight:700;font-size:27px;letter-spacing:-.045em;color:var(--fg);justify-self:start}
+.logo b{color:var(--acc);font-weight:700}
+.links{display:flex;gap:36px;font-size:15px;color:var(--fg-2)}
+.navcta{justify-self:end}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;white-space:nowrap}
+.btn.sm{height:42px;padding:0 20px;font-size:14.5px}
+.btn.acc{background:var(--acc);color:var(--acc-ink);box-shadow:0 0 0 1px rgba(34,211,238,.4),0 10px 36px -10px rgba(34,211,238,.65)}
+.btn.ghost{background:rgba(255,255,255,.02);color:var(--fg);border:1px solid var(--line-2);font-weight:500}
+.btn.block{width:100%}
+.btn.md{height:46px;font-size:15px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:58px 0 110px;text-align:center;
+ background:radial-gradient(70% 55% at 50% 0%, rgba(34,211,238,.09), rgba(0,0,0,0) 70%), radial-gradient(40% 30% at 85% 10%, rgba(139,124,255,.05), rgba(0,0,0,0) 70%)}
+.badge{display:inline-flex;align-items:center;gap:12px;height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.025);font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--fg-2);text-transform:uppercase}
+.sl{width:7px;height:7px;background:var(--acc);transform:skew(-18deg);border-radius:1px;box-shadow:0 0 10px var(--acc);display:inline-block;flex-shrink:0}
+h1{font-family:var(--display);font-weight:600;font-size:92px;line-height:.99;letter-spacing:-.04em;margin:30px auto 0;max-width:1240px}
+.flow{background-image:linear-gradient(90deg,var(--vio),var(--blue),var(--acc),var(--blue),var(--vio));background-size:200% 100%;background-position:30% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:26px auto 0;max-width:700px;font-size:19px;line-height:1.55;color:var(--fg-3)}
+.ctas{display:flex;gap:14px;justify-content:center;margin-top:34px}
+.micro{margin-top:22px;font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--fg-4)}
+
+/* before -> after */
+.ba{position:relative;margin:76px auto 0;width:1200px;display:grid;grid-template-columns:520px 120px 520px;align-items:center;text-align:left}
+.ba .lbl{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;color:var(--fg-4);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.ba .lbl.after{color:var(--acc)}
+.ba .panel{height:372px;border-radius:22px;border:1px solid var(--line);background:var(--surface);position:relative;overflow:hidden}
+.messy{padding:22px}
+.messy .sheet{position:absolute;left:22px;top:22px;width:330px;border-radius:10px;border:1px solid #2a2a26;background:#15140f;overflow:hidden;transform:rotate(-2deg)}
+.messy .fname{font-family:var(--mono);font-size:10.5px;color:#8a8478;padding:7px 10px;border-bottom:1px solid #2a2a26;background:#1b1a15}
+table.xl{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:10.5px;color:#a7a294}
+table.xl td{border:1px solid #26251f;padding:5px 7px;white-space:nowrap}
+table.xl td.h{color:#6f6b60;background:#1b1a15}
+.messy .warn{color:#ffb547}.messy .bad{color:#f87171;background:rgba(248,113,113,.12)}.messy .q{color:#d6b15c;background:rgba(214,177,92,.1)}
+.chat{position:absolute;border-radius:12px;padding:9px 12px;font-size:12px;line-height:1.35;max-width:210px;box-shadow:0 14px 30px -12px #000}
+.chat .who{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;opacity:.7;margin-bottom:3px}
+.chat.c1{right:18px;top:34px;background:#123a2c;color:#d7f5e6;transform:rotate(2deg)}
+.chat.c2{right:34px;top:118px;background:#1d2226;color:#d6dad8;transform:rotate(-1.5deg)}
+.csv{position:absolute;left:40px;bottom:26px;width:250px;border-radius:10px;border:1px solid #2a2a26;background:#15140f;transform:rotate(2.5deg);box-shadow:0 18px 36px -14px #000}
+.csv .fname{font-family:var(--mono);font-size:10.5px;color:#8a8478;padding:7px 10px;border-bottom:1px solid #2a2a26}
+.csv .rows{font-family:var(--mono);font-size:10.5px;color:#a7a294;padding:6px 10px;line-height:1.7}
+.chat.c3{right:20px;bottom:30px;background:#123a2c;color:#d7f5e6;transform:rotate(1deg)}
+.ba .mid{position:relative;height:372px;display:grid;place-items:center}
+.ba .mid .ln{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg, rgba(255,255,255,.08), rgba(34,211,238,.6))}
+.ba .mid .dot{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 14px var(--acc);top:calc(50% - 4px)}
+.ba .mid .hub{position:relative;z-index:2;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#0a1416;border:1px solid rgba(34,211,238,.5);color:var(--acc);box-shadow:0 0 40px -6px rgba(34,211,238,.55)}
+.afterp{border-color:rgba(34,211,238,.28)!important;box-shadow:0 0 80px -30px rgba(34,211,238,.45);background:linear-gradient(180deg,#0c1214,#0b0c0d)!important}
+.dash{padding:18px 20px}
+.dash .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.dash .top .t{font-weight:600;font-size:14px}
+.dash .top .live{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--acc);display:flex;align-items:center;gap:7px}
+.dash .top .live i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:rgba(255,255,255,.02)}
+.kpi .k{font-size:11px;color:var(--fg-4)}
+.kpi .v{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:-.02em;margin-top:3px}
+.kpi .d{font-size:10.5px;color:#4ade80;margin-top:2px}
+.chart{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px 12px 6px;background:rgba(255,255,255,.015)}
+.chart .ct{display:flex;justify-content:space-between;font-size:11.5px;color:var(--fg-3);margin-bottom:4px}
+.rows3{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.r3{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--fg-2);padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04)}
+.pillok{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#4ade80;background:rgba(74,222,128,.1);border-radius:999px;padding:3px 8px}
+
+/* sections */
+section{padding:120px 0 0;position:relative}
+.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+.eyebrow .sl{width:6.5px;height:6.5px}
+h2{font-family:var(--display);font-weight:600;font-size:66px;line-height:.99;letter-spacing:-.04em}
+h2 .dim{color:var(--fg-3)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+.head .lead{max-width:430px;color:var(--fg-3);font-size:17px;line-height:1.55}
+.more{color:var(--acc);font-weight:500;font-size:16px;white-space:nowrap}
+
+/* what we fix */
+.fix{display:grid;grid-template-columns:470px 1fr;gap:40px;align-items:start}
+.pains{display:flex;flex-direction:column;gap:10px}
+.pain{display:flex;gap:18px;align-items:center;padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.012)}
+.pain .n{font-family:var(--mono);font-size:12.5px;color:var(--fg-4)}
+.pain .q{font-family:var(--display);font-weight:500;font-size:25px;line-height:1.15;letter-spacing:-.02em;color:var(--fg-3)}
+.pain.on{background:var(--surface);border-color:rgba(34,211,238,.35);box-shadow:0 0 50px -24px rgba(34,211,238,.6);position:relative}
+.pain.on:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.pain.on .n{color:var(--acc)}
+.pain.on .q{color:var(--fg);font-weight:600}
+.fixpanel{border-radius:24px;border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.fixvis{position:relative;height:440px;background:radial-gradient(60% 60% at 70% 40%, rgba(34,211,238,.07), rgba(0,0,0,0) 70%), #0a0b0c;border-bottom:1px solid var(--line);overflow:hidden}
+.fixvis .sheet{position:absolute;left:34px;top:40px;width:380px;border-radius:12px;border:1px solid #2a2a26;background:#15140f;overflow:hidden;transform:rotate(-1.5deg);opacity:.95}
+.fixvis .sheet .fname{font-family:var(--mono);font-size:11px;color:#8a8478;padding:8px 12px;border-bottom:1px solid #2a2a26;background:#1b1a15}
+.fixvis .sheet table.xl{font-size:11.5px}
+.fixvis .sheet table.xl td{padding:7px 9px}
+.fixvis .scan{position:absolute;left:34px;top:40px;width:3px;height:262px;background:linear-gradient(180deg,transparent,var(--acc),transparent);box-shadow:0 0 18px var(--acc);transform:translateX(250px) rotate(-1.5deg)}
+.fixvis .clean{position:absolute;right:30px;top:118px;width:330px;border-radius:16px;border:1px solid rgba(34,211,238,.3);background:#0c1113;padding:16px;box-shadow:0 30px 60px -20px #000, 0 0 60px -24px rgba(34,211,238,.5)}
+.fixvis .clean .t{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:12px}
+.fixvis .clean .t span{font-family:var(--mono);font-size:10px;color:var(--acc);letter-spacing:.12em}
+.mini2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini2 .kpi{padding:9px 10px}.mini2 .kpi .v{font-size:20px}
+.fixvis .toast{position:absolute;right:54px;bottom:26px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#0c1113;border:1px solid rgba(34,211,238,.35);font-size:12.5px;color:var(--fg-2);box-shadow:0 20px 40px -18px #000}
+.fixvis .toast i{width:18px;height:18px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:11px;font-style:normal;font-weight:700}
+.fixdesc{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:30px 34px 34px}
+.fixdesc .k{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--acc);margin-bottom:12px}
+.fixdesc h3{font-family:var(--display);font-weight:600;font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.fixdesc p{margin-top:12px;color:var(--fg-3);font-size:15.5px;line-height:1.55}
+.fixdesc ul{list-style:none;display:flex;flex-direction:column;gap:11px;padding-top:26px}
+.fixdesc li{display:flex;gap:11px;font-size:15.5px;color:var(--fg-2)}
+.fixdesc li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);margin-top:8px;flex-shrink:0}
+
+/* showcase */
+.note{display:flex;gap:12px;align-items:flex-start;padding:16px 20px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.015);color:var(--fg-3);font-size:14.5px;line-height:1.5;margin:-20px 0 36px}
+.note .sl{margin-top:7px}
+.note b{color:var(--fg-2);font-weight:600}
+.cards{display:flex;flex-direction:column;gap:28px}
+.sc{display:grid;grid-template-columns:58% 42%;height:640px;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.ban{position:relative;overflow:hidden;padding:44px 0 0 46px}
+.ban .pill{display:inline-flex;align-items:center;height:30px;padding:0 13px;border-radius:999px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.08)}
+.ban h3{font-family:var(--display);font-weight:700;font-size:50px;line-height:1.0;letter-spacing:-.035em;color:#fff;margin-top:26px;max-width:640px;position:relative;z-index:2}
+.ban h3 em{font-style:normal}
+.ban .bd{margin-top:18px;font-size:16.5px;line-height:1.5;max-width:232px;color:rgba(255,255,255,.82);position:relative;z-index:2}
+.ban .stats{display:flex;gap:10px;margin-top:22px;position:relative;z-index:2}
+.ban .st{min-width:104px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08)}
+.ban .st b{display:block;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.02em;color:#fff}
+.ban .st span{display:block;font-size:12px;color:rgba(255,255,255,.75);margin-top:1px}
+.ban .wm{position:absolute;left:46px;bottom:30px;font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.22em;color:rgba(255,255,255,.55)}
+.desk{position:absolute;right:-70px;top:236px;width:470px;border-radius:14px 0 0 0;overflow:hidden;border:1px solid rgba(255,255,255,.25);background:#fff;box-shadow:0 30px 70px -20px rgba(0,0,0,.55)}
+.desk .bar,.phone .bar{height:26px;display:flex;align-items:center;gap:6px;padding:0 11px;background:#f1f2f4;border-bottom:1px solid #e2e4e8}
+.desk .bar i,.phone .bar i{width:8px;height:8px;border-radius:50%;background:#cfd3d9;display:block}
+.desk .bar span{margin-left:10px;font-family:var(--mono);font-size:10px;color:#7b818a}
+.desk .scr{height:404px;overflow:hidden;background:#fff}
+.desk .scr img,.phone .scr img{display:block;width:100%}
+.phone{position:absolute;right:236px;top:372px;width:172px;height:340px;border-radius:28px;padding:7px;background:#0b0c0e;border:1px solid rgba(255,255,255,.25);box-shadow:0 30px 60px -18px rgba(0,0,0,.65);z-index:3}
+.phone .inner{width:100%;height:100%;border-radius:22px;overflow:hidden;background:#fff;position:relative}
+.phone .notch{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:52px;height:14px;border-radius:10px;background:#0b0c0e;z-index:4}
+.phone .scr{height:100%;overflow:hidden}
+.ban.light{background:linear-gradient(160deg,#f7f5ef,#ece8dc)}
+.ban.light .pill{border-color:rgba(20,20,20,.2);color:#1b1b1b;background:rgba(20,20,20,.04)}
+.ban.light h3{color:#141414}
+.ban.light .bd{color:#4a4a46}
+.ban.light .st{border-color:rgba(20,20,20,.14);background:rgba(255,255,255,.6)}
+.ban.light .st b{color:#141414}.ban.light .st span{color:#55554f}
+.ban.light .wm{color:rgba(20,20,20,.4)}
+.ban.light .desk{border-color:rgba(0,0,0,.12)}
+.ban.attriboard{background:radial-gradient(80% 70% at 80% 90%, #2563eb 0%, rgba(37,99,235,0) 70%), linear-gradient(150deg,#0b1a3d,#122a66)}
+.ban.attriboard h3 em{color:#7dd3fc}
+.ban.dispatch{background:radial-gradient(80% 70% at 85% 100%, #4338ca 0%, rgba(67,56,202,0) 70%), linear-gradient(150deg,#0b1026,#1e1b4b)}
+.ban.dispatch h3 em{color:#a5b4fc}
+.ban.margin h3 em{color:#7c3aed}
+.ban.quote{background:radial-gradient(80% 70% at 85% 100%, #f59e0b 0%, rgba(245,158,11,0) 70%), linear-gradient(150deg,#fbbf24,#f59e0b)}
+.ban.quote .pill{border-color:rgba(40,20,0,.25);color:#2a1600;background:rgba(255,255,255,.25)}
+.ban.quote h3{color:#1f1200}.ban.quote h3 em{color:#7c2d12}
+.ban.quote .bd{color:rgba(31,18,0,.78)}
+.ban.quote .st{border-color:rgba(40,20,0,.18);background:rgba(255,255,255,.3)}
+.ban.quote .st b{color:#1f1200}.ban.quote .st span{color:rgba(31,18,0,.7)}
+.ban.quote .wm{color:rgba(31,18,0,.45)}
+.ban.chair{background:radial-gradient(80% 70% at 85% 100%, #14b8a6 0%, rgba(20,184,166,0) 70%), linear-gradient(150deg,#042f2e,#0f5f59)}
+.ban.chair h3 em{color:#5eead4}
+.ban.client{background:radial-gradient(80% 70% at 85% 100%, #7c3aed 0%, rgba(124,58,237,0) 70%), linear-gradient(150deg,#1e1b2e,#2e2650)}
+.ban.client h3 em{color:#c4b5fd}
+
+.info{padding:48px 46px 42px;display:flex;flex-direction:column;background:var(--surface)}
+.info .cat{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.info .cat.concept{color:var(--fg-3)}
+.info h3{font-family:var(--display);font-weight:600;font-size:38px;line-height:1.06;letter-spacing:-.03em;margin-top:20px}
+.info .d{margin-top:18px;color:var(--fg-3);font-size:16.5px;line-height:1.55}
+.info .mets{margin-top:auto;border-top:1px solid var(--line);padding-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.info .mets b{display:block;font-family:var(--display);font-weight:600;font-size:27px;letter-spacing:-.02em;white-space:nowrap}
+.info .mets span{display:block;margin-top:6px;font-size:13px;line-height:1.35;color:var(--fg-3)}
+.info .lnk{margin-top:30px;color:var(--fg);font-weight:500;font-size:16px;display:inline-flex;gap:8px}
+
+/* promises */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:34px 36px 36px}
+.pcard .n{font-family:var(--mono);font-size:13px;color:var(--acc);letter-spacing:.1em}
+.pcard h3{font-family:var(--display);font-weight:600;font-size:32px;letter-spacing:-.03em;margin-top:18px}
+.pcard p{margin-top:14px;color:var(--fg-3);font-size:17px;line-height:1.55;max-width:500px}
+
+/* comparison */
+.cmp{position:relative;display:grid;grid-template-columns:230px repeat(4,1fr);margin-top:20px}
+.cmp .hl{position:absolute;top:-22px;bottom:-22px;left:230px;width:calc((100% - 230px)/4);border-radius:24px;border:1px solid rgba(34,211,238,.55);background:linear-gradient(180deg,rgba(34,211,238,.09),rgba(34,211,238,.02));box-shadow:0 0 60px -24px rgba(34,211,238,.6)}
+.cmp .c{position:relative;z-index:1;padding:22px 22px;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.4;color:var(--fg-3);display:flex;align-items:center;gap:10px}
+.cmp .hd{font-family:var(--display);font-weight:600;font-size:21px;color:var(--fg-2);letter-spacing:-.02em;border-bottom:none;padding-top:10px;padding-bottom:26px}
+.cmp .hd.us{color:var(--acc)}
+.cmp .rl{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-4)}
+.cmp .us{color:var(--fg)}
+.cmp .us .ck{color:var(--acc);font-weight:700}
+.cmp .last{border-bottom:none}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.plan{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px 26px 28px;display:flex;flex-direction:column}
+.plan.pop{border-color:rgba(34,211,238,.45);background:linear-gradient(180deg, rgba(34,211,238,.07), rgba(34,211,238,.015) 60%), var(--surface);box-shadow:0 0 60px -25px rgba(34,211,238,.5)}
+.poptag{position:absolute;top:-14px;left:26px;background:var(--acc);color:var(--acc-ink);font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;padding:6px 12px;border-radius:999px;font-weight:600}
+.plan .k{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--fg-4)}
+.plan h3{font-family:var(--display);font-weight:600;font-size:25px;line-height:1.12;letter-spacing:-.03em;margin-top:14px;min-height:56px}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:18px}
+.price b{font-family:var(--display);font-weight:600;font-size:52px;letter-spacing:-.04em}
+.price span{font-family:var(--mono);font-size:12px;color:var(--fg-3);letter-spacing:.08em;white-space:nowrap}
+.plan .desc{margin-top:12px;color:var(--fg-3);font-size:15px;line-height:1.5;min-height:90px}
+.plan ul{list-style:none;margin:18px 0 26px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:11px}
+.plan li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--fg-2);line-height:1.4}
+.chk{color:var(--acc);font-weight:600}
+.plan .btn{margin-top:auto}
+
+/* process */
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin-top:10px}
+.steps:before{content:"";position:absolute;left:22px;right:0;top:22px;height:1px;background:linear-gradient(90deg, rgba(34,211,238,.55), rgba(34,211,238,.12))}
+.step{position:relative}
+.step .n{width:45px;height:45px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:var(--acc);border:1px solid rgba(34,211,238,.45);background:var(--bg);position:relative;z-index:1;box-shadow:0 0 22px -6px rgba(34,211,238,.5)}
+.step h3{font-family:var(--display);font-weight:600;font-size:25px;letter-spacing:-.02em;margin-top:26px}
+.step p{margin-top:10px;color:var(--fg-3);font-size:15.5px;line-height:1.5;padding-right:8px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:420px 1fr;gap:40px;align-items:start}
+.faq .left p{margin-top:20px;color:var(--fg-3);font-size:17px}
+.qs{display:flex;flex-direction:column}
+.q{border-bottom:1px solid var(--line)}
+.q:first-child{border-top:1px solid var(--line)}
+.qh{display:flex;align-items:center;gap:22px;padding:26px 4px;font-size:21px;font-weight:500}
+.qh .n{font-family:var(--mono);font-size:13px;color:var(--fg-4)}
+.qh .ic{margin-left:auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--fg-2);font-size:20px}
+.q.open .qh .ic{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.qa{padding:0 60px 28px 48px;color:var(--fg-3);font-size:17px;line-height:1.6;max-width:720px}
+
+/* cta + footer */
+.cta{position:relative;margin-top:130px;padding:110px 0 150px;text-align:center;overflow:hidden}
+.cta h2{font-size:76px}
+.cta p{margin:24px auto 0;max-width:580px;color:var(--fg-3);font-size:18px;line-height:1.55}
+.arcglow{position:absolute;left:50%;bottom:-30%;width:1260px;height:640px;transform:translateX(-50%);background:radial-gradient(closest-side, rgba(34,211,238,.16), rgba(0,0,0,0));pointer-events:none}
+.arc{position:absolute;left:50%;top:80%;width:180%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border-top:1px solid rgba(34,211,238,.55);background:var(--bg);box-shadow:0 -1px 0 rgba(34,211,238,.25),0 -30px 80px -20px rgba(34,211,238,.35)}
+.arcline{position:absolute;left:50%;top:80%;height:1px;width:46%;transform:translateX(-50%);background:linear-gradient(90deg, transparent, var(--acc-soft), transparent)}
+footer{position:relative;background:var(--bg);border-top:1px solid var(--line);padding:64px 0 28px}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+.fgrid .logo{font-size:28px}
+.fdesc{margin-top:16px;color:var(--fg-3);font-size:15.5px;line-height:1.55;max-width:340px}
+.fcol h4{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--fg-4);text-transform:uppercase;margin-bottom:18px}
+.fcol div{display:flex;flex-direction:column;gap:12px;color:var(--fg-2);font-size:15.5px}
+.fcol .acc{color:var(--acc)}
+.fbottom{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--fg-4);font-size:13.5px;font-family:var(--mono);letter-spacing:.04em}
+
+/* mini UIs (QuotePilot, ClientDesk) */
+.mui{font-family:var(--sans);color:#0f172a;background:#f8fafc;height:100%;font-size:11px}
+.mdesk{display:grid;grid-template-columns:118px 1fr;height:100%}
+.mside{background:#fff;border-right:1px solid #e6e8ee;padding:12px 10px}
+.mside .brand{display:flex;align-items:center;gap:6px;font-weight:700;font-size:12px;margin-bottom:14px}
+.mside .brand i{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:10px}
+.mside div.it{padding:6px 8px;border-radius:6px;color:#475569;margin-bottom:2px;font-size:10.5px}
+.mside div.it.on{background:#f1f5f9;color:#0f172a;font-weight:600}
+.mmain{padding:12px 14px;overflow:hidden}
+.mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.mtop .h{font-weight:700;font-size:14px}
+.mtop .s{color:#64748b;font-size:10px;margin-top:2px}
+.tagm{font-size:9.5px;padding:3px 7px;border-radius:999px;background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}
+.stepper{display:flex;gap:4px;margin-bottom:10px}
+.stepper span{flex:1;height:5px;border-radius:4px;background:#e2e8f0}
+.stepper span.f{background:#f59e0b}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.opt{border:1px solid #e2e8f0;background:#fff;border-radius:9px;padding:9px 10px}
+.opt.on{border-color:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.18)}
+.opt b{display:block;font-size:11px}.opt span{color:#64748b;font-size:9.5px}
+.est{margin-top:9px;border-radius:10px;background:#1f1200;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.est .l{font-size:10px;color:#fcd9a0}.est .v{font-weight:700;font-size:18px}
+.est .b{background:#f59e0b;color:#1f1200;font-weight:700;border-radius:7px;padding:6px 9px;font-size:10px}
+.pipe{margin-top:9px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;overflow:hidden}
+.pipe .pr{display:grid;grid-template-columns:1.3fr 1fr .8fr .8fr;padding:6px 10px;border-bottom:1px solid #f1f5f9;font-size:10px;align-items:center}
+.pipe .pr.h{color:#94a3b8;font-size:9px;text-transform:uppercase;letter-spacing:.06em}
+.stt{font-size:9px;padding:2px 6px;border-radius:999px;justify-self:start}
+.stt.g{background:#dcfce7;color:#15803d}.stt.a{background:#fef3c7;color:#b45309}.stt.b{background:#dbeafe;color:#1d4ed8}
+.mphone{padding:26px 10px 10px;height:100%;background:#f8fafc}
+.mphone .h{font-weight:700;font-size:13px;margin-bottom:3px}
+.mphone .s{font-size:9.5px;color:#64748b;margin-bottom:10px}
+.mphone .opt{margin-bottom:6px;padding:8px 9px}
+.mphone .est{flex-direction:column;align-items:flex-start;gap:6px}
+.mphone .est .b{width:100%;text-align:center}
+.kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:9px}
+.kc{background:#fff;border:1px solid #e6e8ee;border-radius:9px;padding:8px 9px}
+.kc .k{font-size:9px;color:#64748b}.kc .v{font-weight:700;font-size:15px;margin-top:2px}.kc .d{font-size:8.5px;color:#16a34a}
+.deliv{border:1px solid #e6e8ee;border-radius:10px;background:#fff;overflow:hidden}
+.deliv .dr{display:grid;grid-template-columns:1.6fr .8fr .7fr;padding:6px 10px;border-bottom:1px solid #f1f5f9;font-size:10px;align-items:center}
+.deliv .dr.h{color:#94a3b8;font-size:9px;text-transform:uppercase;letter-spacing:.06em}
+.bar{height:5px;border-radius:4px;background:#ede9fe;overflow:hidden}.bar i{display:block;height:100%;background:#7c3aed}
+.stt.v{background:#ede9fe;color:#6d28d9}
+
+/* v3 additions */
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:20px}
+.steps.three{grid-template-columns:repeat(3,1fr);gap:48px}
+.steps.three .step p{font-size:17px;max-width:340px}
+.head.center{justify-content:center;text-align:center}
+.show{display:flex;flex-direction:column;gap:36px}
+.showcard{border-radius:28px;border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.showcard .shot{display:block;background:#0a0b0c;border-bottom:1px solid var(--line)}
+.showcard .shot img{display:block;width:100%;height:auto}
+.smeta{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:30px 38px 32px}
+.smeta .cat{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.smeta h3{font-family:var(--display);font-weight:600;font-size:32px;letter-spacing:-.03em;margin-top:10px}
+.smeta p{margin-top:10px;color:var(--fg-3);font-size:16px;line-height:1.55;max-width:680px}
+.stags{display:flex;flex-direction:column;gap:9px;align-items:flex-end}
+.stags span{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--fg-2);border:1px solid var(--line);border-radius:999px;padding:7px 13px;white-space:nowrap;background:rgba(255,255,255,.02)}
+.offer{display:grid;grid-template-columns:1fr 1fr;border-radius:32px;overflow:hidden;border:1px solid rgba(34,211,238,.4);background:linear-gradient(160deg,rgba(34,211,238,.08),rgba(34,211,238,.015) 55%),var(--surface);box-shadow:0 0 120px -50px rgba(34,211,238,.6)}
+.offer-l{padding:56px 56px 52px}
+.offer .k{font-family:var(--mono);font-size:13px;letter-spacing:.18em;color:var(--acc)}
+.offer h3{font-family:var(--display);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.035em;margin-top:18px}
+.oprice{display:flex;align-items:baseline;gap:14px;margin-top:34px}
+.oprice span{font-family:var(--mono);font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3)}
+.oprice b{font-family:var(--display);font-weight:600;font-size:92px;letter-spacing:-.05em;line-height:1}
+.odesc{margin-top:20px;color:var(--fg-2);font-size:17.5px;line-height:1.55;max-width:460px}
+.offer-l .btn{margin-top:32px}
+.omicro{margin-top:18px;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--fg-4)}
+.offer-r{padding:56px 52px;border-left:1px solid var(--line);background:rgba(0,0,0,.22)}
+.offer-r .oh{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3);margin-bottom:26px}
+.offer-r ul{list-style:none;display:flex;flex-direction:column;gap:22px}
+.offer-r li{display:flex;gap:16px;align-items:flex-start}
+.offer-r .chk{flex-shrink:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(34,211,238,.12);color:var(--acc);font-size:13px;font-weight:700;margin-top:1px}
+.offer-r b{display:block;font-weight:600;font-size:18px}
+.offer-r span:not(.chk){display:block;margin-top:4px;color:var(--fg-3);font-size:15px;line-height:1.5}
+.intake{display:grid;grid-template-columns:460px 1fr;gap:64px;align-items:start;border-radius:32px;border:1px solid var(--line);background:radial-gradient(60% 80% at 0% 0%,rgba(34,211,238,.07),transparent 70%),var(--surface);padding:60px}
+.intake-l p{margin-top:22px;color:var(--fg-3);font-size:17.5px;line-height:1.55}
+.isteps{list-style:none;margin-top:36px;display:flex;flex-direction:column;gap:18px}
+.isteps li{display:flex;gap:16px;color:var(--fg-2);font-size:16px;line-height:1.45}
+.isteps span{font-family:var(--mono);font-size:12.5px;color:var(--acc);padding-top:3px}
+.iform{display:flex;flex-direction:column;gap:18px}
+.iform .frow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.iform label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--fg-2);font-weight:500}
+.iform input[type=text],.iform input[type=email],.iform textarea{width:100%;background:#0a0b0c;border:1px solid var(--line-2);border-radius:14px;color:var(--fg);font:inherit;font-size:16px;padding:14px 16px;outline:none;transition:border-color .15s,box-shadow .15s}
+.iform textarea{resize:vertical;min-height:130px}
+.iform input:focus,.iform textarea:focus{border-color:rgba(34,211,238,.6);box-shadow:0 0 0 3px rgba(34,211,238,.12)}
+.iform input::placeholder,.iform textarea::placeholder{color:#5f615d}
+.file{position:relative}
+.file input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.fname2{display:flex;align-items:center;height:50px;padding:0 16px;border:1px dashed var(--line-2);border-radius:14px;color:var(--fg-3);font-weight:400;cursor:pointer;background:rgba(255,255,255,.012)}
+.file input[type=file]:focus + .fname2{border-color:rgba(34,211,238,.6)}
+.ferr{color:#ff8a8a;font-size:14.5px}
+.iform .btn{border:none;cursor:pointer;font-family:inherit;margin-top:4px}
+.fnote{text-align:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-4)}
+.idone{border-radius:22px;border:1px solid rgba(34,211,238,.35);background:#0a1113;padding:40px}
+.idone .ok i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--acc-ink);font-style:normal;font-weight:700;font-size:20px}
+.idone h3{font-family:var(--display);font-weight:600;font-size:32px;letter-spacing:-.03em;margin-top:22px}
+.idone p{margin-top:12px;color:var(--fg-3);font-size:16px;line-height:1.55}
+.dsum{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.8;color:var(--fg-2);white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.015)}
+.dactions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.dactions .btn{cursor:pointer;font-family:inherit}
+.q .qa{display:block}
+@media (max-width:1100px){
+ .wrap{padding:0 28px}.ba{width:100%;grid-template-columns:1fr}.ba .mid{display:none}
+ .fix,.faq,.intake{grid-template-columns:1fr}.offer{grid-template-columns:1fr}.offer-r{border-left:none;border-top:1px solid var(--line)}
+ h1{font-size:64px}h2{font-size:48px}.smeta{grid-template-columns:1fr}.stags{align-items:flex-start;flex-direction:row;flex-wrap:wrap}
+}
+@media (max-width:720px){
+ .links{display:none}nav .wrap{grid-template-columns:1fr auto}h1{font-size:44px}h2,.cta h2{font-size:38px}
+ .steps.three,.why,.iform .frow{grid-template-columns:1fr}.ctas{flex-direction:column;align-items:center}
+ .intake,.offer-l,.offer-r{padding:32px 22px}.cmp{overflow-x:auto}.fgrid{grid-template-columns:1fr 1fr}
+}
+
+</style>
+</head>
+<body>
+
+
+<nav><div class="wrap">
+  <a class="logo" href="#">webuild<b>what.</b></a>
+  <div class="links"><a href="#fix">What we fix</a><a href="#work">Showcase</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <div class="navcta"><a class="btn acc sm" href="#intake">Send your spreadsheet →</a></div>
+</div></nav>
+
+<header class="hero">
+  <div class="badge"><span class="sl"></span>AI developer agency · Spreadsheet-to-Software · From $450</div>
+  <h1>Messy spreadsheets into<br><span class="flow">custom web software.</span></h1>
+  <p class="sub">WeBuildWhat is an AI developer agency that turns messy spreadsheets, CSVs and manual ops sheets into custom web software you own outright. One flat price from $450. Live in days. Zero sales calls.</p>
+  <div class="ctas">
+    <a class="btn acc" href="#intake">Send your spreadsheet →</a>
+    <a class="btn ghost" href="#work">See the showcases →</a>
+  </div>
+  <div class="micro">FIXED PRICE UPFRONT · LIVE IN DAYS · YOU OWN THE CODE · NO SALES CALLS</div>
+
+  <div class="ba">
+    <div>
+      <div class="lbl">Before: Messy spreadsheets, chat threads &amp; manual CSVs</div>
+      <div class="panel messy">
+        <div class="sheet">
+          <div class="fname">ops_tracker_v3_USE_THIS.xlsx</div>
+          <table class="xl">
+            <tr><td class="h"></td><td class="h">A</td><td class="h">B</td><td class="h">C</td><td class="h">D</td></tr>
+            <tr><td class="h">1</td><td>Klang install</td><td class="q">tbc?</td><td>$1,820</td><td class="warn">follow up</td></tr>
+            <tr><td class="h">2</td><td>Harbour audit</td><td>wip</td><td class="bad">#VALUE!</td><td></td></tr>
+            <tr><td class="h">3</td><td>Lumen Studio</td><td class="q">done maybe</td><td>$3,100</td><td class="warn">invoiced?</td></tr>
+            <tr><td class="h">4</td><td>T. Wong</td><td></td><td>540</td><td>ask Mei</td></tr>
+            <tr><td class="h">5</td><td>Orchid Cafe</td><td class="q">dup row?</td><td class="bad">#VALUE!</td><td></td></tr>
+            <tr><td class="h">6</td><td>Cedar Yoga</td><td>??</td><td>$980</td><td class="warn">remind</td></tr>
+          </table>
+        </div>
+        <div class="chat c1"><div class="who">WHATSAPP · OPS GROUP</div>Did anyone send the invoice to Aiman?</div>
+        <div class="chat c2"><div class="who">WHATSAPP · MEI</div>Is this the newest version?</div>
+        <div class="csv"><div class="fname">leads_export_oct.csv</div><div class="rows">name,source,status,value<br>?,?,manual,<br>copied 14 Oct…</div></div>
+        <div class="chat c3"><div class="who">EMAIL</div>Can you resend last month's report?</div>
+      </div>
+    </div>
+    <div class="mid"><div class="ln"></div><div class="dot" style="left:14px;opacity:.5"></div><div class="dot" style="right:14px"></div><div class="hub"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></div></div>
+    <div>
+      <div class="lbl after"><span class="sl"></span>After: Custom web software you own — built in days</div>
+      <div class="panel afterp dash">
+        <div class="top"><div class="t">Operations overview</div><div class="live"><i></i>LIVE · SAMPLE DATA</div></div>
+        <div class="kpis">
+          <div class="kpi"><div class="k">Open jobs</div><div class="v">14</div><div class="d">3 scheduled today</div></div>
+          <div class="kpi"><div class="k">Invoiced this week</div><div class="v">$18,450</div><div class="d">▲ 8.2%</div></div>
+          <div class="kpi"><div class="k">Collected</div><div class="v">$15,920</div><div class="d">96.5% collected</div></div>
+        </div>
+        <div class="chart">
+          <div class="ct"><span>Revenue vs. collected · weekly</span><span>Auto-updated</span></div>
+          <svg viewBox="0 0 460 110" width="100%" height="96"><defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 80 C40 70 60 60 100 64 S160 50 200 46 S260 52 300 38 S380 30 460 20 L460 110 L0 110Z" fill="url(#g1)"/>
+            <path d="M0 80 C40 70 60 60 100 64 S160 50 200 46 S260 52 300 38 S380 30 460 20" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
+            <path d="M0 92 C50 88 80 84 120 82 S200 76 240 72 S340 66 460 58" fill="none" stroke="#8b7cff" stroke-width="2" stroke-dasharray="5 5"/>
+          </svg>
+        </div>
+        <div class="rows3">
+          <div class="r3"><span>Job #231 · finished, invoice drafted</span><span class="pillok">AUTO</span></div>
+          <div class="r3"><span>Payment in · $2,400 · status updated</span><span class="pillok">SYNCED</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="fix"><div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow"><span class="sl"></span>What we fix</div><h2>Running the business<br><span class="dim">out of spreadsheets?</span></h2></div>
+    <p class="lead">Five spreadsheet problems owners describe to us all the time, and the custom web software we build to replace them.</p>
+  </div>
+  <div class="fix">
+    <div class="pains">
+      <div class="pain on"><span class="n">01</span><span class="q">“Our numbers live in five different spreadsheets.”</span></div>
+      <div class="pain"><span class="n">02</span><span class="q">“The team retypes the same data every day.”</span></div>
+      <div class="pain"><span class="n">03</span><span class="q">“Every Monday starts with another CSV export.”</span></div>
+      <div class="pain"><span class="n">04</span><span class="q">“Formulas break and nobody knows which version is newest.”</span></div>
+      <div class="pain"><span class="n">05</span><span class="q">“We're paying per seat for software that doesn't fit.”</span></div>
+    </div>
+    <div class="fixpanel">
+      <div class="fixvis">
+        <div class="sheet">
+          <div class="fname">master_numbers_v3_USE_THIS.xlsx · 4 tabs</div>
+          <table class="xl">
+            <tr><td class="h"></td><td class="h">A</td><td class="h">B</td><td class="h">C</td><td class="h">D</td></tr>
+            <tr><td class="h">1</td><td>Klang install</td><td class="q">tbc?</td><td>$1,820</td><td class="warn">follow up</td></tr>
+            <tr><td class="h">2</td><td>Harbour audit</td><td>wip</td><td class="bad">#VALUE!</td><td></td></tr>
+            <tr><td class="h">3</td><td>Lumen Studio</td><td class="q">done maybe</td><td>$3,100</td><td class="warn">invoiced?</td></tr>
+            <tr><td class="h">4</td><td>T. Wong</td><td></td><td>540</td><td>ask Mei</td></tr>
+            <tr><td class="h">5</td><td>Orchid Cafe</td><td class="q">dup row?</td><td>$2,450</td><td></td></tr>
+            <tr><td class="h">6</td><td>Cedar Yoga</td><td>??</td><td class="bad">#VALUE!</td><td class="warn">remind</td></tr>
+            <tr><td class="h">7</td><td colspan="4">4 tabs · updated by ??? · 3 broken links</td></tr>
+          </table>
+        </div>
+        <div class="scan"></div>
+        <div class="clean">
+          <div class="t">Live dashboard <span>SYNCED</span></div>
+          <div class="mini2">
+            <div class="kpi"><div class="k">Open jobs</div><div class="v">14</div><div class="d">▲ 3 today</div></div>
+            <div class="kpi"><div class="k">Invoiced</div><div class="v">$18,450</div><div class="d">▲ 8.2%</div></div>
+            <div class="kpi"><div class="k">Collected</div><div class="v">$15,920</div><div class="d">96.5%</div></div>
+            <div class="kpi"><div class="k">Crew use</div><div class="v">91%</div><div class="d">▲ 6 pts</div></div>
+          </div>
+        </div>
+        <div class="toast"><i>✓</i>Weekly report generated and sent. No copy-paste.</div>
+      </div>
+      <div class="fixdesc">
+        <div><div class="k">SPREADSHEET → SOFTWARE</div><h3>Every number in one live screen.</h3><p>We turn your sheets, CSV exports and manual ops trackers into one custom web dashboard, shaped around how your team already works.</p></div>
+        <ul><li>Live KPIs instead of weekly copy-paste</li><li>Clean views for owners and staff</li><li>Reports that update on their own</li><li>Your existing data cleaned up and migrated</li></ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow"><span class="sl"></span>Showcase</div><h2>Spreadsheet in.<br><span class="dim">Web dashboard out.</span></h2></div>
+    <p class="lead">Six desktop web dashboards, each built around a different industry's ops spreadsheet. Full sidebar, KPIs, charts and tables.</p>
+  </div>
+  <div class="note"><span class="sl"></span><div><b>About these builds:</b> concept builds that show the kind of custom web software we deliver, filled with sample data and generic business names. None of the figures are client results.</div></div>
+  <div class="show">
+    <article class="showcard">
+      <a class="shot" href="assets/home-services-dispatch.webp" target="_blank" rel="noopener"><img src="assets/home-services-dispatch.webp" width="2000" height="1125" loading="eager" decoding="async" alt="Home Services web dashboard showcase: Dispatch board for crews, jobs and margins."></a>
+      <div class="smeta">
+        <div class="stext">
+          <div class="cat">01 · Home Services</div>
+          <h3>Dispatch board for crews, jobs and margins.</h3>
+          <p>Built for a home services business to see crew margins, weekly revenue vs. crew cost, and today's jobs on one live dispatch board.</p>
+        </div>
+        <div class="stags"><span>Crew margins &amp; weekly revenue</span><span>Jobs &amp; dispatch board</span><span>Replaces a 6-tab ops spreadsheet</span></div>
+      </div>
+    </article>
+    <article class="showcard">
+      <a class="shot" href="assets/ecommerce-profit.webp" target="_blank" rel="noopener"><img src="assets/ecommerce-profit.webp" width="2000" height="1125" loading="eager" decoding="async" alt="E-Commerce web dashboard showcase: True net profit after every cost."></a>
+      <div class="smeta">
+        <div class="stext">
+          <div class="cat">02 · E-Commerce</div>
+          <h3>True net profit after every cost.</h3>
+          <p>Built for an e-commerce business to see true net profit after COGS, fees and ad spend, plus SKU margins and blended ROAS in one place.</p>
+        </div>
+        <div class="stags"><span>Net profit, margin &amp; ROAS</span><span>Top SKU profitability</span><span>Store + ad spend in one view</span></div>
+      </div>
+    </article>
+    <article class="showcard">
+      <a class="shot" href="assets/clinic-operations.webp" target="_blank" rel="noopener"><img src="assets/clinic-operations.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="Clinic Ops web dashboard showcase: Chair utilization and daily revenue by location."></a>
+      <div class="smeta">
+        <div class="stext">
+          <div class="cat">03 · Clinic Ops</div>
+          <h3>Chair utilization and daily revenue by location.</h3>
+          <p>Built for a clinic group to track chair utilization, a live room and chair schedule, and daily revenue across all 3 clinics.</p>
+        </div>
+        <div class="stags"><span>Live room &amp; chair schedule</span><span>Daily revenue by location</span><span>Appointments &amp; check-ins</span></div>
+      </div>
+    </article>
+    <article class="showcard">
+      <a class="shot" href="assets/logistics-warehouse.webp" target="_blank" rel="noopener"><img src="assets/logistics-warehouse.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="Logistics &amp; Warehouse web dashboard showcase: Stock across every warehouse, plus incoming shipments."></a>
+      <div class="smeta">
+        <div class="stext">
+          <div class="cat">04 · Logistics &amp; Warehouse</div>
+          <h3>Stock across every warehouse, plus incoming shipments.</h3>
+          <p>Built for a logistics business to see stock across all 4 warehouses, catch low-stock SKUs early, and track every incoming shipment.</p>
+        </div>
+        <div class="stags"><span>Capacity &amp; stock vs. reorder point</span><span>Low-stock alerts</span><span>Incoming shipments &amp; restock queue</span></div>
+      </div>
+    </article>
+    <article class="showcard">
+      <a class="shot" href="assets/property-management.webp" target="_blank" rel="noopener"><img src="assets/property-management.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="Property Management web dashboard showcase: Rent roll, leases and work orders across the portfolio."></a>
+      <div class="smeta">
+        <div class="stext">
+          <div class="cat">05 · Property Management</div>
+          <h3>Rent roll, leases and work orders across the portfolio.</h3>
+          <p>Built for a property management business to track rent collected vs. target, expiring leases, and open work orders across all 18 properties.</p>
+        </div>
+        <div class="stags"><span>Occupancy &amp; rent collected</span><span>Lease expiry tracker</span><span>Maintenance priority queue</span></div>
+      </div>
+    </article>
+    <article class="showcard">
+      <a class="shot" href="assets/auto-fleet-rental.webp" target="_blank" rel="noopener"><img src="assets/auto-fleet-rental.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="Auto Fleet web dashboard showcase: Fleet availability, returns and service schedules."></a>
+      <div class="smeta">
+        <div class="stext">
+          <div class="cat">06 · Auto Fleet</div>
+          <h3>Fleet availability, returns and service schedules.</h3>
+          <p>Built for a car rental business to track fleet availability, daily rates, returns, and service schedules across all 28 vehicles.</p>
+        </div>
+        <div class="stags"><span>Fleet status &amp; utilization</span><span>Pickups &amp; returns today</span><span>Weekly revenue</span></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow"><span class="sl"></span>How it works</div><h2>Three steps.<br><span class="dim">Zero sales calls.</span></h2></div>
+    <p class="lead">Everything happens asynchronously, in writing. No discovery calls, no meetings, no back-and-forth scheduling.</p>
+  </div>
+  <div class="steps three">
+    <div class="step"><div class="n">01</div><h3>Send your spreadsheet</h3><p>Share your spreadsheet or CSV, or just describe the workflow you run manually today.</p></div>
+    <div class="step"><div class="n">02</div><h3>Get a fixed quote</h3><p>Within 24 hours you receive a fixed quote, a 2-minute Loom walkthrough of the plan, and a payment link.</p></div>
+    <div class="step"><div class="n">03</div><h3>Receive your software</h3><p>Your working custom web software is delivered in days, with the full source code handed over to you.</p></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow"><span class="sl"></span>Why WeBuildWhat</div><h2>An AI developer agency,<br><span class="dim">built around one job.</span></h2></div>
+  </div>
+  <div class="why">
+    <div class="pcard"><div class="n">01</div><h3>Fixed price, agreed upfront.</h3><p>We review your spreadsheet first, then quote one fixed price in writing. No hourly billing and no scope creep surprises.</p></div>
+    <div class="pcard"><div class="n">02</div><h3>Live in days, not months.</h3><p>AI-assisted development lets us ship production-grade web software in days instead of a six-month agency timeline.</p></div>
+    <div class="pcard"><div class="n">03</div><h3>You own it outright.</h3><p>Full source code and accounts are handed over to you. It's your software, not a subscription.</p></div>
+    <div class="pcard"><div class="n">04</div><h3>Zero per-seat SaaS fees.</h3><p>Add your whole team without paying per user, per month, forever.</p></div>
+  </div>
+</div></section>
+
+<section id="options"><div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow"><span class="sl"></span>Your options</div><h2>Four ways to run your ops.<br><span class="dim">Compare them side by side.</span></h2></div>
+  </div>
+  <div class="cmp">
+    <div class="hl"></div>
+    <div class="c hd"></div><div class="c hd us">WeBuildWhat</div><div class="c hd">Traditional agency</div><div class="c hd">Off-the-shelf SaaS</div><div class="c hd">Staying on spreadsheets</div>
+    <div class="c rl">Kickoff</div><div class="c us"><span class="ck">✓</span>Send your spreadsheet, async</div><div class="c">Paid discovery and a long proposal</div><div class="c">Fixed features your team adjusts to</div><div class="c">The files and habits already in place</div>
+    <div class="c rl">Time to launch</div><div class="c us"><span class="ck">✓</span>Live in days</div><div class="c">Often several months</div><div class="c">Ready today, but one-size-fits-all</div><div class="c">Never</div>
+    <div class="c rl">Price</div><div class="c us"><span class="ck">✓</span>One fixed price from $450, agreed upfront</div><div class="c">Estimates that grow with scope</div><div class="c">Monthly fees per seat, forever</div><div class="c">Hours of staff time every week</div>
+    <div class="c rl">Meetings</div><div class="c us"><span class="ck">✓</span>Zero sales calls</div><div class="c">Workshops and weekly status calls</div><div class="c">Onboarding and sales demos</div><div class="c">Whoever maintains the sheet</div>
+    <div class="c rl last">Ownership</div><div class="c us last"><span class="ck">✓</span>Full source code is yours</div><div class="c last">Depends on the contract</div><div class="c last">You rent access</div><div class="c last">Lives on one person's laptop</div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <div class="head center">
+    <div><div class="eyebrow" style="justify-content:center"><span class="sl"></span>Pricing</div><h2>One offer.<br><span class="dim">One flat price.</span></h2></div>
+  </div>
+  <div class="offer">
+    <div class="offer-l">
+      <div class="k">SPREADSHEET-TO-SOFTWARE</div>
+      <h3>Your spreadsheet,<br>turned into custom web software.</h3>
+      <div class="oprice"><span>Starting from</span><b>$450</b></div>
+      <p class="odesc">Fixed price agreed upfront after reviewing your spreadsheet. Live in days, full code ownership, zero per-seat SaaS fees.</p>
+      <a class="btn acc" href="#intake">Send your spreadsheet →</a>
+      <div class="omicro">FIXED QUOTE WITHIN 24 HOURS · NO SALES CALLS</div>
+    </div>
+    <div class="offer-r">
+      <div class="oh">Every build includes</div>
+      <ul>
+        <li><span class="chk">✓</span><div><b>Fixed price agreed upfront</b><span>Quoted after we review your spreadsheet, before any work starts.</span></div></li>
+        <li><span class="chk">✓</span><div><b>Live in days</b><span>A working custom web dashboard delivered on a clear timeline.</span></div></li>
+        <li><span class="chk">✓</span><div><b>Full code ownership</b><span>Source code and accounts handed over. You own it outright.</span></div></li>
+        <li><span class="chk">✓</span><div><b>Zero per-seat SaaS fees</b><span>One-time build. No monthly per-user bill.</span></div></li>
+        <li><span class="chk">✓</span><div><b>100% async</b><span>Quote, Loom walkthrough and delivery, all in writing.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="intake"><div class="wrap">
+  <div class="intake">
+    <div class="intake-l">
+      <div class="eyebrow"><span class="sl"></span>Start async</div>
+      <h2>Send your<br><span class="dim">spreadsheet.</span></h2>
+      <p>Tell us about the spreadsheet or workflow you want turned into software. No call needed.</p>
+      <ol class="isteps">
+        <li><span>01</span>Send your spreadsheet or describe the workflow</li>
+        <li><span>02</span>Fixed quote + 2-minute Loom walkthrough + payment link within 24 hours</li>
+        <li><span>03</span>Working custom web software delivered in days</li>
+      </ol>
+    </div>
+    <form class="iform" id="intakeForm" novalidate>
+      <div class="frow">
+        <label>Name<input name="name" type="text" placeholder="Your name" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" placeholder="you@company.com" required autocomplete="email"></label>
+      </div>
+      <label>Industry<input name="industry" type="text" placeholder="e.g. Home services, e-commerce, logistics"></label>
+      <label>Spreadsheet or workflow summary<textarea name="summary" rows="5" placeholder="Which sheets or CSVs do you use today, and what should the software show or do?" required></textarea></label>
+      <label class="file">Spreadsheet or CSV (optional)<input name="file" type="file" accept=".xlsx,.xls,.csv,.ods,.numbers"><span class="fname2" id="fname">No file selected</span></label>
+      <div class="ferr" id="ferr" hidden>Please add your name, a valid email and a short summary.</div>
+      <button class="btn acc block" type="submit">Send for a fixed quote →</button>
+      <div class="fnote">Async only · Fixed quote within 24 hours · Zero sales calls</div>
+    </form>
+    <div class="idone" id="idone" hidden>
+      <div class="ok"><i>✓</i></div>
+      <h3>Your brief is ready, <span id="dname"></span>.</h3>
+      <p id="dmsg"></p>
+      <div class="dsum" id="dsum"></div>
+      <div class="dactions">
+        <button class="btn acc" type="button" id="copyBrief">Copy brief</button>
+        <button class="btn ghost" type="button" id="resetForm">Edit brief</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap faq">
+  <div class="left">
+    <div class="eyebrow"><span class="sl"></span>FAQ</div>
+    <h2>Questions,<br><span class="dim">answered plainly.</span></h2>
+    <p>What owners usually want to know before sending a spreadsheet.</p>
+  </div>
+  <div class="qs">
+    <div class="q open"><div class="qh"><span class="n">01</span>What does Spreadsheet-to-Software include?<span class="ic">×</span></div><div class="qa">Reviewing your spreadsheet, designing and building your custom web dashboard, deploying it, and handing over the full source code. Your fixed price is agreed upfront after we review your spreadsheet.</div></div>
+    <div class="q open"><div class="qh"><span class="n">02</span>How much does it cost?<span class="ic">×</span></div><div class="qa">Spreadsheet-to-Software starts from $450. The exact fixed price depends on your spreadsheet and workflow, and you get it in writing within 24 hours of sending it.</div></div>
+    <div class="q open"><div class="qh"><span class="n">03</span>Do I need to get on a call?<span class="ic">×</span></div><div class="qa">No. The whole process is async: you send your spreadsheet, we reply within 24 hours with a fixed quote, a 2-minute Loom walkthrough and a payment link, and we deliver in days.</div></div>
+    <div class="q open"><div class="qh"><span class="n">04</span>What if I don't have a tidy spreadsheet?<span class="ic">×</span></div><div class="qa">That's fine. Messy sheets, CSV exports and manual trackers are exactly what we work with, and you can simply describe the workflow instead.</div></div>
+    <div class="q open"><div class="qh"><span class="n">05</span>Will I own the code?<span class="ic">×</span></div><div class="qa">Yes. You own the software outright, including the full source code. There are no per-seat SaaS fees.</div></div>
+    <div class="q open"><div class="qh"><span class="n">06</span>How quickly will it be live?<span class="ic">×</span></div><div class="qa">Most builds go live in days. Your delivery date is confirmed with your fixed quote.</div></div>
+  </div>
+</div></section>
+
+<div class="cta">
+  <div class="arcglow"></div>
+  <div style="position:relative;z-index:2">
+    <h2>Still running on<br><span class="dim">spreadsheets?</span></h2>
+    <p>Send your spreadsheet and get a fixed quote, a 2-minute Loom walkthrough and a payment link within 24 hours. Zero sales calls.</p>
+    <div class="ctas"><a class="btn acc" href="#intake">Send your spreadsheet →</a><a class="btn ghost" href="#work">See the showcases</a></div>
+  </div>
+  <div class="arc"></div>
+  <div class="arcline"></div>
+</div>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="#">webuild<b>what.</b></a><p class="fdesc">An AI developer agency turning messy spreadsheets into custom web software you own. Fixed price from $450, live in days.</p></div>
+    <div class="fcol"><h4>Offer</h4><div><a href="#pricing">Spreadsheet-to-Software</a><span>Starting from $450</span><span>Fixed price, agreed upfront</span><span>Full code ownership</span></div></div>
+    <div class="fcol"><h4>Showcase</h4><div><a href="#work">Home Services</a><a href="#work">E-Commerce</a><a href="#work">Clinic Ops</a><a href="#work">Logistics &amp; Warehouse</a><a href="#work">Property Management</a><a href="#work">Auto Fleet</a></div></div>
+    <div class="fcol"><h4>Company</h4><div><a href="#fix">What we fix</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a class="acc" href="#intake">Send your spreadsheet →</a></div></div>
+  </div>
+  <div class="fbottom"><span>© 2026 WeBuildWhat · Spreadsheet-to-Software, delivered in days</span><span>webuildwhat.com</span></div>
+</div></footer>
+
+<script>
+(function(){
+  var f=document.getElementById('intakeForm'), done=document.getElementById('idone'), err=document.getElementById('ferr');
+  var fileInput=f.querySelector('input[type=file]'), fname=document.getElementById('fname'), brief='';
+  fileInput.addEventListener('change',function(){fname.textContent=fileInput.files[0]?fileInput.files[0].name:'No file selected';});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f), name=(d.get('name')||'').trim(), email=(d.get('email')||'').trim(), ind=(d.get('industry')||'').trim(), sum=(d.get('summary')||'').trim();
+    var okEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if(!name||!okEmail||!sum){err.hidden=false;return;}
+    err.hidden=true;
+    var file=fileInput.files[0]?fileInput.files[0].name:'';
+    brief='WeBuildWhat — Spreadsheet-to-Software brief\n\nName: '+name+'\nEmail: '+email+'\nIndustry: '+(ind||'—')+'\nSpreadsheet / workflow:\n'+sum+(file?'\n\nFile to attach: '+file:'');
+    document.getElementById('dname').textContent=name.split(' ')[0];
+    document.getElementById('dsum').textContent=brief;
+    document.getElementById('dmsg').textContent='Nothing has been sent from this website yet. Copy the brief below'+(file?' and attach '+file:' along with your spreadsheet or CSV')+' and send it to us by DM on X (@JacksonOnAds). You\'ll get a fixed quote, a 2-minute Loom walkthrough and a payment link within 24 hours.';
+    f.hidden=true; done.hidden=false;
+  });
+  document.getElementById('copyBrief').addEventListener('click',function(){
+    var b=this; (navigator.clipboard?navigator.clipboard.writeText(brief):Promise.reject()).then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy brief';},2000);},function(){});
+  });
+  document.getElementById('resetForm').addEventListener('click',function(){done.hidden=true;f.hidden=false;});
+})();
+</script>
+
+</body>
+</html>
