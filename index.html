@@ -1432,6 +1432,329 @@ footer{background:#111216!important;border-top-color:rgba(255,255,255,.10)!impor
 
 /* v9 preview: longer plain-English pain pills must clear the card number */
 @media (min-width:769px){.fx .painp{font-size:10.5px!important;padding:6px 9px!important;gap:6px!important;letter-spacing:.01em!important}}
+
+/* ===== v10: What We Fix = A2 expanding accordion + interactive stage ===== */
+.a2{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:40px;align-items:stretch}
+.a2 *{box-sizing:border-box}
+.a2-acc{display:flex;flex-direction:column;border-bottom:1px solid var(--line);min-width:0}
+.a2-it{border-top:1px solid var(--line);position:relative;transition:background .25s ease,border-color .25s ease}
+.a2-btn{all:unset;box-sizing:border-box;display:grid;grid-template-columns:42px minmax(0,1fr) 30px;gap:12px;align-items:start;width:100%;padding:30px 18px 30px 22px;cursor:pointer}
+.a2-btn:focus-visible{outline:2px solid #34d399;outline-offset:-2px;border-radius:14px}
+.a2-n{font-family:var(--mono);font-size:14px;color:var(--fg-4);padding-top:7px;letter-spacing:.06em;transition:color .2s}
+.a2-t{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.18;letter-spacing:-.025em;color:#8b8e99;transition:color .2s}
+.a2-btn:hover .a2-t{color:#c9cbd3}
+.a2-pm{position:relative;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);margin-top:3px;transition:background .2s,border-color .2s,transform .3s}
+.a2-pm:before,.a2-pm:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.8px;border-radius:2px;background:#a1a1aa;transform:translate(-50%,-50%);transition:transform .3s,background .2s,opacity .2s}
+.a2-pm:after{transform:translate(-50%,-50%) rotate(90deg)}
+.a2-it.open{background:linear-gradient(90deg,rgba(16,185,129,.12),rgba(16,185,129,.02));border-radius:18px;border-top-color:transparent;margin:6px 0}
+.a2-it.open + .a2-it{border-top-color:transparent}
+.a2-it.open:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:4px;background:#34d399;box-shadow:0 0 18px rgba(52,211,153,.6)}
+.a2-it.open .a2-btn{padding:28px 18px 0 22px}
+.a2-it.open .a2-n{color:#34d399}
+.a2-it.open .a2-t{color:#fff;font-size:31px}
+.a2-it.open .a2-pm{background:#10b981;border-color:#10b981}
+.a2-it.open .a2-pm:before{background:#03200f}
+.a2-it.open .a2-pm:after{background:#03200f;transform:translate(-50%,-50%) rotate(0deg);opacity:0}
+.a2-exp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1)}
+.a2-it.open .a2-exp{grid-template-rows:1fr}
+.a2-expin{overflow:hidden;min-height:0;opacity:0;transition:opacity .25s ease}
+.a2-it.open .a2-expin{opacity:1;transition:opacity .35s ease .08s}
+.a2-expin>div{padding:16px 18px 28px 76px}
+.a2-exp p{font-size:17px;line-height:1.55;color:var(--fg-2);max-width:500px}
+.a2-exp ul{list-style:none;display:flex;flex-direction:column;gap:11px;margin-top:18px}
+.a2-exp li{display:flex;align-items:center;gap:11px;font-size:16px;color:var(--fg-2)}
+.a2-ck{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#10b981;color:#03200f;flex-shrink:0}
+.a2-ck svg{width:11px;height:11px}
+
+/* stage */
+.a2-stage{border-radius:28px;border:1px solid var(--line);background:radial-gradient(80% 70% at 60% 30%, #23262f, #16181e 80%);padding:28px 28px 26px;box-shadow:0 40px 90px -40px #000;display:flex;flex-direction:column;min-width:0;position:relative}
+.a2-panels{display:grid;flex:1;min-height:0}
+.a2-panel{grid-area:1/1;display:flex;flex-direction:column;min-width:0;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .28s ease,transform .32s cubic-bezier(.2,.7,.2,1),visibility 0s linear .3s}
+.a2-panel.on{opacity:1;visibility:visible;transform:none;transition:opacity .32s ease .06s,transform .36s cubic-bezier(.2,.7,.2,1) .06s,visibility 0s}
+.a2-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.a2-cap .k{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:#34d399;text-transform:uppercase}
+.a2-cap .hint{font-family:var(--mono);font-size:12px;color:var(--fg-4);white-space:nowrap}
+.a2-win{background:#fff;border-radius:18px;border:1px solid #e4e6eb;box-shadow:0 40px 80px -30px rgba(0,0,0,.75);overflow:hidden;color:#0f172a;flex:1;display:flex;flex-direction:column}
+.a2-bar{height:44px;flex:0 0 44px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#f6f7f9;border-bottom:1px solid #e8eaee}
+.a2-bar>i{width:11px;height:11px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.a2-bar>i:nth-child(1){background:#ff5f57}.a2-bar>i:nth-child(2){background:#febc2e}.a2-bar>i:nth-child(3){background:#28c840}
+.a2-url{margin-left:10px;flex:0 1 auto;min-width:0;height:26px;border-radius:7px;background:#fff;border:1px solid #e4e6eb;font-family:var(--mono);font-size:12px;color:#64748b;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;white-space:nowrap;overflow:hidden}
+.a2-url svg{width:11px;height:11px;color:#10b981;flex:0 0 auto}
+.a2-live{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.1em;color:#047857;white-space:nowrap}
+.a2-live:before{content:"";width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+.a2-sent{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.04em;color:#047857;white-space:nowrap}
+.a2-sent svg{width:12px;height:12px}
+.a2-who{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#475569;white-space:nowrap}
+.a2-who b{width:26px;height:26px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700}
+.a2-body{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column;gap:14px;min-height:0}
+.a2-pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.a2-paid{background:#d1fae5;color:#047857}.a2-prog{background:#fef3c7;color:#b45309}.a2-sched{background:#e0e7ff;color:#4338ca}.a2-site{background:#cffafe;color:#0e7490}.a2-due{background:#ffe4e6;color:#be123c}
+.a2-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.a2-kpi{border:1px solid #e8eaee;border-radius:14px;padding:14px 16px;background:#fbfcfd;min-width:0}
+.a2-kpi small{display:block;font-size:12.5px;color:#64748b;font-weight:500;margin-bottom:6px;white-space:nowrap}
+.a2-kpi b{font-family:var(--display);font-size:28px;font-weight:700;letter-spacing:-.03em;color:#0f172a;display:block;line-height:1;white-space:nowrap}
+.a2-kpi em{display:block;font-style:normal;font-size:12px;color:#059669;margin-top:6px;white-space:nowrap}
+.a2-kpi.good{background:#ecfdf5;border-color:#a7f3d0}
+.a2-kpi.good b{color:#047857}
+.a2-lh{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:#94a3b8;text-transform:uppercase}
+table.a2-jt{width:100%;border-collapse:collapse;font-size:14.5px}
+table.a2-jt th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#94a3b8;font-weight:500;padding:0 10px 9px;border-bottom:1px solid #eef0f3;text-transform:uppercase}
+table.a2-jt td{padding:11px 10px;border-bottom:1px solid #f1f3f5;color:#334155;white-space:nowrap}
+table.a2-jt tr:last-child td{border-bottom:0}
+table.a2-jt td.n{font-weight:600;color:#0f172a}
+table.a2-jt td.amt{font-variant-numeric:tabular-nums;color:#0f172a;font-weight:500}
+table.a2-jt th.r,table.a2-jt td.r{text-align:right}
+.a2-tbl{border:1px solid #e8eaee;border-radius:14px;overflow:hidden;flex:1;display:flex;flex-direction:column}
+.a2-tbl .a2-th{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;background:#f8fafc;border-bottom:1px solid #eef0f3}
+.a2-tbl .a2-th span:last-child{font-size:12px;color:#64748b}
+.a2-tbl table.a2-jt td{padding-top:12px;padding-bottom:12px}
+.a2-tbl table.a2-jt th,.a2-tbl table.a2-jt td{padding-left:16px;padding-right:16px}
+
+/* 02 report */
+.a2-mail{display:flex;align-items:center;gap:12px;border:1px solid #e8eaee;border-radius:14px;padding:12px 14px;background:#fbfcfd}
+.a2-mail .ic{width:38px;height:38px;border-radius:10px;background:#eef2ff;color:#4f46e5;display:grid;place-items:center;flex:0 0 auto}
+.a2-mail .ic svg{width:18px;height:18px}
+.a2-mail b{display:block;font-size:15px;color:#0f172a;font-weight:600}
+.a2-mail span{display:block;font-size:12.5px;color:#64748b;margin-top:2px}
+.a2-mail .to{margin-left:auto}
+.a2-chart{border:1px solid #e8eaee;border-radius:14px;padding:14px 16px 10px;flex:1;display:flex;flex-direction:column;min-height:0}
+.a2-chart .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.a2-chart .ch b{font-size:14.5px;font-weight:600;color:#0f172a}
+.a2-leg{display:flex;gap:14px;font-size:12px;color:#64748b}
+.a2-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.a2-chart svg{width:100%;flex:1;min-height:150px;display:block}
+.a2-foot{display:flex;flex-wrap:wrap;gap:8px}
+
+/* 03 roles */
+.a2-tabs{display:flex;gap:6px;background:#f1f5f9;border-radius:14px;padding:6px}
+.a2-tab{all:unset;box-sizing:border-box;flex:1;text-align:center;padding:12px 0;border-radius:10px;font-size:16px;font-weight:600;color:#64748b;cursor:pointer;transition:background .2s,color .2s}
+.a2-tab:hover{color:#0f172a}
+.a2-tab:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+.a2-tab[aria-selected=true]{background:#fff;color:#0f172a;box-shadow:0 2px 10px rgba(15,23,42,.12);outline:2px solid #6366f1}
+.a2-tab[aria-selected=true]:before{content:"●";color:#4f46e5;margin-right:7px;font-size:11px;vertical-align:1px}
+.a2-banner{display:flex;align-items:center;gap:12px;background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:600}
+.a2-banner .lock{width:28px;height:28px;border-radius:8px;background:#4f46e5;color:#fff;display:grid;place-items:center;flex:0 0 auto}
+.a2-banner .lock svg{width:14px;height:14px}
+.a2-banner.own{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+.a2-banner.own .lock{background:#10b981}
+.a2-banner.mgr{background:#ecfeff;border-color:#a5f3fc;color:#0e7490}
+.a2-banner.mgr .lock{background:#0891b2}
+.a2-role{display:flex;flex-direction:column;gap:14px;flex:1;animation:a2fade .28s ease}
+@keyframes a2fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.a2-cols{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:16px;flex:1}
+.a2-list{border:1px solid #e8eaee;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.a2-list .a2-lh{padding:11px 16px;background:#f8fafc;border-bottom:1px solid #eef0f3}
+.a2-jr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #f1f3f5;font-size:15.5px;flex:1}
+.a2-jr:last-child{border-bottom:0}
+.a2-jr b{font-weight:600;color:#0f172a}
+.a2-jr .amt{font-variant-numeric:tabular-nums;color:#0f172a;font-weight:500}
+.a2-jr.hid{background:#fafbfc}
+.a2-jr.hid b{color:#94a3b8;font-weight:500}
+.a2-jr.hid .h{font-family:var(--mono);font-size:12.5px;color:#94a3b8;white-space:nowrap}
+.a2-side{border:1.5px solid #6ee7b7;background:#ecfdf5;border-radius:14px;padding:18px 18px;display:flex;flex-direction:column;justify-content:center}
+.a2-side small{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:#047857;font-weight:600}
+.a2-side b{font-family:var(--display);font-size:36px;font-weight:700;letter-spacing:-.03em;color:#064e3b;margin:10px 0 12px;white-space:nowrap;line-height:1}
+.a2-side .lk{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:#10b981;color:#fff;border-radius:999px;padding:6px 11px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em}
+.a2-side p{font-size:13.5px;color:#047857;margin-top:16px;line-height:1.45;border-top:1px solid #a7f3d0;padding-top:12px}
+.a2-side.money{border-color:#c7d2fe;background:#eef2ff}
+.a2-side.money small,.a2-side.money p{color:#4338ca}
+.a2-side.money b{color:#1e1b4b}
+.a2-side.money .lk{background:#4f46e5}
+.a2-side.money p{border-top-color:#c7d2fe}
+.a2-views{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.a2-vw{all:unset;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);padding:12px 15px;cursor:pointer;transition:border-color .2s,background .2s}
+.a2-vw:hover{border-color:var(--line-2)}
+.a2-vw:focus-visible{outline:2px solid #818cf8;outline-offset:2px}
+.a2-vw b{display:flex;align-items:center;gap:8px;font-size:15px;color:#fff;font-weight:600}
+.a2-vw b i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.a2-vw span{display:block;margin-top:5px;font-size:13.5px;color:var(--fg-3);line-height:1.4}
+.a2-vw.on{border-color:rgba(99,102,241,.55);background:rgba(99,102,241,.1)}
+
+/* 04 board */
+.a2-board{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;flex:1}
+.a2-feed{border:1px solid #e8eaee;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.a2-feed .a2-lh,.a2-list .a2-lh.row{display:flex;justify-content:space-between}
+.a2-feed .a2-lh{padding:11px 14px;background:#f8fafc;border-bottom:1px solid #eef0f3}
+.a2-ev{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 14px;border-bottom:1px solid #f1f3f5;flex:1;align-items:start}
+.a2-ev:last-child{border-bottom:0}
+.a2-ev .av{width:28px;height:28px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:10.5px;font-weight:700}
+.a2-ev p{font-size:13.5px;line-height:1.4;color:#334155}
+.a2-ev p b{color:#0f172a;font-weight:600}
+.a2-ev time{display:block;font-family:var(--mono);font-size:11px;color:#94a3b8;margin-top:3px}
+.a2-phone{display:flex;align-items:center;gap:10px;border:1px dashed #cbd5e1;border-radius:12px;padding:10px 14px;font-size:13.5px;color:#475569;background:#fbfcfd}
+.a2-phone svg{width:16px;height:16px;color:#4f46e5;flex:0 0 auto}
+.a2-phone b{color:#0f172a}
+
+/* 05 profit */
+.a2-profit{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:14px}
+.a2-big{border:1px solid #a7f3d0;background:linear-gradient(180deg,#ecfdf5,#f6fefb);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center}
+.a2-big small{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:#047857;font-weight:600}
+.a2-big b{font-family:var(--display);font-size:52px;font-weight:700;letter-spacing:-.04em;color:#064e3b;line-height:1;margin:8px 0 10px}
+.a2-big em{font-style:normal;font-size:13px;color:#059669;font-weight:500}
+.a2-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.a2-mini .a2-kpi b{font-size:26px}
+.a2-mrow td .mb{display:inline-block;width:70px;height:6px;border-radius:3px;background:#eef0f3;margin-right:8px;vertical-align:middle;overflow:hidden}
+.a2-mrow td .mb i{display:block;height:100%;background:#10b981;border-radius:3px}
+.a2-mrow td.neg,.a2-mrow td.neg .mv2{color:#be123c}
+.a2-mrow td.neg .mb i{background:#f43f5e}
+.a2-mrow td .mv2{font-variant-numeric:tabular-nums;font-weight:600;color:#047857}
+
+@media (prefers-reduced-motion:reduce){.a2 *{transition:none!important;animation:none!important}}
+
+@media (max-width:1100px) and (min-width:981px){
+ .a2{gap:28px}
+ .a2-t{font-size:24px}.a2-it.open .a2-t{font-size:27px}
+ .a2-stage{padding:22px 20px}
+ .a2-cols{grid-template-columns:minmax(0,1fr) 180px}
+ .a2-board{grid-template-columns:1fr}
+}
+
+@media (max-width:980px){
+ .a2{display:block}
+ .a2-acc{border-bottom:0}
+ .a2-stage{margin:4px 0 14px;border-radius:22px;padding:18px 16px 16px}
+ .a2-stage:after{content:"";display:block}
+ .a2-it.open{margin-bottom:12px}
+}
+@media (max-width:768px){
+ .a2-btn{grid-template-columns:30px minmax(0,1fr) 28px;gap:10px;padding:20px 12px 20px 16px}
+ .a2-n{font-size:12.5px;padding-top:4px}
+ .a2-t{font-size:20px;line-height:1.22}
+ .a2-pm{width:28px;height:28px;margin-top:0}
+ .a2-it.open .a2-btn{padding:20px 12px 0 16px}
+ .a2-it.open .a2-t{font-size:21px}
+ .a2-it.open:before{top:14px;bottom:14px;width:3px}
+ .a2-expin>div{padding:12px 12px 20px 56px}
+ .a2-exp p{font-size:15.5px}
+ .a2-exp ul{gap:9px;margin-top:14px}
+ .a2-exp li{font-size:14.5px;gap:9px}
+ .a2-cap{margin-bottom:12px}
+ .a2-cap .k{font-size:11.5px;letter-spacing:.12em}
+ .a2-cap .hint{font-size:11px}
+ .a2-win{border-radius:14px}
+ .a2-bar{height:38px;flex-basis:38px;padding:0 12px;gap:6px}
+ .a2-bar>i{width:9px;height:9px}
+ .a2-url{margin-left:6px;font-size:10.5px;height:24px;padding:0 9px}
+ .a2-live,.a2-sent{font-size:10.5px}
+ .a2-who{font-size:11.5px;gap:6px}
+ .a2-who b{width:22px;height:22px;font-size:10px}
+ .a2-body{padding:14px 12px 14px;gap:10px}
+ .a2-kpis{gap:8px}
+ .a2-kpi{padding:10px 10px;border-radius:11px}
+ .a2-kpi small{font-size:10.5px;margin-bottom:5px}
+ .a2-kpi b{font-size:20px}
+ .a2-kpi em{font-size:10.5px;margin-top:4px}
+ .a2-tbl .a2-th{padding:9px 12px}
+ .a2-tbl table.a2-jt th,.a2-tbl table.a2-jt td{padding-left:12px;padding-right:12px}
+ table.a2-jt{font-size:13px}
+ table.a2-jt td{padding-top:9px;padding-bottom:9px}
+ .a2-pill{font-size:10px;padding:3px 8px}
+ .a2-mail{padding:10px 12px;gap:10px}
+ .a2-mail .ic{width:32px;height:32px}
+ .a2-mail b{font-size:13.5px}
+ .a2-mail span{font-size:11.5px}
+ .a2-chart{padding:12px 12px 8px}
+ .a2-chart svg{min-height:130px}
+ .a2-tabs{padding:5px;border-radius:12px}
+ .a2-tab{padding:10px 0;font-size:14px;border-radius:8px}
+ .a2-banner{font-size:13px;padding:10px 12px;gap:10px}
+ .a2-banner .lock{width:24px;height:24px}
+ .a2-cols{grid-template-columns:minmax(0,1fr) 132px;gap:10px}
+ .a2-jr{padding:11px 12px;font-size:13.5px}
+ .a2-list .a2-lh{padding:9px 12px;font-size:10.5px}
+ .a2-side{padding:12px 12px;border-radius:12px}
+ .a2-side small{font-size:10px}
+ .a2-side b{font-size:24px;margin:8px 0 10px}
+ .a2-side .lk{font-size:10.5px;padding:5px 8px}
+ .a2-side p{font-size:11.5px;margin-top:12px;padding-top:10px}
+ .a2-views{gap:8px;margin-top:12px}
+ .a2-vw{padding:10px 10px;border-radius:12px}
+ .a2-vw b{font-size:13px;gap:6px}
+ .a2-vw span{font-size:11.5px}
+ .a2-board{grid-template-columns:1fr;gap:10px}
+ .a2-profit{grid-template-columns:1fr;gap:10px}
+ .a2-big b{font-size:42px}
+ .a2-mini{gap:10px}
+ .a2-mini .a2-kpi b{font-size:22px}
+ .a2-mrow td .mb{width:44px}
+}
+@media (max-width:380px){
+ .a2-cols{grid-template-columns:minmax(0,1fr) 120px}
+ .a2-kpi b{font-size:18px}
+ .a2-views{grid-template-columns:1fr}
+ .a2-vw{display:flex;justify-content:space-between;align-items:center;gap:10px}
+ .a2-vw span{margin-top:0;text-align:right}
+ .a2-url .pre{display:none}
+}
+
+/* v10b: fill stretched panels, mobile legibility fixes */
+.a2-tbl{display:flex;flex-direction:column}
+.a2-tbl table.a2-jt{flex:1 1 auto}
+.a2-chart{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.a2-chart svg{height:100%;min-height:0;align-self:stretch}
+.a2-url .lk,.a2-url svg{flex:0 0 auto}
+@media (min-width:981px){
+ .a2-btn{padding-top:26px;padding-bottom:26px}
+ .a2-it.open .a2-btn{padding-top:24px}
+ .a2-expin>div{padding-bottom:24px}
+}
+@media (max-width:980px){
+ .a2-panels{display:block;position:relative}
+ .a2-panel{display:none;transform:none}
+ .a2-panel.on{display:flex;animation:a2fade .3s ease}
+ .a2-stage{margin-bottom:10px}
+}
+@media (max-width:768px){
+ .a2-cap{flex-wrap:wrap;row-gap:2px}
+ .a2-cap .k{white-space:nowrap}
+ .a2-kpi em,.a2-kpi small{white-space:normal;line-height:1.3}
+ .a2-kpi{display:flex;flex-direction:column}
+ .a2-kpi em{margin-top:auto;padding-top:4px}
+ .a2-panel[data-panel="1"] .a2-tbl table.a2-jt th:first-child,.a2-panel[data-panel="1"] .a2-tbl table.a2-jt td:first-child{display:none}
+ .a2-tbl table.a2-jt th,.a2-tbl table.a2-jt td{padding-left:10px;padding-right:10px}
+ .a2-tbl .a2-th{flex-wrap:wrap;gap:2px 8px}
+ .a2-mrow td .mb{display:none}
+ .a2-mrow td.r{white-space:nowrap}
+ #a2r-manager .a2-cols{grid-template-columns:minmax(0,1fr)}
+ #a2r-manager .a2-side{padding:14px}
+ #a2r-manager .a2-side b{font-size:26px;margin:6px 0 8px}
+ #a2r-manager .a2-side p{margin-top:10px;padding-top:8px}
+ .a2-jr{flex-wrap:nowrap}
+ .a2-jr .amt{white-space:nowrap}
+ .a2-chart svg{height:auto;min-height:0}
+ .a2-chart{display:flex}
+}
+@media (max-width:380px){
+ .a2-url{font-size:10px;padding:0 7px}
+ .a2-kpi small{font-size:10px}
+ .a2-kpi em{font-size:10px}
+ .a2-kpi{padding:9px 8px}
+}
+
+
+/* v10c: charts that fill the panel height without distorting bars or dots */
+.a2-hc{flex:1 1 auto;min-height:170px;display:flex;flex-direction:column;width:100%}
+.a2-plot{position:relative;flex:1 1 auto;min-height:0;margin:6px var(--x1) 26px var(--x0)}
+.a2-plot .a2-gl{position:absolute;left:-3%;right:-1%;height:1px;background:#f1f3f5}
+.a2-plot .a2-gl.base{background:#e2e8f0}
+.a2-ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2;pointer-events:none}
+.a2-plot .a2-cols{position:absolute;inset:0;display:flex;z-index:1}
+.a2-plot .a2-col{position:relative;flex:1 1 0;min-width:0}
+.a2-plot .a2-col .a2-b{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:46%;max-width:32px;border-radius:6px 6px 3px 3px;background:#c7d2fe}
+.a2-plot .a2-col .a2-b.hi{background:#4f46e5}
+.a2-plot .a2-col .a2-d{position:absolute;left:50%;width:9px;height:9px;border-radius:50%;background:#fff;border:2.2px solid #4f46e5;transform:translate(-50%,50%);z-index:3;box-sizing:border-box}
+.a2-hc.a2-trend .a2-plot .a2-col .a2-d{width:8px;height:8px;border-color:#10b981}
+.a2-plot .a2-col .a2-d.last{width:12px;height:12px;background:#10b981;border-color:#10b981}
+.a2-hc.a2-trend .a2-plot .a2-col .a2-d.last{background:#4f46e5;border:2.5px solid #fff;box-shadow:0 0 0 1px rgba(79,70,229,.25)}
+.a2-plot .a2-col em{position:absolute;top:100%;left:0;right:0;margin-top:9px;text-align:center;font-style:normal;font-size:12px;color:#94a3b8;font-family:var(--mono);white-space:nowrap}
+.a2-chart{display:flex;flex-direction:column}
+@media (max-width:768px){.a2-hc{min-height:190px;flex:0 0 auto;height:210px}.a2-plot .a2-col em{font-size:10.5px}}
+
+
+/* v10d: no clipped rows/columns in Live Profit View, full address-bar text + chart legend on small phones */
+@media (min-width:981px){.a2-panel[data-panel="5"] .a2-tbl{flex:0 0 auto}}
+@media (max-width:768px){.a2-leg span{white-space:nowrap}.a2-leg{flex-wrap:wrap;justify-content:flex-end;gap:2px 12px}}
+@media (max-width:420px){.a2-wk{display:none}.a2-mrow th,.a2-mrow td{padding-left:8px!important;padding-right:8px!important}.a2-mrow td.r{font-size:12px}.a2-mrow .a2-pill{padding-left:5px;padding-right:5px;font-size:9.5px}}
 </style>
 </head>
 <body>
@@ -1555,96 +1878,196 @@ footer{background:#111216!important;border-top-color:rgba(255,255,255,.10)!impor
 <section id="fix"><div class="wrap">
   <div class="head">
     <div><div class="eyebrow"><span class="sl"></span>What we fix</div><h2>Which one<br><span class="dim">sounds like you?</span></h2></div>
-    <p class="lead">Six everyday headaches owners tell us about all the time, and how we take each one off your plate.</p>
+    <p class="lead">Click the headache that sounds like you to see how we fix it, in plain English.</p>
   </div>
-  <div class="fixgrid">
-    <article class="fx">
-      <div class="top"><span class="painp">5 copies of the same sheet</span><span class="num">01</span></div>
-      <div class="ba2"><span>The problem</span><span>→</span><span class="to">The fix</span></div>
-      <h3>One place for the whole team</h3>
-      <p>Everyone works off the same live numbers instead of guessing which file is the latest.</p>
-      <div class="mv merge" aria-hidden="true">
-        <div class="src"><span class="t">Jobs_v1</span><span class="t">Jobs_v2 copy</span><span class="t f">Jobs_FINAL</span><span class="t f">Jobs_FINAL_2</span></div>
-        <svg class="arr" width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M1 6h14M11 1.5 15.5 6 11 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div class="db">
-          <div class="dbh"><svg width="11" height="12" viewBox="0 0 11 12" fill="none"><ellipse cx="5.5" cy="2.5" rx="4.5" ry="1.8" stroke="#22d3ee" stroke-width="1.1"/><path d="M1 2.5v7c0 1 2 1.8 4.5 1.8S10 10.5 10 9.5v-7M1 6c0 1 2 1.8 4.5 1.8S10 7 10 6" stroke="#22d3ee" stroke-width="1.1"/></svg>One live workspace</div>
-          <div class="dr"><span>Jobs</span><i style="width:92%"></i><b style="width:80%"></b></div>
-          <div class="dr"><span>Clients</span><i style="width:76%"></i><b style="width:64%"></b></div>
-          <div class="dr"><span>Invoices</span><i style="width:86%"></i><b style="width:52%"></b></div>
+  <div class="a2" id="a2">
+   <div class="a2-acc" id="a2acc">
+    <div class="a2-it open">
+     <h3 class="a2-h"><button type="button" class="a2-btn" id="a2b1" aria-expanded="true" aria-controls="a2x1"><span class="a2-n">01</span><span class="a2-t">“My business runs on messy spreadsheets”</span><span class="a2-pm" aria-hidden="true"></span></button></h3>
+     <div class="a2-exp" id="a2x1" role="region" aria-labelledby="a2b1"><div class="a2-expin"><div>
+      <p>One clean web app replaces all your tabs, copies, and guesswork. Everyone opens the same link and works off the same live numbers.</p>
+      <ul><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>One link for the whole team</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>No more “FINAL_v3” files</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Totals update on their own</li></ul>
+     </div></div></div>
+    </div>
+    <div class="a2-it">
+     <h3 class="a2-h"><button type="button" class="a2-btn" id="a2b2" aria-expanded="false" aria-controls="a2x2"><span class="a2-n">02</span><span class="a2-t">“My team wastes hours updating sheets”</span><span class="a2-pm" aria-hidden="true"></span></button></h3>
+     <div class="a2-exp" id="a2x2" role="region" aria-labelledby="a2b2"><div class="a2-expin"><div>
+      <p>Stop exporting CSVs and stitching reports together every Monday. Your app pulls live numbers and emails your weekly report before you even open your laptop.</p>
+      <ul><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Weekly reports sent automatically</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Zero manual copy-pasting</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Always built from live numbers</li></ul>
+     </div></div></div>
+    </div>
+    <div class="a2-it">
+     <h3 class="a2-h"><button type="button" class="a2-btn" id="a2b3" aria-expanded="false" aria-controls="a2x3"><span class="a2-n">03</span><span class="a2-t">“Staff and clients need their own login”</span><span class="a2-pm" aria-hidden="true"></span></button></h3>
+     <div class="a2-exp" id="a2x3" role="region" aria-labelledby="a2b3"><div class="a2-expin"><div>
+      <p>Give owners, managers, and crew their own login. Staff only see their jobs, your profit and billing stay private, and nobody can break a formula.</p>
+      <ul><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Separate logins per role</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Profit and billing hidden from crew</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Locked totals nobody can break</li></ul>
+     </div></div></div>
+    </div>
+    <div class="a2-it">
+     <h3 class="a2-h"><button type="button" class="a2-btn" id="a2b4" aria-expanded="false" aria-controls="a2x4"><span class="a2-n">04</span><span class="a2-t">“I’m chasing job updates all day”</span><span class="a2-pm" aria-hidden="true"></span></button></h3>
+     <div class="a2-exp" id="a2x4" role="region" aria-labelledby="a2b4"><div class="a2-expin"><div>
+      <p>Your crew updates jobs from their phone, and your board updates on the spot. See every active job, delay, and unpaid invoice in one glance.</p>
+      <ul><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Live job and payment board</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quick updates from any phone</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>No more chasing status texts</li></ul>
+     </div></div></div>
+    </div>
+    <div class="a2-it">
+     <h3 class="a2-h"><button type="button" class="a2-btn" id="a2b5" aria-expanded="false" aria-controls="a2x5"><span class="a2-n">05</span><span class="a2-t">“I can’t see our real profit today”</span><span class="a2-pm" aria-hidden="true"></span></button></h3>
+     <div class="a2-exp" id="a2x5" role="region" aria-labelledby="a2b5"><div class="a2-expin"><div>
+      <p>See revenue, costs, and real profit on every job as the work happens — not three weeks later when the accountant sends a sheet.</p>
+      <ul><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Live profit on every job</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Spot losing jobs early</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>No waiting for month-end</li></ul>
+     </div></div></div>
+    </div>
+   </div>
+   <div class="a2-stage" id="a2stage">
+    <div class="a2-panels">
+     <div class="a2-panel on" data-panel="1">
+      <div class="a2-cap"><span class="k">Live Ops Workspace</span><span class="hint">All your sheets → one app</span></div>
+      <div class="a2-win">
+       <div class="a2-bar"><i></i><i></i><i></i><div class="a2-url"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 7V5.3a2.6 2.6 0 0 1 5.2 0V7" stroke="currentColor" stroke-width="1.5"/></svg><span class="pre">app.</span>yourbusiness.com</div><span class="a2-live">LIVE</span></div>
+       <div class="a2-body">
+        <div class="a2-kpis">
+         <div class="a2-kpi"><small>Active Jobs</small><b>14</b><em>▲ 3 scheduled today</em></div>
+         <div class="a2-kpi"><small>Invoiced</small><b>$38,400</b><em>▲ 8.2% vs last week</em></div>
+         <div class="a2-kpi good"><small>Broken Formulas</small><b>0 ✓</b><em>Update on their own</em></div>
         </div>
-      </div>
-    </article>
-    <article class="fx">
-      <div class="top"><span class="painp">Every Monday starts with copy-pasting</span><span class="num">02</span></div>
-      <div class="ba2"><span>The problem</span><span>→</span><span class="to">The fix</span></div>
-      <h3>Reports ready when you open your laptop</h3>
-      <p>Weekly summaries build and send themselves automatically — no exporting or reformatting.</p>
-      <div class="mv rep" aria-hidden="true">
-        <div class="rc">
-          <div class="cal"><em>MON</em><b>08:00</b></div>
-          <div class="rt2"><b>Weekly ops report</b><span>From live data</span></div>
-          <span class="pill g"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.8 5.2 4 7.3 8.2 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Mon 08:00 · Sent</span>
+        <div class="a2-tbl">
+         <div class="a2-th"><span class="a2-lh">Live jobs &amp; invoices</span><span>Updated just now</span></div>
+         <table class="a2-jt"><thead><tr><th>Job</th><th>Client</th><th class="r">Amount</th><th class="r">Status</th></tr></thead><tbody>
+          <tr><td class="n">#231</td><td>Klang Install</td><td class="amt r">$1,820</td><td class="r"><span class="a2-pill a2-paid">PAID</span></td></tr>
+          <tr><td class="n">#232</td><td>Harbour Build</td><td class="amt r">$3,100</td><td class="r"><span class="a2-pill a2-sched">SCHEDULED</span></td></tr>
+          <tr><td class="n">#233</td><td>Lumen Studio</td><td class="amt r">$2,450</td><td class="r"><span class="a2-pill a2-prog">DRAFTED</span></td></tr>
+          <tr><td class="n">#234</td><td>Orchid Cafe</td><td class="amt r">$980</td><td class="r"><span class="a2-pill a2-paid">PAID</span></td></tr>
+          <tr><td class="n">#235</td><td>Cedar Yards</td><td class="amt r">$1,260</td><td class="r"><span class="a2-pill a2-sched">SCHEDULED</span></td></tr>
+         </tbody></table>
         </div>
-        <div class="trk"><i class="on"></i><s class="on"></s><i class="on"></i><s class="on"></s><i class="on"></i><s></s><i></i></div>
-        <div class="tl"><b>Generated</b><b>Delivered</b><span>Next Mon 08:00</span></div>
+        <div class="a2-foot"><span class="a2-pill a2-sched">1 link for the whole team</span><span class="a2-pill a2-paid">Replaced 5 spreadsheet copies</span></div>
+       </div>
       </div>
-    </article>
-    <article class="fx">
-      <div class="top"><span class="painp">One wrong click breaks the whole sheet</span><span class="num">03</span></div>
-      <div class="ba2"><span>The problem</span><span>→</span><span class="to">The fix</span></div>
-      <h3>Numbers that don’t break by accident</h3>
-      <p>Totals and calculations run behind the scenes so a stray edit can’t wipe out your figures.</p>
-      <div class="mv val" aria-hidden="true">
-        <div class="box bad"><span class="k">Broken sheet</span><span class="v">#VALUE!</span><span class="k">Broken formula</span></div>
-        <svg class="arr" width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M1 6h14M11 1.5 15.5 6 11 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div class="box good"><span class="k klock">Locked total<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><rect x="1.8" y="4.4" width="6.4" height="4.4" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M3.3 4.4V3.2a1.7 1.7 0 0 1 3.4 0v1.2" stroke="currentColor" stroke-width="1.2"/></svg></span><span class="v">$12,480</span><div><span class="pill g"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.8 5.2 4 7.3 8.2 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Checked</span></div></div>
-      </div>
-    </article>
-    <article class="fx">
-      <div class="top"><span class="painp">Chasing updates over WhatsApp all day</span><span class="num">04</span></div>
-      <div class="ba2"><span>The problem</span><span>→</span><span class="to">The fix</span></div>
-      <h3>See every job and payment at a glance</h3>
-      <p>Jobs, statuses and invoices stay up to date automatically — no more messaging around to check.</p>
-      <div class="mv feed" aria-hidden="true">
-        <div class="mh"><span>Jobs &amp; invoices</span><span class="rt"><span class="dot"></span>Live</span></div>
-        <div>
-          <div class="fr"><span class="id">#231</span><span class="nm">Klang install</span><span class="am">$1,820</span><span class="pill g">Paid</span></div>
-          <div class="fr"><span class="id">#232</span><span class="nm">Harbour audit</span><span class="am">$3,100</span><span class="pill a">In progress</span></div>
-          <div class="fr"><span class="id">#233</span><span class="nm">Lumen Studio</span><span class="am">$2,450</span><span class="pill b">Scheduled</span></div>
+     </div>
+     <div class="a2-panel" data-panel="2">
+      <div class="a2-cap"><span class="k">Weekly Owner Report</span><span class="hint">No exporting, no copy-pasting</span></div>
+      <div class="a2-win">
+       <div class="a2-bar"><i></i><i></i><i></i><div class="a2-url"><span class="dk">Mon </span>08:00<span class="a2-wk"> · Weekly report</span></div><span class="a2-sent"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Sent automatically</span></div>
+       <div class="a2-body">
+        <div class="a2-mail"><span class="ic"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m3.5 6 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div><b>Weekly Owner Report · 14–20 Dec</b><span><span class="dk">Built from live numbers · </span>delivered to your inbox</span></div><span class="a2-pill a2-paid to">DELIVERED</span></div>
+        <div class="a2-kpis">
+         <div class="a2-kpi"><small>Revenue</small><b>$41,200</b><em>▲ 6.4% vs last week</em></div>
+         <div class="a2-kpi"><small>Costs</small><b>$26,800</b><em style="color:#64748b">Materials, crew, fuel</em></div>
+         <div class="a2-kpi good"><small>Net Profit</small><b>34.9%</b><em>$14,400 this week</em></div>
         </div>
+        <div class="a2-chart"><div class="ch"><b>Revenue &amp; profit<span class="dk"> · last 7 days</span></b><span class="a2-leg"><span><i style="background:#c7d2fe"></i>Revenue</span><span><i style="background:#4f46e5;border-radius:50%"></i>Profit trend</span></span></div><div class="a2-hc a2-bars" style="--x0:9.20%;--x1:5.60%;--top:26px;--bot:32px" role="img" aria-label="Sample 7-day revenue chart"><div class="a2-plot"><span class="a2-gl" style="top:0"></span><span class="a2-gl" style="top:50%"></span><span class="a2-gl base" style="top:100%"></span><svg class="a2-ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="a2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1" stop-opacity=".22"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs><path d="M7.14 41.40 L21.43 26.28 L35.71 48.02 L50.00 16.83 L64.29 33.84 L78.57 9.27 L92.86 20.61 L92.86 100 L7.14 100 Z" fill="url(#a2g)"/><path d="M7.14 41.40 L21.43 26.28 L35.71 48.02 L50.00 16.83 L64.29 33.84 L78.57 9.27 L92.86 20.61" fill="none" stroke="#4f46e5" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="a2-cols"><div class="a2-col"><i class="a2-b" style="height:58.6%"></i><span class="a2-d" style="bottom:58.6%"></span><em>Mon</em></div><div class="a2-col"><i class="a2-b" style="height:73.7%"></i><span class="a2-d" style="bottom:73.7%"></span><em>Tue</em></div><div class="a2-col"><i class="a2-b" style="height:52.0%"></i><span class="a2-d" style="bottom:52.0%"></span><em>Wed</em></div><div class="a2-col"><i class="a2-b" style="height:83.2%"></i><span class="a2-d" style="bottom:83.2%"></span><em>Thu</em></div><div class="a2-col"><i class="a2-b" style="height:66.2%"></i><span class="a2-d" style="bottom:66.2%"></span><em>Fri</em></div><div class="a2-col"><i class="a2-b hi" style="height:90.7%"></i><span class="a2-d" style="bottom:90.7%"></span><em>Sat</em></div><div class="a2-col"><i class="a2-b" style="height:79.4%"></i><span class="a2-d last" style="bottom:79.4%"></span><em>Sun</em></div></div></div></div></div>
+       </div>
       </div>
-    </article>
-    <article class="fx">
-      <div class="top"><span class="painp">Staff can see or edit things they shouldn’t</span><span class="num">05</span></div>
-      <div class="ba2"><span>The problem</span><span>→</span><span class="to">The fix</span></div>
-      <h3>Everyone only sees their own screen</h3>
-      <p>Owners, managers and staff each get their own login, with billing and private numbers kept hidden.</p>
-      <div class="mv roles" aria-hidden="true">
-        <div class="hd"><span>Role</span><span>Access</span><span><i style="font-style:normal">View</i><i style="font-style:normal">Edit</i></span></div>
-        <div class="rr"><span class="who"><span class="av">O</span>Owner</span><span class="perm">Everything + billing</span><span class="tgs"><span class="tg"></span><span class="tg"></span></span></div>
-        <div class="rr"><span class="who"><span class="av">M</span>Manager</span><span class="perm">Jobs, invoices, reports</span><span class="tgs"><span class="tg"></span><span class="tg"></span></span></div>
-        <div class="rr"><span class="who"><span class="av">C</span>Crew</span><span class="perm">Assigned jobs only</span><span class="tgs"><span class="tg"></span><span class="tg off"></span></span></div>
-      </div>
-    </article>
-    <article class="fx">
-      <div class="top"><span class="painp">Finding out if you made money a month late</span><span class="num">06</span></div>
-      <div class="ba2"><span>The problem</span><span>→</span><span class="to">The fix</span></div>
-      <h3>Know your profit today, not next month</h3>
-      <p>See revenue, costs and profit per job as work happens instead of waiting for month-end.</p>
-      <div class="mv mgn" aria-hidden="true">
-        <div class="kpi"><span class="k">Live profit</span><b>32.4%</b><span class="dl">▲ Updated just now</span></div>
-        <div class="ch">
-          <svg viewBox="0 0 200 52" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="mgFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".28"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>
-            <g fill="rgba(255,255,255,.11)"><rect x="4" y="34" width="12" height="18" rx="2"/><rect x="32" y="28" width="12" height="24" rx="2"/><rect x="60" y="31" width="12" height="21" rx="2"/><rect x="88" y="22" width="12" height="30" rx="2"/><rect x="116" y="25" width="12" height="27" rx="2"/><rect x="144" y="17" width="12" height="35" rx="2"/><rect x="172" y="12" width="12" height="40" rx="2"/></g>
-            <path d="M10 30 L38 26 L66 28 L94 19 L122 22 L150 13 L178 8 L178 52 L10 52 Z" fill="url(#mgFill)"/>
-            <path d="M10 30 L38 26 L66 28 L94 19 L122 22 L150 13 L178 8" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-            <circle cx="178" cy="8" r="2.6" fill="#22d3ee"/>
-          </svg>
-          <div class="xl"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+     </div>
+     <div class="a2-panel" data-panel="3">
+      <div class="a2-cap"><span class="k">Interactive Role View</span><span class="hint">Switch tabs to preview each login →</span></div>
+      <div class="a2-win">
+       <div class="a2-bar"><i></i><i></i><i></i><div class="a2-url" id="a2rurl"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 7V5.3a2.6 2.6 0 0 1 5.2 0V7" stroke="currentColor" stroke-width="1.5"/></svg><span class="pre">app.</span>yourbusiness.com</div><span class="a2-who" id="a2rwho"><b style="background:#10b981">JF</b><span>Owner</span></span></div>
+       <div class="a2-body">
+        <div class="a2-tabs" role="tablist" aria-label="Preview a login">
+         <button type="button" class="a2-tab" role="tab" id="a2t-owner" aria-selected="true" aria-controls="a2r-owner" data-role="owner">Owner</button>
+         <button type="button" class="a2-tab" role="tab" id="a2t-manager" aria-selected="false" aria-controls="a2r-manager" data-role="manager" tabindex="-1">Manager</button>
+         <button type="button" class="a2-tab" role="tab" id="a2t-crew" aria-selected="false" aria-controls="a2r-crew" data-role="crew" tabindex="-1">Crew</button>
         </div>
+        <div class="a2-role" id="a2r-owner" role="tabpanel" aria-labelledby="a2t-owner" data-role="owner">
+         <div class="a2-banner own"><span class="lock"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 7V5.3a2.6 2.6 0 0 1 5.2 0V7" stroke="currentColor" stroke-width="1.5"/></svg></span>Full access · Revenue, profit &amp; billing</div>
+         <div class="a2-kpis">
+          <div class="a2-kpi"><small>Revenue</small><b>$38,400</b><em>▲ 8.2% this month</em></div>
+          <div class="a2-kpi good"><small>Net Profit</small><b>$12,450</b><em>32.4% margin</em></div>
+          <div class="a2-kpi"><small>Outstanding</small><b>$4,180</b><em style="color:#64748b">3 unpaid invoices</em></div>
+         </div>
+         <div class="a2-list" style="flex:1">
+          <div class="a2-lh">Billing &amp; profit by job</div>
+          <div class="a2-jr"><b>Klang Install</b><span class="amt">$1,820 · 36% profit</span><span class="a2-pill a2-paid">PAID</span></div>
+          <div class="a2-jr"><b>Harbour Build</b><span class="amt">$3,100 · 31% profit</span><span class="a2-pill a2-due">DUE TODAY</span></div>
+          <div class="a2-jr"><b>Lumen Studio</b><span class="amt">$2,450 · 29% profit</span><span class="a2-pill a2-prog">DRAFTED</span></div>
+         </div>
+        </div>
+        <div class="a2-role" id="a2r-manager" role="tabpanel" aria-labelledby="a2t-manager" data-role="manager" hidden>
+         <div class="a2-banner mgr"><span class="lock"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 7V5.3a2.6 2.6 0 0 1 5.2 0V7" stroke="currentColor" stroke-width="1.5"/></svg></span>All jobs &amp; invoices · Profit hidden</div>
+         <div class="a2-cols">
+          <div class="a2-list"><div class="a2-lh">All jobs &amp; invoices</div>
+           <div class="a2-jr"><b>Klang Install</b><span class="amt">$1,820</span><span class="a2-pill a2-paid">PAID</span></div>
+           <div class="a2-jr"><b>Harbour Build</b><span class="amt">$3,100</span><span class="a2-pill a2-due">DUE TODAY</span></div>
+           <div class="a2-jr"><b>Lumen Studio</b><span class="amt">$2,450</span><span class="a2-pill a2-sched">SCHEDULED</span></div>
+           <div class="a2-jr"><b>Setia Fit-out</b><span class="amt">$1,640</span><span class="a2-pill a2-site">ON SITE</span></div>
+          </div>
+          <div class="a2-side money"><small>PROFIT &amp; MARGINS</small><b>🔒 Hidden</b><span class="lk">OWNER ONLY</span><p>Managers run jobs and invoices without seeing profit.</p></div>
+         </div>
+        </div>
+        <div class="a2-role" id="a2r-crew" role="tabpanel" aria-labelledby="a2t-crew" data-role="crew" hidden>
+         <div class="a2-banner"><span class="lock"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 7V5.3a2.6 2.6 0 0 1 5.2 0V7" stroke="currentColor" stroke-width="1.5"/></svg></span>Assigned jobs only · Billing &amp; profit hidden</div>
+         <div class="a2-cols">
+          <div class="a2-list"><div class="a2-lh">My jobs this week</div>
+           <div class="a2-jr"><b>Klang Install</b><span class="a2-pill a2-site">ON SITE</span></div>
+           <div class="a2-jr"><b>Lumen Studio</b><span class="a2-pill a2-sched">TOMORROW</span></div>
+           <div class="a2-jr"><b>Setia Fit-out</b><span class="a2-pill a2-paid">DONE</span></div>
+           <div class="a2-jr hid"><b>Invoice amounts</b><span class="h">🔒 Hidden</span></div>
+          </div>
+          <div class="a2-side"><small>MY JOB TOTAL</small><b>$12,480 ✓</b><span class="lk">🔒 LOCKED</span><p>Crew can view, not edit.</p></div>
+         </div>
+        </div>
+       </div>
       </div>
-    </article>
+      <div class="a2-views">
+       <button type="button" class="a2-vw on" data-role="owner" tabindex="-1"><b><i style="background:#10b981"></i><span class="vl">Owner · viewing</span></b><span>Everything, including profit &amp; billing</span></button>
+       <button type="button" class="a2-vw" data-role="manager" tabindex="-1"><b><i style="background:#38bdf8"></i><span class="vl">Manager</span></b><span>All jobs &amp; invoices, no profit</span></button>
+       <button type="button" class="a2-vw" data-role="crew" tabindex="-1"><b><i style="background:#f59e0b"></i><span class="vl">Crew</span></b><span>Assigned jobs only</span></button>
+      </div>
+     </div>
+     <div class="a2-panel" data-panel="4">
+      <div class="a2-cap"><span class="k">Live Status Board</span><span class="hint">Updated from the crew’s phones</span></div>
+      <div class="a2-win">
+       <div class="a2-bar"><i></i><i></i><i></i><div class="a2-url">Today’s Jobs</div><span class="a2-live">LIVE</span></div>
+       <div class="a2-body">
+        <div class="a2-board">
+         <div class="a2-list">
+          <div class="a2-lh">Today’s jobs</div>
+          <div class="a2-jr"><b>Klang Install</b><span class="a2-pill a2-paid">PAID</span></div>
+          <div class="a2-jr"><b>Harbour Build</b><span class="a2-pill a2-site">ON SITE</span></div>
+          <div class="a2-jr"><b>Setia Fit-out</b><span class="a2-pill a2-due">DUE TODAY</span></div>
+          <div class="a2-jr"><b>Lumen Studio</b><span class="a2-pill a2-sched">SCHEDULED</span></div>
+          <div class="a2-jr"><b>Orchid Cafe</b><span class="a2-pill a2-paid">PAID</span></div>
+         </div>
+         <div class="a2-feed">
+          <div class="a2-lh">Recent activity</div>
+          <div class="a2-ev"><span class="av" style="background:#0891b2">AK</span><div><p><b>Ali</b> checked in at Harbour Build</p><time>2 min ago · from phone</time></div></div>
+          <div class="a2-ev"><span class="av" style="background:#10b981">$</span><div><p><b>Klang Install</b> invoice paid · $1,820</p><time>18 min ago</time></div></div>
+          <div class="a2-ev"><span class="av" style="background:#f43f5e">!</span><div><p><b>Setia Fit-out</b> invoice due today</p><time>1 hr ago</time></div></div>
+          <div class="a2-ev"><span class="av" style="background:#4f46e5">SR</span><div><p><b>Siti</b> marked Lumen Studio ready</p><time>2 hrs ago · from phone</time></div></div>
+         </div>
+        </div>
+        <div class="a2-phone"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="4.5" y="1.8" width="7" height="12.4" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M7 12.2h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span><b>Crew update from phone:</b> Harbour Build → On site</span></div>
+       </div>
+      </div>
+     </div>
+     <div class="a2-panel" data-panel="5">
+      <div class="a2-cap"><span class="k">Live Profit View</span><span class="hint">Updated as jobs happen</span></div>
+      <div class="a2-win">
+       <div class="a2-bar"><i></i><i></i><i></i><div class="a2-url"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 7V5.3a2.6 2.6 0 0 1 5.2 0V7" stroke="currentColor" stroke-width="1.5"/></svg><span class="pre">app.</span>yourbusiness.com/profit</div><span class="a2-live">LIVE</span></div>
+       <div class="a2-body">
+        <div class="a2-profit">
+         <div class="a2-big"><small>NET MARGIN</small><b>32.4%</b><em>▲ Updated just now</em></div>
+         <div class="a2-mini">
+          <div class="a2-kpi"><small>Revenue</small><b>$38,400</b><em>This month</em></div>
+          <div class="a2-kpi"><small>Costs</small><b>$25,950</b><em style="color:#64748b">Materials, crew, fuel</em></div>
+         </div>
+        </div>
+        <div class="a2-tbl">
+         <div class="a2-th"><span class="a2-lh">Profit per job</span><span>Live</span></div>
+         <table class="a2-jt a2-mrow"><thead><tr><th>Job</th><th class="r">Revenue</th><th class="r">Margin</th></tr></thead><tbody>
+          <tr><td class="n">Klang Install</td><td class="amt r">$1,820</td><td class="r"><span class="mb"><i style="width:90%"></i></span><span class="mv2">36.1%</span></td></tr>
+          <tr><td class="n">Harbour Build</td><td class="amt r">$3,100</td><td class="r"><span class="mb"><i style="width:78%"></i></span><span class="mv2">31.4%</span></td></tr>
+          <tr><td class="n">Lumen Studio</td><td class="amt r">$2,450</td><td class="r"><span class="mb"><i style="width:60%"></i></span><span class="mv2">24.0%</span></td></tr>
+          <tr><td class="n">Orchid Cafe</td><td class="amt r">$980</td><td class="r neg"><span class="mb"><i style="width:12%"></i></span><span class="mv2">−4.2%</span> <span class="a2-pill a2-due">LOSING</span></td></tr>
+         </tbody></table>
+        </div>
+        <div class="a2-chart"><div class="ch"><b>Profit trend · last 8 weeks</b><span class="a2-leg"><span><i style="background:#10b981;border-radius:50%"></i>Net margin</span></span></div><div class="a2-hc a2-trend" style="--x0:3.20%;--x1:1.60%;--top:12px;--bot:24px" role="img" aria-label="Sample rising profit trend"><div class="a2-plot"><span class="a2-gl" style="top:0"></span><span class="a2-gl" style="top:50%"></span><span class="a2-gl base" style="top:100%"></span><svg class="a2-ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="a2g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10b981" stop-opacity=".22"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></linearGradient></defs><path d="M5.56 83.25 L16.67 71.62 L27.78 75.50 L38.89 60.00 L50.00 63.87 L61.11 48.37 L72.22 40.62 L83.33 44.50 L94.44 27.45 L94.44 100 L5.56 100 Z" fill="url(#a2g2)"/><path d="M5.56 83.25 L16.67 71.62 L27.78 75.50 L38.89 60.00 L50.00 63.87 L61.11 48.37 L72.22 40.62 L83.33 44.50 L94.44 27.45" fill="none" stroke="#10b981" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="a2-cols"><div class="a2-col"><span class="a2-d" style="bottom:16.8%"></span><em>Wk 1</em></div><div class="a2-col"><span class="a2-d" style="bottom:28.4%"></span><em></em></div><div class="a2-col"><span class="a2-d" style="bottom:24.5%"></span><em>Wk 3</em></div><div class="a2-col"><span class="a2-d" style="bottom:40.0%"></span><em></em></div><div class="a2-col"><span class="a2-d" style="bottom:36.1%"></span><em>Wk 5</em></div><div class="a2-col"><span class="a2-d" style="bottom:51.6%"></span><em></em></div><div class="a2-col"><span class="a2-d" style="bottom:59.4%"></span><em>Wk 7</em></div><div class="a2-col"><span class="a2-d" style="bottom:55.5%"></span><em></em></div><div class="a2-col"><span class="a2-d last" style="bottom:72.5%"></span><em>Today</em></div></div></div></div></div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
   </div>
 </div></section>
 
@@ -1903,5 +2326,73 @@ footer{background:#111216!important;border-top-color:rgba(255,255,255,.10)!impor
 })();
 </script>
 
+
+<script>
+(function(){
+  var root=document.getElementById('a2'); if(!root) return;
+  var acc=document.getElementById('a2acc'), stage=document.getElementById('a2stage');
+  var its=[].slice.call(acc.querySelectorAll('.a2-it'));
+  var btns=its.map(function(it){return it.querySelector('.a2-btn');});
+  var panels=[].slice.call(stage.querySelectorAll('.a2-panel'));
+  var mq=window.matchMedia('(max-width:980px)');
+  function place(i){
+    if(mq.matches){ if(its[i].nextElementSibling!==stage) its[i].after(stage); }
+    else if(stage.parentNode!==root){ root.appendChild(stage); }
+  }
+  function setExp(it,open){
+    var r=it.querySelector('.a2-expin');
+    it.classList.toggle('open',open);
+    it.querySelector('.a2-btn').setAttribute('aria-expanded',open?'true':'false');
+    if(open){ r.removeAttribute('inert'); } else { r.setAttribute('inert',''); }
+  }
+  var cur=0;
+  function activate(i,scroll){
+    its.forEach(function(it,j){ setExp(it,j===i); });
+    panels.forEach(function(p,j){ p.classList.toggle('on',j===i); });
+    place(i); cur=i;
+    if(scroll&&mq.matches){
+      var top=its[i].getBoundingClientRect().top;
+      if(top<70||top>window.innerHeight*0.5){ window.scrollTo({top:window.scrollY+top-70,behavior:'smooth'}); }
+    }
+  }
+  btns.forEach(function(b,i){
+    b.addEventListener('click',function(){ if(i!==cur) activate(i,true); });
+    b.addEventListener('keydown',function(e){
+      var k=e.key, n=null;
+      if(k==='ArrowDown'||k==='ArrowRight') n=(i+1)%btns.length;
+      else if(k==='ArrowUp'||k==='ArrowLeft') n=(i-1+btns.length)%btns.length;
+      else if(k==='Home') n=0; else if(k==='End') n=btns.length-1;
+      if(n!==null){ e.preventDefault(); btns[n].focus(); activate(n,false); }
+    });
+  });
+  its.forEach(function(it,j){ if(j!==0) it.querySelector('.a2-expin').setAttribute('inert',''); });
+  place(0);
+  if(mq.addEventListener) mq.addEventListener('change',function(){place(cur);}); else mq.addListener(function(){place(cur);});
+
+  // Role view tabs (item 3)
+  var tabs=[].slice.call(stage.querySelectorAll('.a2-tab'));
+  var views=[].slice.call(stage.querySelectorAll('.a2-vw'));
+  var roles=[].slice.call(stage.querySelectorAll('.a2-role'));
+  var who={owner:['JF','Owner','#10b981',''],manager:['SM','Manager','#0891b2','/manager'],crew:['AK','Ali · Crew','#f59e0b','/crew']};
+  var names={owner:'Owner',manager:'Manager',crew:'Crew'};
+  function setRole(r){
+    tabs.forEach(function(t){ var on=t.dataset.role===r; t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; });
+    roles.forEach(function(p){ p.hidden=p.dataset.role!==r; });
+    views.forEach(function(v){ var on=v.dataset.role===r; v.classList.toggle('on',on); v.querySelector('.vl').textContent=names[v.dataset.role]+(on?' · viewing':''); });
+    var w=who[r], el=document.getElementById('a2rwho');
+    el.querySelector('b').textContent=w[0]; el.querySelector('b').style.background=w[2]; el.querySelector('span').textContent=w[1];
+    var u=document.getElementById('a2rurl'); u.querySelector('.pre').nextSibling && (u.lastChild.nodeType===3) && (u.lastChild.nodeValue='yourbusiness.com'+w[3]);
+  }
+  function pick(el){ setRole(el.dataset.role); }
+  tabs.concat(views).forEach(function(el){ el.addEventListener('click',function(){ pick(el); }); });
+  tabs.forEach(function(t,i){
+    t.addEventListener('keydown',function(e){
+      var n=null;
+      if(e.key==='ArrowRight') n=(i+1)%tabs.length; else if(e.key==='ArrowLeft') n=(i-1+tabs.length)%tabs.length;
+      if(n!==null){ e.preventDefault(); tabs[n].focus(); setRole(tabs[n].dataset.role); }
+    });
+  });
+})();
+</script>
 </body>
 </html>
