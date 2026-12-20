@@ -2041,6 +2041,352 @@ table.a2-jt th.r,table.a2-jt td.r{text-align:right}
  .wy3-stat small{display:block;margin:8px 0 0}
  .wy3-stat{padding-bottom:14px}
 }
+/* ===== v13: What We Fix storytelling animations (scoped: an- / .an) ===== */
+.an{--an-ease:cubic-bezier(.45,0,.2,1);position:relative;flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;color:#0f172a;font-family:var(--sans)}
+.an *,.an *::before,.an *::after{box-sizing:border-box}
+.an-win{position:relative;flex:1;min-height:0;background:#fff;border-radius:16px;overflow:hidden;color:#0f172a;border:1px solid #e4e6eb;box-shadow:0 40px 80px -30px rgba(0,0,0,.75);display:flex;flex-direction:column}
+.an-bar{height:34px;flex:none;background:#f4f5f7;border-bottom:1px solid #e4e7ec;display:flex;align-items:center;gap:6px;padding:0 14px}
+.an-bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57;flex:none}.an-bar i:nth-child(2){background:#febc2e}.an-bar i:nth-child(3){background:#28c840}
+.an-url{margin:0 auto;display:flex;align-items:center;gap:5px;background:#fff;border:1px solid #e4e7ec;border-radius:7px;padding:3px 12px;font-family:var(--mono);font-size:11px;color:#334155;white-space:nowrap}
+.an-url .pre{color:#94a3b8}
+.an-live{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;color:#047857;background:#d1fae5;border-radius:999px;padding:3px 8px;display:flex;align-items:center;gap:5px;flex:none}
+.an-live::before{content:"";width:5px;height:5px;border-radius:50%;background:#10b981}
+.an-pill{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.04em;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.an-paid{background:#d1fae5;color:#047857}.an-sched{background:#e0e7ff;color:#4338ca}.an-draft{background:#fef3c7;color:#b45309}
+.an .r{text-align:right!important}
+.an-kpi{border:1px solid #e5e7eb;border-radius:10px;padding:7px 12px;background:#fafafa;min-width:0}
+.an-kpi small{display:block;font-family:var(--mono);font-size:9.5px;color:#64748b;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.an-kpi b{display:block;font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:1px;line-height:1.15;color:#0f172a}
+.an-kpi em{font-style:normal;font-size:11px;color:#64748b;white-space:nowrap}
+.an-kpi.good{background:#ecfdf5;border-color:#a7f3d0}.an-kpi.good b{color:#047857}
+.an h3{color:#0f172a}
+table.an-jt{width:100%;border-collapse:collapse;font-size:12.5px}
+table.an-jt th{font-family:var(--mono);font-size:10px;text-align:left;color:#64748b;font-weight:500;padding:5px 10px;border-bottom:1px solid #e5e7eb;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+table.an-jt td{padding:6px 10px;border-bottom:1px solid #f1f5f9;color:#334155;white-space:nowrap}
+table.an-jt tr:last-child td{border-bottom:0}
+table.an-jt td.n{font-family:var(--mono);color:#64748b}table.an-jt td.amt{font-weight:600;color:#0f172a}
+table.an-jt td.lockcell{font-family:var(--mono);color:#94a3b8;font-weight:500}
+
+/* ---------- 01: emerald scan wipe ---------- */
+.an-layer{position:absolute;inset:0;display:flex;flex-direction:column}
+.an-xl .an-bar{background:#f3f4f6}
+.an-xl .an-url{color:#6b7280}
+.an-xltag{font-family:var(--mono);font-size:10px;color:#b91c1c;background:#fee2e2;border-radius:6px;padding:3px 7px;white-space:nowrap;flex:none}
+.an-sheet{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;font-size:12.5px;min-height:0}
+.an-sheet .c{border-right:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;padding:0 12px;display:flex;align-items:center;color:#374151;white-space:nowrap;overflow:hidden}
+.an-sheet .h{background:#f3f4f6;font-family:var(--mono);font-size:10px;color:#6b7280;font-weight:600;letter-spacing:.04em}
+.an-sheet .err{color:#dc2626;font-family:var(--mono);font-weight:600;background:#fef2f2}
+.an-sheet .warn{color:#b45309;background:#fffbeb;font-weight:600}
+.an-sheet .dup{color:#9a3412;background:#ffedd5;text-decoration:line-through}
+.an-xlfoot{height:26px;flex:none;display:flex;align-items:center;gap:16px;padding:0 14px;background:#f9fafb;border-top:1px solid #e5e7eb;font-family:var(--mono);font-size:10.5px;color:#9ca3af;white-space:nowrap}
+.an-xlfoot b{color:#b91c1c;font-weight:600}
+.an-appview{background:#fff;animation:an1wipe 6s var(--an-ease) infinite both;clip-path:inset(0 100% 0 0)}
+.an-scan{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:linear-gradient(180deg,#6ee7b7,#10b981);box-shadow:0 0 18px 5px rgba(16,185,129,.65),0 0 50px 14px rgba(16,185,129,.25);animation:an1scan 6s var(--an-ease) infinite both;opacity:0;z-index:5}
+@keyframes an1wipe{0%,13.33%{clip-path:inset(0 100% 0 0)}50%{clip-path:inset(0 0% 0 0)}93.33%{clip-path:inset(0 0% 0 0)}99.9%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes an1scan{0%,13.33%{left:0%;opacity:0}14%{opacity:1}49%{opacity:1;left:100%}50%,100%{left:100%;opacity:0}}
+.an-appbody{flex:1;padding:12px 16px 12px;display:flex;flex-direction:column;gap:10px;background:#fff;min-height:0}
+.an-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+
+/* ---------- 02: raw files → weekly report ---------- */
+.an2{display:grid;grid-template-columns:196px 84px minmax(0,1fr);height:100%}
+.an-files{display:flex;flex-direction:column;justify-content:center;gap:16px;padding-left:2px;min-width:0}
+.an-fc{display:flex;align-items:center;gap:10px;background:#22252e;border:1px solid #2f323c;border-radius:12px;padding:10px 12px;box-shadow:0 10px 30px -18px rgba(0,0,0,.8);position:relative;animation:an2file 6s ease infinite both;min-width:0}
+.an-fc:nth-child(2){animation-delay:.25s}.an-fc:nth-child(3){animation-delay:.5s}
+@keyframes an2file{0%,4%{transform:translateX(0);border-color:#2f323c}10%{border-color:rgba(52,211,153,.7)}18%,100%{border-color:#2f323c}}
+.an-fic{width:32px;height:38px;border-radius:7px;display:grid;place-items:center;font-family:var(--mono);font-size:9px;font-weight:700;color:#fff;flex:none}
+.an-fic.x{background:#16a34a}.an-fic.c{background:#0284c7}
+.an-fc b{display:block;font-size:13.5px;font-weight:600;color:#f4f4f5;white-space:nowrap}.an-fc small{display:block;font-family:var(--mono);font-size:10px;color:#a1a1aa;white-space:nowrap}
+.an-rail{position:relative}
+.an-rail svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.an-rail .an-railv{display:none}
+.an-rail .track{fill:none;stroke:#2f323c;stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.an-rail .flow{fill:none;stroke:#34d399;stroke-width:3;stroke-linecap:round;stroke-dasharray:10 14;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 6px rgba(52,211,153,.9));animation:an2dash 1.2s linear infinite}
+@keyframes an2dash{to{stroke-dashoffset:-24}}
+.an-pull{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--mono);font-size:10px;white-space:nowrap;padding:4px 9px;border-radius:999px;background:#22252e;border:1px solid #2f323c;color:#a1a1aa;animation:an2pull 6s linear infinite both;z-index:2}
+.an-pull .d{display:inline-block;animation:anblink 1s steps(2) infinite}
+@keyframes anblink{50%{opacity:.2}}
+@keyframes an2pull{0%{opacity:0}6%{opacity:1}45%{opacity:1}49%,100%{opacity:0}}
+.an-rep{align-self:stretch;min-width:0;display:flex;flex-direction:column}
+.an-rep .an-win{height:100%}
+.an-rb{flex:1;padding:12px 14px 12px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.an-rt{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.an-rt h3{font-family:var(--display);font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.an-rt small{display:block;font-family:var(--mono);font-size:9.5px;color:#64748b;letter-spacing:.04em}
+.an-st{position:relative;height:26px;min-width:190px;flex:none}
+.an-st span{position:absolute;right:0;top:0;white-space:nowrap;font-family:var(--mono);font-size:10.5px;font-weight:600;border-radius:999px;padding:5px 10px}
+.an-st .s0{background:#f1f5f9;color:#64748b;animation:an2s0 6s linear infinite both}
+.an-st .s1{background:#10b981;color:#fff;box-shadow:0 8px 20px -8px rgba(16,185,129,.8);animation:an2s1 6s cubic-bezier(.2,1.4,.4,1) infinite both}
+@keyframes an2s0{0%{opacity:1}48%{opacity:1}50%,100%{opacity:0}}
+@keyframes an2s1{0%,49%{opacity:0;transform:scale(.8) translateY(4px)}52%{opacity:1;transform:scale(1.06)}55%,100%{opacity:1;transform:scale(1)}}
+.an-rk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.an-rk .an-kpi b{font-size:19px}
+.an-chart{flex:1;min-height:0;border:1px solid #e5e7eb;border-radius:10px;padding:8px 12px 7px;display:flex;flex-direction:column}
+.an-chart .cl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:#64748b;text-transform:uppercase;letter-spacing:.04em}
+.an-bars{flex:1;min-height:0;display:flex;align-items:flex-end;gap:10px;padding-top:6px}
+.an-bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:3px}
+.an-bars i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#34d399,#059669);transform-origin:bottom;animation:an2bar 6s var(--an-ease) infinite both}
+.an-bars div:nth-child(2) i{animation-delay:.12s}.an-bars div:nth-child(3) i{animation-delay:.24s}.an-bars div:nth-child(4) i{animation-delay:.36s}.an-bars div:nth-child(5) i{animation-delay:.48s}.an-bars div:nth-child(6) i{animation-delay:.6s}.an-bars div:nth-child(7) i{animation-delay:.68s}
+.an-bars em{font-style:normal;font-family:var(--mono);font-size:9.5px;color:#94a3b8}
+@keyframes an2bar{0%,16%{transform:scaleY(0)}42%,100%{transform:scaleY(1)}}
+
+/* ---------- 03: role tabs auto-cycle (clickable) ---------- */
+.an-p3b{flex:1;padding:10px 16px 12px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.an-tabrow{display:flex;align-items:center;gap:12px;justify-content:center;position:relative;flex:none}
+.an-aswho{position:absolute;left:0;font-size:11.5px;color:#64748b}
+.an-tabs{--tw:104px;--tg:4px;display:flex;align-items:center;gap:var(--tg);padding:4px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:10px;position:relative;width:max-content;margin:0 auto}
+.an-tab{all:unset;box-sizing:border-box;position:relative;z-index:2;width:var(--tw);text-align:center;padding:6px 0;font-weight:600;font-size:13px;color:#64748b;border-radius:7px;cursor:pointer;transition:color .2s}
+.an-tab:focus-visible{outline:2px solid #10b981;outline-offset:2px}
+.an-tabs .an-ind{position:absolute;z-index:1;top:4px;bottom:4px;left:4px;width:var(--tw);border-radius:7px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.12),0 0 0 1.5px #10b981;animation:an3ind 6s cubic-bezier(.6,0,.2,1) infinite both}
+@keyframes an3ind{0%,31%{transform:translateX(0)}35%,64%{transform:translateX(calc(var(--tw) + var(--tg)))}68%,97%{transform:translateX(calc(2 * (var(--tw) + var(--tg))))}100%{transform:translateX(0)}}
+.an-tab.t1{animation:an3t1 6s linear infinite both}.an-tab.t2{animation:an3t2 6s linear infinite both}.an-tab.t3{animation:an3t3 6s linear infinite both}
+@keyframes an3t1{0%,32%{color:#047857}34%,98%{color:#64748b}100%{color:#047857}}
+@keyframes an3t2{0%,32%{color:#64748b}34%,65%{color:#047857}67%,100%{color:#64748b}}
+@keyframes an3t3{0%,65%{color:#64748b}67%,98%{color:#047857}100%{color:#047857}}
+.an-views{position:relative;flex:1;min-height:0}
+.an-view{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px}
+.an-view.v1{animation:an3v1 6s ease infinite both}.an-view.v2{opacity:0;animation:an3v2 6s ease infinite both}.an-view.v3{opacity:0;animation:an3v3 6s ease infinite both}
+@keyframes an3v1{0%,32%{opacity:1}34%,98%{opacity:0}100%{opacity:1}}
+@keyframes an3v2{0%,32%{opacity:0}34%,65%{opacity:1}67%,100%{opacity:0}}
+@keyframes an3v3{0%,65%{opacity:0}67%,98%{opacity:1}100%{opacity:0}}
+.an-banner{display:flex;align-items:center;gap:10px;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap;flex:none}
+.an-banner .who{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 8px;background:rgba(255,255,255,.75);white-space:nowrap}
+.an-b-own,.an-banner.b-own{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+.an-banner.b-mgr{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3}
+.an-banner.b-crew{background:#f8fafc;border:1px solid #e2e8f0;color:#334155}
+.an-banner .sep{flex:1}
+.an-banner .lock{font-family:var(--mono);font-size:10.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.an-locked{display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:10px;padding:8px 14px;margin-top:auto}
+.an-locked small{display:block;font-family:var(--mono);font-size:9.5px;color:#64748b;text-transform:uppercase;letter-spacing:.04em}
+.an-locked b{font-family:var(--display);font-size:20px;color:#0f172a}
+.an-locked .lk{font-family:var(--mono);font-size:10.5px;font-weight:600;color:#475569;background:#e2e8f0;border-radius:999px;padding:5px 10px}
+/* manual mode: visitor clicked a role tab → auto-cycle stops, selection follows aria-selected */
+.an3.manual .an-tabs .an-ind,.an3.manual .an-tab,.an3.manual .an-view{animation:none!important;transition:none}
+.an3.manual .an-tabs .an-ind{transform:translateX(0);transition:transform .3s cubic-bezier(.6,0,.2,1)}
+.an3.manual[data-role="manager"] .an-tabs .an-ind{transform:translateX(calc(var(--tw) + var(--tg)))}
+.an3.manual[data-role="crew"] .an-tabs .an-ind{transform:translateX(calc(2 * (var(--tw) + var(--tg))))}
+.an3.manual .an-tab{color:#64748b}
+.an3.manual .an-tab[aria-selected="true"]{color:#047857}
+.an3.manual .an-view{opacity:0;visibility:hidden}
+.an3.manual[data-role="owner"] .an-view.v1,.an3.manual[data-role="manager"] .an-view.v2,.an3.manual[data-role="crew"] .an-view.v3{opacity:1;visibility:visible}
+
+/* ---------- 04: live crew & payment updates ---------- */
+.an-p4b{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 262px;min-height:0}
+.an-board{padding:12px 14px;display:flex;flex-direction:column;gap:8px;border-right:1px solid #e5e7eb;min-width:0}
+.an-bh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.an-bh h3{font-family:var(--display);font-size:15.5px;font-weight:700;white-space:nowrap}
+.an-bh small{font-family:var(--mono);font-size:10px;color:#64748b;white-space:nowrap}
+.an-job{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;border:1px solid #e5e7eb;border-radius:12px;padding:8px 12px;background:#fff}
+.an-job b{display:block;font-size:13.5px;font-weight:600;color:#0f172a;white-space:nowrap}
+.an-job small{font-family:var(--mono);font-size:10px;color:#64748b;white-space:nowrap}
+.an-job .amt{font-weight:600;font-size:13px;color:#0f172a}
+.an-bst{position:relative;width:92px;height:23px;flex:none}
+.an-bst span{position:absolute;inset:0;display:grid;place-items:center;border-radius:999px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.04em}
+.an-bst .dn{background:#d1fae5;color:#047857}
+.an-job.kj{animation:an4kj 6s ease infinite both}
+@keyframes an4kj{0%,17%{box-shadow:0 0 0 0 rgba(14,165,233,0)}19%{box-shadow:0 0 0 4px rgba(14,165,233,.35)}26%,100%{box-shadow:0 0 0 0 rgba(14,165,233,0)}}
+.an-job.kk{animation:an4kk 6s ease infinite both}
+@keyframes an4kk{0%,47%{box-shadow:0 0 0 0 rgba(16,185,129,0)}49%{box-shadow:0 0 0 4px rgba(16,185,129,.35)}56%,100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.an-bst .ha-a{background:#e0e7ff;color:#4338ca;animation:an4haA 6s linear infinite both}
+.an-bst .ha-b{background:#e0f2fe;color:#0369a1;opacity:0;animation:an4haB 6s ease infinite both}
+@keyframes an4haA{0%,18%{opacity:1;transform:scale(1)}20%,100%{opacity:0;transform:scale(.85)}}
+@keyframes an4haB{0%,18%{opacity:0;transform:scale(.8)}21%{opacity:1;transform:scale(1.12)}23%,100%{opacity:1;transform:scale(1)}}
+.an-bst .kl-a{background:#fef3c7;color:#b45309;animation:an4klA 6s linear infinite both}
+.an-bst .kl-b{background:#d1fae5;color:#047857;opacity:0;animation:an4klB 6s ease infinite both}
+@keyframes an4klA{0%,48%{opacity:1;transform:scale(1)}50%,100%{opacity:0;transform:scale(.85)}}
+@keyframes an4klB{0%,48%{opacity:0;transform:scale(.8)}51%{opacity:1;transform:scale(1.12)}53%,100%{opacity:1;transform:scale(1)}}
+.an-feed{padding:12px 12px;background:#f8fafc;display:flex;flex-direction:column;gap:8px;position:relative;min-width:0}
+.an-fh{font-family:var(--mono);font-size:10px;color:#64748b;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.an-fh::before{content:"";width:6px;height:6px;border-radius:50%;background:#10b981}
+.an-toast{display:flex;gap:9px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:9px 10px;box-shadow:0 10px 24px -16px rgba(15,23,42,.35);opacity:0}
+.an-toast.t1{animation:an4t1 6s cubic-bezier(.2,.9,.3,1.1) infinite both}
+.an-toast.t2{animation:an4t2 6s cubic-bezier(.2,.9,.3,1.1) infinite both}
+@keyframes an4t1{0%,13.3%{opacity:0;transform:translateX(60px)}17%,100%{opacity:1;transform:translateX(0)}}
+@keyframes an4t2{0%,43.3%{opacity:0;transform:translateX(60px)}47%,100%{opacity:1;transform:translateX(0)}}
+.an-av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:11px;flex:none}
+.an-toast p{font-size:11.5px;line-height:1.35;color:#334155}.an-toast p b{color:#0f172a}
+.an-toast time{display:block;font-family:var(--mono);font-size:9.5px;color:#94a3b8;margin-top:2px}
+.an-done{display:flex;align-items:center;justify-content:center;gap:6px;background:#10b981;color:#fff;font-weight:600;font-size:11.5px;border-radius:999px;padding:9px 10px;box-shadow:0 10px 24px -10px rgba(16,185,129,.8);opacity:0;animation:an4done 6s cubic-bezier(.2,1.3,.4,1) infinite both;white-space:nowrap}
+@keyframes an4done{0%,70%{opacity:0;transform:translateY(14px) scale(.95)}74%{opacity:1;transform:translateY(0) scale(1.03)}76%,100%{opacity:1;transform:none}}
+.an-wa{opacity:.8;font-family:var(--mono);font-size:10px;color:#94a3b8;text-align:center;animation:an4wa 6s linear infinite both}
+@keyframes an4wa{0%,70%{opacity:1}73%,100%{opacity:0}}
+.an-wawrap{margin-top:auto;display:flex;flex-direction:column;gap:8px;position:relative}
+.an-wawrap .an-done{position:absolute;left:0;right:0;bottom:-2px;margin:0}
+
+/* ---------- 05: live profit drop + alert ---------- */
+.an-p5b{flex:1;padding:12px 16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.an-p5top{display:flex;align-items:center;gap:14px;flex:none}
+.an-p5top h3{font-family:var(--display);font-size:16px;font-weight:700}
+.an-p5top .nm{margin-left:auto;display:flex;align-items:baseline;gap:8px;font-family:var(--mono);font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:.04em}
+.an-p5top .nm b{font-family:var(--display);font-size:22px;color:#047857;letter-spacing:-.02em}
+.an-pjobs{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
+.an-pj{flex:1;display:grid;grid-template-columns:150px minmax(0,1fr) 84px;align-items:center;gap:14px;border:1px solid #e5e7eb;border-radius:12px;padding:8px 14px;position:relative}
+.an-pj .jn b{display:block;font-size:13.5px;font-weight:600;color:#0f172a;white-space:nowrap}.an-pj .jn small{font-family:var(--mono);font-size:10px;color:#64748b;white-space:nowrap}
+.an-pj .meta{display:flex;gap:20px;font-size:12.5px;color:#475569;white-space:nowrap}
+.an-pj .meta b{color:#0f172a;font-weight:600}
+.an-pj .mg{justify-self:end;text-align:right}
+.an-pj .mg b{font-family:var(--display);font-size:21px;font-weight:700;color:#047857;letter-spacing:-.02em;line-height:1.1}
+.an-pj .mg small{display:block;font-family:var(--mono);font-size:9.5px;color:#64748b;text-transform:uppercase;letter-spacing:.05em}
+.an-hbw{animation:an5row 6s ease infinite both}
+@keyframes an5row{0%,36%{border-color:#e5e7eb;background:#fff}40%,100%{border-color:#fcd34d;background:#fffbeb}}
+.an-hbw .meta{position:relative}
+.an-hbcost{position:relative;display:inline-block;min-width:48px}
+.an-hbcost span{font-weight:600;color:#0f172a}
+.an-hbcost .c0{animation:an5c0 6s linear infinite both}.an-hbcost .c1{position:absolute;left:0;top:0;opacity:0;animation:an5c1 6s linear infinite both;color:#b45309!important}
+@keyframes an5c0{0%,36%{opacity:1}37%,100%{opacity:0}}
+@keyframes an5c1{0%,36%{opacity:0}38%,100%{opacity:1}}
+.an-hbm{position:relative;display:inline-block;min-width:60px}
+.an-hbm .m0{color:#047857;animation:an5c0 6s linear infinite both}
+.an-hbm .m1{position:absolute;right:0;top:0;color:#e11d48!important;opacity:0;animation:an5c1 6s cubic-bezier(.2,1.3,.4,1) infinite both}
+.an-hbtag{position:relative;display:block;width:56px;height:14px;margin-left:auto}
+.an-hbtag span{position:absolute;right:0;top:0;font-family:var(--mono);font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.an-hbtag .g{color:#64748b;animation:an5c0 6s linear infinite both}
+.an-hbtag .w{color:#e11d48;opacity:0;animation:an5c1 6s linear infinite both}
+.an-costpill{position:absolute;right:262px;top:50%;margin-top:-12px;background:#0f172a;color:#fff;font-family:var(--mono);font-size:10.5px;font-weight:600;border-radius:999px;padding:5px 10px;box-shadow:0 8px 18px -8px rgba(15,23,42,.6);opacity:0;animation:an5pill 6s cubic-bezier(.2,.9,.3,1.15) infinite both;z-index:3;white-space:nowrap}
+.an-costpill::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#fbbf24;margin-right:6px}
+@keyframes an5pill{0%,26.6%{opacity:0;transform:translateX(30px) scale(.9)}31%,78%{opacity:1;transform:none}84%,100%{opacity:0}}
+.an-alert{position:absolute;right:104px;top:50%;margin-top:-12px;background:#f43f5e;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:5px 11px;box-shadow:0 8px 18px -8px rgba(244,63,94,.8);opacity:0;animation:an5alert 6s ease infinite both;z-index:3;white-space:nowrap}
+@keyframes an5alert{0%,38%{opacity:0;transform:scale(.8)}41%{opacity:1;transform:scale(1.08)}44%,48%{opacity:1;transform:scale(1)}51%{transform:scale(1.04)}54%,100%{opacity:1;transform:scale(1)}}
+
+/* 05 desktop: compact row — cost pill rides the top edge, alert the bottom edge, so neither covers Revenue/Costs */
+@media (min-width:981px){
+ .an-hbw .meta{transform:translateY(-3px)}
+ .an-costpill{right:104px;top:0;margin-top:-9px}
+ .an-alert{top:100%;margin-top:-15px}
+}
+
+/* desktop fit: keep panel 02 status pills and panel 03 owner banner text inside the window at 1280–1440 */
+@media (min-width:981px){
+ .an2{grid-template-columns:184px 70px minmax(0,1fr)}
+ .an-rb{padding-left:12px;padding-right:12px}
+ .an-rt h3{font-size:14px}
+ .an-st{min-width:0}
+ .an-st span{position:relative;right:auto;top:auto;display:inline-block;vertical-align:top}
+ .an-st .s0{position:absolute;right:0;top:0}
+ .an-banner{font-size:12px;gap:8px;padding:8px 12px}
+ .an-banner .lock{font-size:10px}
+}
+
+/* ---------- active-only playback + clean restart ---------- */
+.an,.an *,.an *::before,.an *::after{animation-play-state:paused!important}
+.a2-panel.on .an,.a2-panel.on .an *,.a2-panel.on .an *::before,.a2-panel.on .an *::after{animation-play-state:running!important}
+.an.an-reset,.an.an-reset *,.an.an-reset *::before,.an.an-reset *::after{animation:none!important}
+
+/* ---------- tablet / mobile ---------- */
+@media (min-width:981px) and (max-width:1359px){
+ .an2{grid-template-columns:172px 56px minmax(0,1fr)}
+ .an-fc{padding:9px 10px;gap:9px}
+ .an-fc small{font-size:9.5px}
+}
+@media (max-width:980px){
+ .an{flex:none}
+ .an1,.an3,.an4,.an5{min-height:440px}
+ .an-win{border-radius:14px}
+}
+@media (min-width:769px) and (max-width:980px){
+ .an2{grid-template-columns:220px 110px minmax(0,1fr);min-height:420px}
+}
+@media (max-width:768px){
+ .an-bar{height:32px;padding:0 11px}
+ .an-url{font-size:10.5px;padding:3px 9px}
+ .an1,.an3,.an5{min-height:420px}
+ .an-appbody{padding:10px 10px}
+ .an-kpis{gap:6px}
+ .an-kpi{padding:6px 8px}
+ .an-kpi b{font-size:18px}
+ .an-kpi em{font-size:9.5px;white-space:normal;line-height:1.25}
+ .an-kpi small{font-size:8.5px}
+ table.an-jt{font-size:11.5px}
+ table.an-jt th,table.an-jt td{padding-left:6px;padding-right:6px}
+ .an-sheet{font-size:11.5px}
+ .an-sheet .c{padding:0 8px}
+ .an-xltag{display:none}
+ .an-xlfoot{gap:10px;font-size:9.5px;padding:0 10px}
+ .an-xlfoot .dk{display:none}
+ /* 02 stacked: files row → vertical rail → report */
+ .an2{display:flex;flex-direction:column;grid-template-columns:none}
+ .an-files{flex-direction:row;gap:6px;padding:0}
+ .an-fc{flex:1;flex-direction:column;align-items:flex-start;gap:6px;padding:8px 8px;border-radius:10px}
+ .an-fic{width:28px;height:32px}
+ .an-fc b{font-size:11.5px}.an-fc small{font-size:8.5px;white-space:normal;line-height:1.25}
+ .an-rail{height:46px;flex:none}
+ .an-rail .an-railh{display:none}
+ .an-rail .an-railv{display:block}
+ .an-pull{font-size:9.5px;padding:3px 8px}
+ .an-rep{flex:1;min-height:330px}
+ .an-rb{padding:10px 10px;gap:8px}
+ .an-rt{flex-wrap:wrap;row-gap:6px}
+ .an-rt h3{font-size:14.5px}
+ .an-st{min-width:0;width:100%;height:24px}
+ .an-st span{left:0;right:auto}
+ .an-rk .an-kpi b{font-size:17px}
+ .an-chart{flex:none;height:150px}
+ .an-bars{gap:6px}
+ /* 03 */
+ .an-p3b{padding:10px 10px}
+ .an-aswho{display:none}
+ .an-tabs{--tw:84px}
+ .an-banner{flex-wrap:wrap;white-space:normal;row-gap:4px;padding:8px 10px;font-size:12px}
+ .an-banner .lock,.an-banner .sep{display:none}
+ table.an-jt .c-margin,table.an-jt .c-profit{display:none}
+ .an3 table.an-jt th,.an3 table.an-jt td{padding-left:4px;padding-right:4px}
+ /* 04 stacked */
+ .an4{min-height:0}
+ .an-p4b{display:flex;flex-direction:column}
+ .an-board{border-right:0;border-bottom:1px solid #e5e7eb;padding:10px 10px}
+ .an-job{flex:none;padding:9px 10px;gap:8px}
+ .an-feed{padding:10px 10px 12px}
+ .an-wawrap{margin-top:4px;min-height:32px;justify-content:flex-end}
+ .an-done{font-size:11px;padding:8px 8px}
+ /* 05 */
+ .an-p5b{padding:10px 10px}
+ .an-pj{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px 10px;padding:9px 11px}
+ .an-pj .meta{grid-column:1;grid-row:2;gap:12px;font-size:11.5px}
+ .an-pj .mg{grid-column:2;grid-row:1/3;align-self:center}
+ .an-hbw{padding-bottom:22px}
+ .an-costpill{right:11px;left:auto;top:0;bottom:auto;margin:-9px 0 0;font-size:9.5px;padding:4px 8px}
+ .an-alert{right:11px;top:auto;bottom:-10px;margin:0;font-size:10px;padding:4px 9px}
+}
+@media (max-width:380px){
+ .an-p5top h3{font-size:14px;white-space:nowrap}
+ .an-p5top .nm{font-size:8.5px;white-space:nowrap}
+ .an-p5top .nm b{font-size:19px}
+ .an-tabs{--tw:76px}
+ .an-fc b{font-size:11px}
+ .an-done{font-size:10.5px}
+ .an-alert{font-size:9.5px}
+ .an-costpill{font-size:9px}
+ table.an-jt .c-profit{padding-left:3px;padding-right:3px}
+}
+
+@media (max-width:768px){
+ .an-p5top .nm{font-size:9px;gap:6px}
+ .an-p5top .nm b{font-size:20px}
+ .an-url{max-width:62%;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* ---------- reduced motion: no movement, crisp finished state ---------- */
+@media (prefers-reduced-motion:reduce){
+ .an,.an *,.an *::before,.an *::after{animation:none!important;transition:none!important}
+ .an-appview{clip-path:inset(0 0 0 0)}
+ .an-scan{opacity:0}
+ .an-st .s0{opacity:0}.an-st .s1{opacity:1;transform:none}
+ .an-bars i{transform:none}
+ .an-pull{opacity:0}
+ .an-tabs .an-ind{transform:none}
+ .an-tab{color:#64748b}.an-tab.t1{color:#047857}
+ .an-view.v1{opacity:1}.an-view.v2,.an-view.v3{opacity:0}
+ .an3.manual .an-tab.t1{color:#64748b}
+ .an3.manual .an-tab[aria-selected="true"]{color:#047857}
+ .an-toast,.an-done{opacity:1;transform:none}
+ .an-wa{opacity:0}
+ .an-bst .ha-a,.an-bst .kl-a{opacity:0}
+ .an-bst .ha-b,.an-bst .kl-b{opacity:1;transform:none}
+ .an-hbw{border-color:#fcd34d;background:#fffbeb}
+ .an-hbcost .c0,.an-hbm .m0,.an-hbtag .g{opacity:0}
+ .an-hbcost .c1,.an-hbm .m1,.an-hbtag .w{opacity:1}
+ .an-costpill{opacity:1;transform:none}
+ .an-alert{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -2188,28 +2534,41 @@ table.a2-jt th.r,table.a2-jt td.r{text-align:right}
     <div class="a2-panels">
      <div class="a2-panel on" data-panel="1">
       <div class="a2-cap"><span class="k">Live Ops Workspace</span><span class="hint">All your sheets → one app</span></div>
-      <div class="a2-win">
-       <div class="a2-bar"><i></i><i></i><i></i><div class="a2-url"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 7V5.3a2.6 2.6 0 0 1 5.2 0V7" stroke="currentColor" stroke-width="1.5"/></svg><span class="pre">app.</span>yourbusiness.com</div><span class="a2-live">LIVE</span></div>
-       <div class="a2-body">
-        <div class="a2-kpis">
-         <div class="a2-kpi"><small>Active Jobs</small><b>14</b><em>▲ 3 scheduled today</em></div>
-         <div class="a2-kpi"><small>Invoiced</small><b>$38,400</b><em>▲ 8.2% vs last week</em></div>
-         <div class="a2-kpi good"><small>Broken Formulas</small><b>0 ✓</b><em>Update on their own</em></div>
+<div class="an an1" aria-hidden="true">
+       <div class="an-win">
+        <div class="an-layer an-xl">
+         <div class="an-bar"><i></i><i></i><i></i><div class="an-url">Jobs_FINAL_v4 (copy).xlsx</div><span class="an-xltag">5 copies in this folder</span></div>
+         <div class="an-sheet">
+          <div class="c h">JOB</div><div class="c h">CLIENT</div><div class="c h r">AMOUNT</div><div class="c h">STATUS</div>
+          <div class="c">#231</div><div class="c">Klang Install</div><div class="c r err">#REF!</div><div class="c warn">pending??</div>
+          <div class="c">#232</div><div class="c">Harbour Build</div><div class="c r">$3,100</div><div class="c">scheduled</div>
+          <div class="c">#232</div><div class="c dup">Harbour Build (2)</div><div class="c r err">#VALUE!</div><div class="c warn">duplicate?</div>
+          <div class="c">#233</div><div class="c">Lumen Studio</div><div class="c r">2,45O</div><div class="c">???</div>
+          <div class="c">#234</div><div class="c">Orchid Cafe</div><div class="c r err">#REF!</div><div class="c">paid?</div>
+          <div class="c">#235</div><div class="c">Setia Fit-out</div><div class="c r">$4,200</div><div class="c warn">overdue??</div>
+         </div>
+         <div class="an-xlfoot"><span>Sheet1 · Sheet1 (2) · Sheet1 (3)</span><b>Total: #REF!</b><span class="dk">last edited by ???</span></div>
         </div>
-        <div class="a2-tbl">
-         <div class="a2-th"><span class="a2-lh">Live jobs &amp; invoices</span><span>Updated just now</span></div>
-         <table class="a2-jt"><thead><tr><th>Job</th><th>Client</th><th class="r">Amount</th><th class="r">Status</th></tr></thead><tbody>
-          <tr><td class="n">#231</td><td>Klang Install</td><td class="amt r">$1,820</td><td class="r"><span class="a2-pill a2-paid">PAID</span></td></tr>
-          <tr><td class="n">#232</td><td>Harbour Build</td><td class="amt r">$3,100</td><td class="r"><span class="a2-pill a2-sched">SCHEDULED</span></td></tr>
-          <tr><td class="n">#233</td><td>Lumen Studio</td><td class="amt r">$2,450</td><td class="r"><span class="a2-pill a2-prog">DRAFTED</span></td></tr>
-          <tr><td class="n">#234</td><td>Orchid Cafe</td><td class="amt r">$980</td><td class="r"><span class="a2-pill a2-paid">PAID</span></td></tr>
-          <tr><td class="n">#235</td><td>Cedar Yards</td><td class="amt r">$1,260</td><td class="r"><span class="a2-pill a2-sched">SCHEDULED</span></td></tr>
-         </tbody></table>
+        <div class="an-layer an-appview">
+         <div class="an-bar"><i></i><i></i><i></i><div class="an-url"><span class="pre">app.</span>yourbusiness.com</div><span class="an-live">LIVE</span></div>
+         <div class="an-appbody">
+          <div class="an-kpis">
+           <div class="an-kpi"><small>Active Jobs</small><b>14</b><em>▲ 3 scheduled today</em></div>
+           <div class="an-kpi"><small>Invoiced</small><b>$38,400</b><em>▲ 8.2% vs last week</em></div>
+           <div class="an-kpi good"><small>Broken Formulas</small><b>0 ✓</b><em>Totals update on their own</em></div>
+          </div>
+          <table class="an-jt"><thead><tr><th>Job</th><th>Client</th><th class="r">Amount</th><th class="r">Status</th></tr></thead><tbody>
+           <tr><td class="n">#231</td><td>Klang Install</td><td class="amt r">$1,820</td><td class="r"><span class="an-pill an-paid">PAID</span></td></tr>
+           <tr><td class="n">#232</td><td>Harbour Build</td><td class="amt r">$3,100</td><td class="r"><span class="an-pill an-sched">SCHEDULED</span></td></tr>
+           <tr><td class="n">#233</td><td>Lumen Studio</td><td class="amt r">$2,450</td><td class="r"><span class="an-pill an-draft">DRAFTED</span></td></tr>
+           <tr><td class="n">#234</td><td>Orchid Cafe</td><td class="amt r">$980</td><td class="r"><span class="an-pill an-paid">PAID</span></td></tr>
+           <tr><td class="n">#235</td><td>Setia Fit-out</td><td class="amt r">$4,200</td><td class="r"><span class="an-pill an-draft">OVERDUE</span></td></tr>
+          </tbody></table>
+         </div>
         </div>
-        <div class="a2-foot"><span class="a2-pill a2-sched">1 link for the whole team</span><span class="a2-pill a2-paid">Replaced 5 spreadsheet copies</span></div>
+        <div class="an-scan"></div>
        </div>
       </div>
-
       <div class="a2-exp a2-fix" id="a2x1" role="region" aria-labelledby="a2b1"><div class="a2-expin"><div>
        <p>One clean web app replaces all your tabs, copies, and guesswork. Everyone opens the same link and works off the same live numbers.</p>
        <ul><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>One link for the whole team</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>No more “FINAL_v3” files</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Totals update on their own</li></ul>
@@ -2217,19 +2576,43 @@ table.a2-jt th.r,table.a2-jt td.r{text-align:right}
      </div>
      <div class="a2-panel" data-panel="2">
       <div class="a2-cap"><span class="k">Weekly Owner Report</span><span class="hint">No exporting, no copy-pasting</span></div>
-      <div class="a2-win">
-       <div class="a2-bar"><i></i><i></i><i></i><div class="a2-url"><span class="dk">Mon </span>08:00<span class="a2-wk"> · Weekly report</span></div><span class="a2-sent"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Sent automatically</span></div>
-       <div class="a2-body">
-        <div class="a2-mail"><span class="ic"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m3.5 6 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div><b>Weekly Owner Report · 14–20 Dec</b><span><span class="dk">Built from live numbers · </span>delivered to your inbox</span></div><span class="a2-pill a2-paid to">DELIVERED</span></div>
-        <div class="a2-kpis">
-         <div class="a2-kpi"><small>Revenue</small><b>$41,200</b><em>▲ 6.4% vs last week</em></div>
-         <div class="a2-kpi"><small>Costs</small><b>$26,800</b><em style="color:#64748b">Materials, crew, fuel</em></div>
-         <div class="a2-kpi good"><small>Net Profit</small><b>34.9%</b><em>$14,400 this week</em></div>
+<div class="an an2" aria-hidden="true">
+       <div class="an-files">
+        <div class="an-fc"><span class="an-fic x">XLSX</span><div><b>Jobs.xlsx</b><small>38 rows · updated today</small></div></div>
+        <div class="an-fc"><span class="an-fic c">CSV</span><div><b>Costs.csv</b><small>112 entries</small></div></div>
+        <div class="an-fc"><span class="an-fic c">CSV</span><div><b>Invoices.csv</b><small>26 invoices</small></div></div>
+       </div>
+       <div class="an-rail">
+        <svg class="an-railh" viewBox="0 0 330 540" preserveAspectRatio="none" aria-hidden="true">
+         <path class="track" d="M0 110 C150 110 150 270 330 270"/><path class="track" d="M0 270 H330"/><path class="track" d="M0 430 C150 430 150 270 330 270"/>
+         <path class="flow" d="M0 110 C150 110 150 270 330 270"/><path class="flow" d="M0 270 H330"/><path class="flow" d="M0 430 C150 430 150 270 330 270"/>
+        </svg>
+        <svg class="an-railv" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+         <path class="track" d="M50 0 C50 32 150 26 150 60"/><path class="track" d="M150 0 V60"/><path class="track" d="M250 0 C250 32 150 26 150 60"/>
+         <path class="flow" d="M50 0 C50 32 150 26 150 60"/><path class="flow" d="M150 0 V60"/><path class="flow" d="M250 0 C250 32 150 26 150 60"/>
+        </svg>
+        <div class="an-pull">Pulling live data<span class="d">…</span></div>
+       </div>
+       <div class="an-rep">
+        <div class="an-win">
+         <div class="an-bar"><i></i><i></i><i></i><div class="an-url">Weekly Owner Report</div><span class="an-live">AUTO</span></div>
+         <div class="an-rb">
+          <div class="an-rt"><div><small>WEEK 51 · MON–SUN</small><h3>Your week, already summed up</h3></div>
+           <div class="an-st"><span class="s0">Building report…</span><span class="s1">✓ Mon 08:00 · Sent automatically</span></div></div>
+          <div class="an-rk">
+           <div class="an-kpi"><small>Revenue</small><b>$41,200</b></div>
+           <div class="an-kpi"><small>Costs</small><b>$26,800</b></div>
+           <div class="an-kpi good"><small>Net Profit</small><b>34.9%</b></div>
+          </div>
+          <div class="an-chart"><div class="cl"><span>Daily revenue · last 7 days</span><span>No copy-pasting</span></div>
+           <div class="an-bars">
+            <div><i style="height:48%"></i><em>Mon</em></div><div><i style="height:62%"></i><em>Tue</em></div><div><i style="height:55%"></i><em>Wed</em></div>
+            <div><i style="height:78%"></i><em>Thu</em></div><div><i style="height:70%"></i><em>Fri</em></div><div><i style="height:92%"></i><em>Sat</em></div><div><i style="height:40%"></i><em>Sun</em></div>
+           </div></div>
+         </div>
         </div>
-        <div class="a2-chart"><div class="ch"><b>Revenue &amp; profit<span class="dk"> · last 7 days</span></b><span class="a2-leg"><span><i style="background:#c7d2fe"></i>Revenue</span><span><i style="background:#4f46e5;border-radius:50%"></i>Profit trend</span></span></div><div class="a2-hc a2-bars" style="--x0:9.20%;--x1:5.60%;--top:26px;--bot:32px" role="img" aria-label="Sample 7-day revenue chart"><div class="a2-plot"><span class="a2-gl" style="top:0"></span><span class="a2-gl" style="top:50%"></span><span class="a2-gl base" style="top:100%"></span><svg class="a2-ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="a2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1" stop-opacity=".22"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs><path d="M7.14 41.40 L21.43 26.28 L35.71 48.02 L50.00 16.83 L64.29 33.84 L78.57 9.27 L92.86 20.61 L92.86 100 L7.14 100 Z" fill="url(#a2g)"/><path d="M7.14 41.40 L21.43 26.28 L35.71 48.02 L50.00 16.83 L64.29 33.84 L78.57 9.27 L92.86 20.61" fill="none" stroke="#4f46e5" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="a2-cols"><div class="a2-col"><i class="a2-b" style="height:58.6%"></i><span class="a2-d" style="bottom:58.6%"></span><em>Mon</em></div><div class="a2-col"><i class="a2-b" style="height:73.7%"></i><span class="a2-d" style="bottom:73.7%"></span><em>Tue</em></div><div class="a2-col"><i class="a2-b" style="height:52.0%"></i><span class="a2-d" style="bottom:52.0%"></span><em>Wed</em></div><div class="a2-col"><i class="a2-b" style="height:83.2%"></i><span class="a2-d" style="bottom:83.2%"></span><em>Thu</em></div><div class="a2-col"><i class="a2-b" style="height:66.2%"></i><span class="a2-d" style="bottom:66.2%"></span><em>Fri</em></div><div class="a2-col"><i class="a2-b hi" style="height:90.7%"></i><span class="a2-d" style="bottom:90.7%"></span><em>Sat</em></div><div class="a2-col"><i class="a2-b" style="height:79.4%"></i><span class="a2-d last" style="bottom:79.4%"></span><em>Sun</em></div></div></div></div></div>
        </div>
       </div>
-
       <div class="a2-exp a2-fix" id="a2x2" role="region" aria-labelledby="a2b2"><div class="a2-expin"><div>
        <p>Stop exporting CSVs and stitching reports together every Monday. Your app pulls live numbers and emails your weekly report before you even open your laptop.</p>
        <ul><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Weekly reports sent automatically</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Zero manual copy-pasting</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Always built from live numbers</li></ul>
@@ -2237,60 +2620,43 @@ table.a2-jt th.r,table.a2-jt td.r{text-align:right}
      </div>
      <div class="a2-panel" data-panel="3">
       <div class="a2-cap"><span class="k">Interactive Role View</span><span class="hint">Switch tabs to preview each login →</span></div>
-      <div class="a2-win">
-       <div class="a2-bar"><i></i><i></i><i></i><div class="a2-url" id="a2rurl"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 7V5.3a2.6 2.6 0 0 1 5.2 0V7" stroke="currentColor" stroke-width="1.5"/></svg><span class="pre">app.</span>yourbusiness.com</div><span class="a2-who" id="a2rwho"><b style="background:#10b981">JF</b><span>Owner</span></span></div>
-       <div class="a2-body">
-        <div class="a2-tabs" role="tablist" aria-label="Preview a login">
-         <button type="button" class="a2-tab" role="tab" id="a2t-owner" aria-selected="true" aria-controls="a2r-owner" data-role="owner">Owner</button>
-         <button type="button" class="a2-tab" role="tab" id="a2t-manager" aria-selected="false" aria-controls="a2r-manager" data-role="manager" tabindex="-1">Manager</button>
-         <button type="button" class="a2-tab" role="tab" id="a2t-crew" aria-selected="false" aria-controls="a2r-crew" data-role="crew" tabindex="-1">Crew</button>
-        </div>
-        <div class="a2-role" id="a2r-owner" role="tabpanel" aria-labelledby="a2t-owner" data-role="owner">
-         <div class="a2-banner own"><span class="lock"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 7V5.3a2.6 2.6 0 0 1 5.2 0V7" stroke="currentColor" stroke-width="1.5"/></svg></span>Full access · Revenue, profit &amp; billing</div>
-         <div class="a2-kpis">
-          <div class="a2-kpi"><small>Revenue</small><b>$38,400</b><em>▲ 8.2% this month</em></div>
-          <div class="a2-kpi good"><small>Net Profit</small><b>$12,450</b><em>32.4% margin</em></div>
-          <div class="a2-kpi"><small>Outstanding</small><b>$4,180</b><em style="color:#64748b">3 unpaid invoices</em></div>
-         </div>
-         <div class="a2-list" style="flex:1">
-          <div class="a2-lh">Billing &amp; profit by job</div>
-          <div class="a2-jr"><b>Klang Install</b><span class="amt">$1,820 · 36% profit</span><span class="a2-pill a2-paid">PAID</span></div>
-          <div class="a2-jr"><b>Harbour Build</b><span class="amt">$3,100 · 31% profit</span><span class="a2-pill a2-due">DUE TODAY</span></div>
-          <div class="a2-jr"><b>Lumen Studio</b><span class="amt">$2,450 · 29% profit</span><span class="a2-pill a2-prog">DRAFTED</span></div>
-         </div>
-        </div>
-        <div class="a2-role" id="a2r-manager" role="tabpanel" aria-labelledby="a2t-manager" data-role="manager" hidden>
-         <div class="a2-banner mgr"><span class="lock"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 7V5.3a2.6 2.6 0 0 1 5.2 0V7" stroke="currentColor" stroke-width="1.5"/></svg></span>All jobs &amp; invoices · Profit hidden</div>
-         <div class="a2-cols">
-          <div class="a2-list"><div class="a2-lh">All jobs &amp; invoices</div>
-           <div class="a2-jr"><b>Klang Install</b><span class="amt">$1,820</span><span class="a2-pill a2-paid">PAID</span></div>
-           <div class="a2-jr"><b>Harbour Build</b><span class="amt">$3,100</span><span class="a2-pill a2-due">DUE TODAY</span></div>
-           <div class="a2-jr"><b>Lumen Studio</b><span class="amt">$2,450</span><span class="a2-pill a2-sched">SCHEDULED</span></div>
-           <div class="a2-jr"><b>Setia Fit-out</b><span class="amt">$1,640</span><span class="a2-pill a2-site">ON SITE</span></div>
+<div class="an an3">
+       <div class="an-win">
+        <div class="an-bar"><i></i><i></i><i></i><div class="an-url"><span class="pre">app.</span>yourbusiness.com</div><span class="an-live">LIVE</span></div>
+        <div class="an-p3b">
+         <div class="an-tabrow"><span class="an-aswho">Signed in as:</span>
+          <div class="an-tabs" role="tablist" aria-label="Preview a login"><span class="an-ind" aria-hidden="true"></span><button type="button" class="an-tab t1" role="tab" id="an3t-owner" aria-selected="true" aria-controls="an3v-owner" data-role="owner">Owner</button><button type="button" class="an-tab t2" role="tab" id="an3t-manager" aria-selected="false" aria-controls="an3v-manager" data-role="manager" tabindex="-1">Manager</button><button type="button" class="an-tab t3" role="tab" id="an3t-crew" aria-selected="false" aria-controls="an3v-crew" data-role="crew" tabindex="-1">Crew</button></div></div>
+         <div class="an-views">
+          <div class="an-view v1" id="an3v-owner" role="tabpanel" aria-labelledby="an3t-owner">
+           <div class="an-banner b-own"><span class="who">Owner · Full access</span><span>Revenue $38,400 · Net Profit $12,450 · 32.4% margin</span><span class="sep"></span><span class="lock">All billing &amp; profit visible</span></div>
+           <table class="an-jt"><thead><tr><th>Job</th><th>Client</th><th class="r">Invoiced</th><th class="r c-profit">Profit</th><th class="r c-margin">Margin</th><th class="r">Status</th></tr></thead><tbody>
+            <tr><td class="n">#231</td><td>Klang Install</td><td class="amt r">$1,820</td><td class="r c-profit">$655</td><td class="r c-margin">36%</td><td class="r"><span class="an-pill an-paid">PAID</span></td></tr>
+            <tr><td class="n">#232</td><td>Harbour Build</td><td class="amt r">$3,100</td><td class="r c-profit">$961</td><td class="r c-margin">31%</td><td class="r"><span class="an-pill an-sched">SCHEDULED</span></td></tr>
+            <tr><td class="n">#233</td><td>Lumen Studio</td><td class="amt r">$2,450</td><td class="r c-profit">$710</td><td class="r c-margin">29%</td><td class="r"><span class="an-pill an-draft">DRAFTED</span></td></tr>
+            <tr><td class="n">#234</td><td>Orchid Cafe</td><td class="amt r">$980</td><td class="r c-profit">$343</td><td class="r c-margin">35%</td><td class="r"><span class="an-pill an-paid">PAID</span></td></tr>
+           </tbody></table>
           </div>
-          <div class="a2-side money"><small>PROFIT &amp; MARGINS</small><b>🔒 Hidden</b><span class="lk">OWNER ONLY</span><p>Managers run jobs and invoices without seeing profit.</p></div>
-         </div>
-        </div>
-        <div class="a2-role" id="a2r-crew" role="tabpanel" aria-labelledby="a2t-crew" data-role="crew" hidden>
-         <div class="a2-banner"><span class="lock"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 7V5.3a2.6 2.6 0 0 1 5.2 0V7" stroke="currentColor" stroke-width="1.5"/></svg></span>Assigned jobs only · Billing &amp; profit hidden</div>
-         <div class="a2-cols">
-          <div class="a2-list"><div class="a2-lh">My jobs this week</div>
-           <div class="a2-jr"><b>Klang Install</b><span class="a2-pill a2-site">ON SITE</span></div>
-           <div class="a2-jr"><b>Lumen Studio</b><span class="a2-pill a2-sched">TOMORROW</span></div>
-           <div class="a2-jr"><b>Setia Fit-out</b><span class="a2-pill a2-paid">DONE</span></div>
-           <div class="a2-jr hid"><b>Invoice amounts</b><span class="h">🔒 Hidden</span></div>
+          <div class="an-view v2" id="an3v-manager" role="tabpanel" aria-labelledby="an3t-manager">
+           <div class="an-banner b-mgr"><span class="who">Manager · Operations</span><span>Jobs &amp; invoices visible · Profit &amp; owner margin hidden 🔒</span></div>
+           <table class="an-jt"><thead><tr><th>Job</th><th>Client</th><th class="r">Invoiced</th><th class="r c-profit">Profit</th><th class="r c-margin">Margin</th><th class="r">Status</th></tr></thead><tbody>
+            <tr><td class="n">#231</td><td>Klang Install</td><td class="amt r">$1,820</td><td class="r lockcell c-profit">🔒 Hidden</td><td class="r lockcell c-margin">🔒</td><td class="r"><span class="an-pill an-paid">PAID</span></td></tr>
+            <tr><td class="n">#232</td><td>Harbour Build</td><td class="amt r">$3,100</td><td class="r lockcell c-profit">🔒 Hidden</td><td class="r lockcell c-margin">🔒</td><td class="r"><span class="an-pill an-sched">SCHEDULED</span></td></tr>
+            <tr><td class="n">#233</td><td>Lumen Studio</td><td class="amt r">$2,450</td><td class="r lockcell c-profit">🔒 Hidden</td><td class="r lockcell c-margin">🔒</td><td class="r"><span class="an-pill an-draft">DRAFTED</span></td></tr>
+            <tr><td class="n">#234</td><td>Orchid Cafe</td><td class="amt r">$980</td><td class="r lockcell c-profit">🔒 Hidden</td><td class="r lockcell c-margin">🔒</td><td class="r"><span class="an-pill an-paid">PAID</span></td></tr>
+           </tbody></table>
           </div>
-          <div class="a2-side"><small>MY JOB TOTAL</small><b>$12,480 ✓</b><span class="lk">🔒 LOCKED</span><p>Crew can view, not edit.</p></div>
+          <div class="an-view v3" id="an3v-crew" role="tabpanel" aria-labelledby="an3t-crew">
+           <div class="an-banner b-crew"><span class="who">Crew · Assigned jobs</span><span>Assigned jobs only · Billing &amp; margins hidden 🔒</span></div>
+           <table class="an-jt"><thead><tr><th>Job</th><th>Client</th><th class="r">Invoiced</th><th class="r c-profit">Profit</th><th class="r c-margin">Margin</th><th class="r">Status</th></tr></thead><tbody>
+            <tr><td class="n">#232</td><td>Harbour Build</td><td class="r lockcell">🔒 Hidden</td><td class="r lockcell c-profit">🔒 Hidden</td><td class="r lockcell c-margin">🔒</td><td class="r"><span class="an-pill an-sched">SCHEDULED</span></td></tr>
+            <tr><td class="n">#233</td><td>Lumen Studio</td><td class="r lockcell">🔒 Hidden</td><td class="r lockcell c-profit">🔒 Hidden</td><td class="r lockcell c-margin">🔒</td><td class="r"><span class="an-pill an-draft">DRAFTED</span></td></tr>
+           </tbody></table>
+           <div class="an-locked"><div><small>Job total · Harbour Build</small><b>$12,480</b></div><span class="lk">✓ LOCKED · View only</span></div>
+          </div>
          </div>
         </div>
        </div>
       </div>
-      <div class="a2-views">
-       <button type="button" class="a2-vw on" data-role="owner" tabindex="-1"><b><i style="background:#10b981"></i><span class="vl">Owner · viewing</span></b><span>Everything, including profit &amp; billing</span></button>
-       <button type="button" class="a2-vw" data-role="manager" tabindex="-1"><b><i style="background:#38bdf8"></i><span class="vl">Manager</span></b><span>All jobs &amp; invoices, no profit</span></button>
-       <button type="button" class="a2-vw" data-role="crew" tabindex="-1"><b><i style="background:#f59e0b"></i><span class="vl">Crew</span></b><span>Assigned jobs only</span></button>
-      </div>
-
       <div class="a2-exp a2-fix" id="a2x3" role="region" aria-labelledby="a2b3"><div class="a2-expin"><div>
        <p>Give owners, managers, and crew their own login. Staff only see their jobs, your profit and billing stay private, and nobody can break a formula.</p>
        <ul><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Separate logins per role</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Profit and billing hidden from crew</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Locked totals nobody can break</li></ul>
@@ -2298,30 +2664,25 @@ table.a2-jt th.r,table.a2-jt td.r{text-align:right}
      </div>
      <div class="a2-panel" data-panel="4">
       <div class="a2-cap"><span class="k">Live Status Board</span><span class="hint">Updated from the crew’s phones</span></div>
-      <div class="a2-win">
-       <div class="a2-bar"><i></i><i></i><i></i><div class="a2-url">Today’s Jobs</div><span class="a2-live">LIVE</span></div>
-       <div class="a2-body">
-        <div class="a2-board">
-         <div class="a2-list">
-          <div class="a2-lh">Today’s jobs</div>
-          <div class="a2-jr"><b>Klang Install</b><span class="a2-pill a2-paid">PAID</span></div>
-          <div class="a2-jr"><b>Harbour Build</b><span class="a2-pill a2-site">ON SITE</span></div>
-          <div class="a2-jr"><b>Setia Fit-out</b><span class="a2-pill a2-due">DUE TODAY</span></div>
-          <div class="a2-jr"><b>Lumen Studio</b><span class="a2-pill a2-sched">SCHEDULED</span></div>
-          <div class="a2-jr"><b>Orchid Cafe</b><span class="a2-pill a2-paid">PAID</span></div>
+<div class="an an4" aria-hidden="true">
+       <div class="an-win">
+        <div class="an-bar"><i></i><i></i><i></i><div class="an-url">Today’s Jobs</div><span class="an-live">LIVE</span></div>
+        <div class="an-p4b">
+         <div class="an-board">
+          <div class="an-bh"><h3>Today’s Jobs · LIVE</h3><small>Mon 21 Dec · 3 jobs</small></div>
+          <div class="an-job kk"><div><b>Klang Install</b><small>#231 · Crew: Mei</small></div><span class="amt">$1,820</span><span class="an-bst"><span class="kl-a">INVOICED</span><span class="kl-b">PAID</span></span></div>
+          <div class="an-job kj"><div><b>Harbour Audit</b><small>#232 · Crew: Ali</small></div><span class="amt">$3,100</span><span class="an-bst"><span class="ha-a">SCHEDULED</span><span class="ha-b">ON SITE</span></span></div>
+          <div class="an-job"><div><b>Lumen Studio</b><small>#233 · Crew: Siti</small></div><span class="amt">$2,450</span><span class="an-bst"><span class="dn">DONE</span></span></div>
          </div>
-         <div class="a2-feed">
-          <div class="a2-lh">Recent activity</div>
-          <div class="a2-ev"><span class="av" style="background:#0891b2">AK</span><div><p><b>Ali</b> checked in at Harbour Build</p><time>2 min ago · from phone</time></div></div>
-          <div class="a2-ev"><span class="av" style="background:#10b981">$</span><div><p><b>Klang Install</b> invoice paid · $1,820</p><time>18 min ago</time></div></div>
-          <div class="a2-ev"><span class="av" style="background:#f43f5e">!</span><div><p><b>Setia Fit-out</b> invoice due today</p><time>1 hr ago</time></div></div>
-          <div class="a2-ev"><span class="av" style="background:#4f46e5">SR</span><div><p><b>Siti</b> marked Lumen Studio ready</p><time>2 hrs ago · from phone</time></div></div>
+         <div class="an-feed">
+          <div class="an-fh">Live activity</div>
+          <div class="an-toast t1"><span class="an-av" style="background:#0ea5e9">AL</span><div><p><b>Ali · Crew</b> — “Arrived on site for Harbour Audit”</p><time>Just now · from phone</time></div></div>
+          <div class="an-toast t2"><span class="an-av" style="background:#10b981">$</span><div><p><b>Payment</b> — “$1,820 paid by Klang Hardware”</p><time>Just now · auto-matched</time></div></div>
+          <div class="an-wawrap"><div class="an-wa">Waiting on crew updates…</div><div class="an-done">✓ All jobs up to date · 0 WhatsApp texts needed</div></div>
          </div>
         </div>
-        <div class="a2-phone"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="4.5" y="1.8" width="7" height="12.4" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M7 12.2h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span><b>Crew update from phone:</b> Harbour Build → On site</span></div>
        </div>
       </div>
-
       <div class="a2-exp a2-fix" id="a2x4" role="region" aria-labelledby="a2b4"><div class="a2-expin"><div>
        <p>Your crew updates jobs from their phone, and your board updates on the spot. See every active job, delay, and unpaid invoice in one glance.</p>
        <ul><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Live job and payment board</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quick updates from any phone</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>No more chasing status texts</li></ul>
@@ -2329,29 +2690,23 @@ table.a2-jt th.r,table.a2-jt td.r{text-align:right}
      </div>
      <div class="a2-panel" data-panel="5">
       <div class="a2-cap"><span class="k">Live Profit View</span><span class="hint">Updated as jobs happen</span></div>
-      <div class="a2-win">
-       <div class="a2-bar"><i></i><i></i><i></i><div class="a2-url"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 7V5.3a2.6 2.6 0 0 1 5.2 0V7" stroke="currentColor" stroke-width="1.5"/></svg><span class="pre">app.</span>yourbusiness.com/profit</div><span class="a2-live">LIVE</span></div>
-       <div class="a2-body">
-        <div class="a2-profit">
-         <div class="a2-big"><small>NET MARGIN</small><b>32.4%</b><em>▲ Updated just now</em></div>
-         <div class="a2-mini">
-          <div class="a2-kpi"><small>Revenue</small><b>$38,400</b><em>This month</em></div>
-          <div class="a2-kpi"><small>Costs</small><b>$25,950</b><em style="color:#64748b">Materials, crew, fuel</em></div>
+<div class="an an5" aria-hidden="true">
+       <div class="an-win">
+        <div class="an-bar"><i></i><i></i><i></i><div class="an-url"><span class="pre">app.</span>yourbusiness.com/profit</div><span class="an-live">LIVE</span></div>
+        <div class="an-p5b">
+         <div class="an-p5top"><h3>Live Job Profit</h3><span class="nm">Net Margin Today <b>32.4%</b></span></div>
+         <div class="an-pjobs">
+          <div class="an-pj"><div class="jn"><b>Klang Install</b><small>#231 · Completed</small></div><div class="meta"><span>Revenue <b>$1,820</b></span><span>Costs <b>$1,165</b></span></div><div class="mg"><b>36%</b><small>Healthy</small></div></div>
+          <div class="an-pj an-hbw"><div class="jn"><b>Harbour Build</b><small>#232 · In progress</small></div><div class="meta"><span>Revenue <b>$3,100</b></span><span>Costs <span class="an-hbcost"><span class="c0">$2,139</span><span class="c1">$2,759</span></span></span></div>
+           <div class="mg"><b class="an-hbm"><span class="m0">31%</span><span class="m1">11%</span></b><span class="an-hbtag"><span class="g">Healthy</span><span class="w">Losing</span></span></div>
+           <div class="an-costpill">+$620 extra materials logged</div>
+           <div class="an-alert">⚠ Low margin alert — caught today</div>
+          </div>
+          <div class="an-pj"><div class="jn"><b>Lumen Studio</b><small>#233 · In progress</small></div><div class="meta"><span>Revenue <b>$2,450</b></span><span>Costs <b>$1,740</b></span></div><div class="mg"><b>29%</b><small>Healthy</small></div></div>
          </div>
         </div>
-        <div class="a2-tbl">
-         <div class="a2-th"><span class="a2-lh">Profit per job</span><span>Live</span></div>
-         <table class="a2-jt a2-mrow"><thead><tr><th>Job</th><th class="r">Revenue</th><th class="r">Margin</th></tr></thead><tbody>
-          <tr><td class="n">Klang Install</td><td class="amt r">$1,820</td><td class="r"><span class="mb"><i style="width:90%"></i></span><span class="mv2">36.1%</span></td></tr>
-          <tr><td class="n">Harbour Build</td><td class="amt r">$3,100</td><td class="r"><span class="mb"><i style="width:78%"></i></span><span class="mv2">31.4%</span></td></tr>
-          <tr><td class="n">Lumen Studio</td><td class="amt r">$2,450</td><td class="r"><span class="mb"><i style="width:60%"></i></span><span class="mv2">24.0%</span></td></tr>
-          <tr><td class="n">Orchid Cafe</td><td class="amt r">$980</td><td class="r neg"><span class="mb"><i style="width:12%"></i></span><span class="mv2">−4.2%</span> <span class="a2-pill a2-due">LOSING</span></td></tr>
-         </tbody></table>
-        </div>
-        <div class="a2-chart"><div class="ch"><b>Profit trend · last 8 weeks</b><span class="a2-leg"><span><i style="background:#10b981;border-radius:50%"></i>Net margin</span></span></div><div class="a2-hc a2-trend" style="--x0:3.20%;--x1:1.60%;--top:12px;--bot:24px" role="img" aria-label="Sample rising profit trend"><div class="a2-plot"><span class="a2-gl" style="top:0"></span><span class="a2-gl" style="top:50%"></span><span class="a2-gl base" style="top:100%"></span><svg class="a2-ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="a2g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10b981" stop-opacity=".22"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></linearGradient></defs><path d="M5.56 83.25 L16.67 71.62 L27.78 75.50 L38.89 60.00 L50.00 63.87 L61.11 48.37 L72.22 40.62 L83.33 44.50 L94.44 27.45 L94.44 100 L5.56 100 Z" fill="url(#a2g2)"/><path d="M5.56 83.25 L16.67 71.62 L27.78 75.50 L38.89 60.00 L50.00 63.87 L61.11 48.37 L72.22 40.62 L83.33 44.50 L94.44 27.45" fill="none" stroke="#10b981" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="a2-cols"><div class="a2-col"><span class="a2-d" style="bottom:16.8%"></span><em>Wk 1</em></div><div class="a2-col"><span class="a2-d" style="bottom:28.4%"></span><em></em></div><div class="a2-col"><span class="a2-d" style="bottom:24.5%"></span><em>Wk 3</em></div><div class="a2-col"><span class="a2-d" style="bottom:40.0%"></span><em></em></div><div class="a2-col"><span class="a2-d" style="bottom:36.1%"></span><em>Wk 5</em></div><div class="a2-col"><span class="a2-d" style="bottom:51.6%"></span><em></em></div><div class="a2-col"><span class="a2-d" style="bottom:59.4%"></span><em>Wk 7</em></div><div class="a2-col"><span class="a2-d" style="bottom:55.5%"></span><em></em></div><div class="a2-col"><span class="a2-d last" style="bottom:72.5%"></span><em>Today</em></div></div></div></div></div>
        </div>
       </div>
-
       <div class="a2-exp a2-fix" id="a2x5" role="region" aria-labelledby="a2b5"><div class="a2-expin"><div>
        <p>See revenue, costs, and real profit on every job as the work happens — not three weeks later when the accountant sends a sheet.</p>
        <ul><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Live profit on every job</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Spot losing jobs early</li><li><span class="a2-ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.9 8.6 9.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>No waiting for month-end</li></ul>
@@ -2669,27 +3024,31 @@ table.a2-jt th.r,table.a2-jt td.r{text-align:right}
   place(0);
   if(mq.addEventListener) mq.addEventListener('change',function(){place(cur);}); else mq.addListener(function(){place(cur);});
 
-  // Role view tabs (item 3)
-  var tabs=[].slice.call(stage.querySelectorAll('.a2-tab'));
-  var views=[].slice.call(stage.querySelectorAll('.a2-vw'));
-  var roles=[].slice.call(stage.querySelectorAll('.a2-role'));
-  var who={owner:['JF','Owner','#10b981',''],manager:['SM','Manager','#0891b2','/manager'],crew:['AK','Ali · Crew','#f59e0b','/crew']};
-  var names={owner:'Owner',manager:'Manager',crew:'Crew'};
-  function setRole(r){
-    tabs.forEach(function(t){ var on=t.dataset.role===r; t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; });
-    roles.forEach(function(p){ p.hidden=p.dataset.role!==r; });
-    views.forEach(function(v){ var on=v.dataset.role===r; v.classList.toggle('on',on); v.querySelector('.vl').textContent=names[v.dataset.role]+(on?' · viewing':''); });
-    var w=who[r], el=document.getElementById('a2rwho');
-    el.querySelector('b').textContent=w[0]; el.querySelector('b').style.background=w[2]; el.querySelector('span').textContent=w[1];
-    var u=document.getElementById('a2rurl'); u.querySelector('.pre').nextSibling && (u.lastChild.nodeType===3) && (u.lastChild.nodeValue='yourbusiness.com'+w[3]);
+  // Animations: restart the activated panel from t=0 and return Panel 03 to auto-cycle
+  var an3=stage.querySelector('.an3');
+  var tabs=an3?[].slice.call(an3.querySelectorAll('.an-tab')):[];
+  function syncTabs(r){ tabs.forEach(function(t){ var on=t.dataset.role===r; t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; }); }
+  function restart(i){
+    var an=panels[i].querySelector('.an'); if(!an) return;
+    if(an===an3){ an.classList.remove('manual'); an.removeAttribute('data-role'); syncTabs('owner'); }
+    an.classList.add('an-reset'); void an.offsetWidth; an.classList.remove('an-reset');
   }
-  function pick(el){ setRole(el.dataset.role); }
-  tabs.concat(views).forEach(function(el){ el.addEventListener('click',function(){ pick(el); }); });
+  var activateBase=activate;
+  activate=function(i,scroll){ activateBase(i,scroll); restart(i); };
+  btns.forEach(function(b,i){ b.addEventListener('click',function(){ if(i===cur) restart(i); }); });
+
+  // Panel 03 role tabs: auto-cycle Owner -> Manager -> Crew; a manual click pauses it
+  function pickRole(r){
+    if(!an3) return;
+    an3.classList.add('manual'); an3.setAttribute('data-role',r); syncTabs(r);
+  }
   tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){ pickRole(t.dataset.role); });
     t.addEventListener('keydown',function(e){
       var n=null;
       if(e.key==='ArrowRight') n=(i+1)%tabs.length; else if(e.key==='ArrowLeft') n=(i-1+tabs.length)%tabs.length;
-      if(n!==null){ e.preventDefault(); tabs[n].focus(); setRole(tabs[n].dataset.role); }
+      else if(e.key==='Home') n=0; else if(e.key==='End') n=tabs.length-1;
+      if(n!==null){ e.preventDefault(); tabs[n].focus(); pickRole(tabs[n].dataset.role); }
     });
   });
 })();
