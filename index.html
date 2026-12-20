@@ -1222,6 +1222,216 @@ h1 .flow{background:none!important;background-image:none!important;-webkit-text-
  .ba .lbl{font-size:9.5px!important;letter-spacing:0!important}
  .offer-l h3{font-size:30px!important}
 }
+
+/* ===== v9 PREVIEW: color pass (preview-color.html only) ===== */
+:root{
+ --bg:#111216;--surface:#191b22;--surface-2:#1e212b;--surface-3:#232733;
+ --line:rgba(255,255,255,.11);--line-2:rgba(255,255,255,.16);
+ --fg:#f4f4f5;--fg-2:#d4d4d8;--fg-3:#a8a8b3;--fg-4:#8f8f9b;
+ --em:#10b981;--em-2:#34d399;--in:#4f46e5;--in-2:#6366f1;--bl:#3b82f6;--am:#f59e0b;--ro:#f43f5e;
+}
+html,body,body{background:#111216!important}
+nav{background:rgba(17,18,22,.84)!important;border-bottom-color:rgba(255,255,255,.10)!important}
+section[id]{border-top-color:rgba(255,255,255,.09)}
+.logo b{color:var(--em-2)!important}
+
+/* headline accent: crisp emerald -> sky -> indigo, no halo */
+h1 .flow{background:none!important;background-image:linear-gradient(92deg,#34d399 0%,#38bdf8 52%,#818cf8 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+
+/* primary CTA: fresh emerald, dark green ink, no glow */
+.btn.acc{background:#10b981!important;color:#052e16!important;border:1px solid #10b981!important;box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 1px 2px rgba(0,0,0,.35)!important}
+.btn.acc:hover{background:#34d399!important;border-color:#34d399!important}
+.btn.ghost{border-color:rgba(255,255,255,.18)!important}
+
+/* small marks */
+.badge{border-color:rgba(255,255,255,.13)!important;background:rgba(255,255,255,.035)!important}
+.badge .sl,.eyebrow .sl,.lbl .sl{background:var(--em)!important;box-shadow:none!important}
+.eyebrow{color:#c4c4cc!important}
+
+/* hero labels + connector */
+.ba .lbl.after{color:#d1fae5!important}
+.ba .lbl.after .sl{background:var(--em)!important}
+.ba .mid .hub{background:#10b981!important;color:#052e16!important;box-shadow:0 0 0 6px #111216,0 0 0 7px rgba(16,185,129,.45)!important}
+.ba .mid .ln{background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(16,185,129,.55))!important}
+.ba .mid .dot{background:#34d399!important}
+
+/* hero panels: crisp edges so both visuals lift off the canvas */
+.ba .panel{border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 30px 70px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06)!important}
+.ba .panel.messy{background:#1b1d25!important}
+
+/* ===== hero AFTER: crisp light-mode SaaS dashboard ===== */
+.appwin{background:#ffffff!important;color:#0f172a}
+.ba .panel.afterp{border-color:rgba(255,255,255,.22)!important;box-shadow:0 30px 70px -28px rgba(0,0,0,.9)!important}
+.appwin .chrome{background:#f1f5f9!important;border-bottom:1px solid #e2e8f0!important}
+.appwin .url{background:#ffffff!important;border:1px solid #e2e8f0!important;color:#475569!important}
+.appwin .url svg{color:#10b981!important}
+.appwin .sample{color:#047857!important}
+.appwin .sample i{background:#10b981!important;box-shadow:none!important}
+.app{background:#ffffff}
+.side{background:#f8fafc!important;border-right:1px solid #e2e8f0!important}
+.side .brand{color:#0f172a!important}
+.side .brand b{background:#4f46e5!important;color:#ffffff!important}
+.side .grp{color:#94a3b8!important}
+.side .nv{color:#475569!important}
+.side .nv.on{background:#eef2ff!important;color:#3730a3!important;box-shadow:inset 0 0 0 1px #c7d2fe!important}
+.side .nv.on svg{stroke:#4f46e5!important}
+.side .nv .bdg{background:#4f46e5!important;color:#ffffff!important}
+.side .user{border-top:1px solid #e2e8f0!important;color:#334155!important}
+.side .user b{background:linear-gradient(135deg,#4f46e5,#10b981)!important}
+.side .user small{color:#64748b!important}
+.main{background:#ffffff!important}
+.ahdr{border-bottom:1px solid #e2e8f0!important}
+.ahdr .ttl{color:#0f172a!important}
+.ahdr .srch{background:#f8fafc!important;border:1px solid #e2e8f0!important;color:#64748b!important}
+.ahdr .date{background:#ffffff!important;border:1px solid #e2e8f0!important;color:#334155!important}
+.ahdr .new{background:#4f46e5!important;color:#ffffff!important}
+.k4 .kpi{background:#ffffff!important;border:1px solid #e2e8f0!important;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.k4 .kpi .k{color:#64748b!important}
+.k4 .kpi .v{color:#0f172a!important}
+.k4 .kpi .d{color:#059669!important}
+.k4 .kpi .d.n{color:#64748b!important}
+.split .pcard{background:#ffffff!important;border:1px solid #e2e8f0!important;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.pcard .ph{color:#0f172a!important}
+.pcard .ph small{color:#64748b!important}
+.bars{border-bottom:1px solid #e2e8f0!important}
+.bars .g i{background:#4f46e5!important}
+.bars .g i.c{background:#10b981!important}
+.leg{color:#64748b!important}
+.leg i{background:#4f46e5!important}
+.leg i.c{background:#10b981!important}
+.xl2{color:#64748b!important}
+table.jt th{color:#64748b!important;border-bottom:1px solid #e2e8f0!important}
+table.jt td{color:#334155!important;border-bottom:1px solid #f1f5f9!important}
+table.jt td.amt{color:#0f172a!important}
+.st.paid{color:#047857!important;background:#d1fae5!important}
+.st.sched{color:#4338ca!important;background:#e0e7ff!important}
+.st.draft{color:#b45309!important;background:#fef3c7!important}
+
+/* ===== elevated cards ===== */
+.fx,.showcard,.why .pcard,.step,.offer,.intake,.cmpr{background:#191b22!important;border-color:rgba(255,255,255,.12)!important}
+.fx{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 40px -28px rgba(0,0,0,.8)!important}
+.step .n{background:#232733!important;border-color:rgba(255,255,255,.14)!important}
+
+/* pain tags: warm rose/amber */
+.fx .painp{color:#fda4af!important;background:rgba(244,63,94,.10)!important;border-color:rgba(244,63,94,.32)!important}
+.fx .painp:before{background:#f43f5e!important;opacity:1!important}
+.fx .ba2 .to{color:#6ee7b7!important}
+
+/* ===== What we fix mini UIs: crisp light cards ===== */
+.fx .mv{background:#f8fafc!important;border:1px solid #e2e8f0!important;box-shadow:0 12px 26px -14px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.6) inset!important;color:#334155!important}
+.fx .mv .mh,.fx .mv.feed .fr .id,.fx .mv.roles .hd{color:#64748b!important}
+.fx .mv .mh .rt{color:#047857!important}
+.fx .mv .dot{background:#10b981!important;box-shadow:none!important}
+.fx .mv .arr{color:#4f46e5!important;opacity:1!important}
+.fx .mv .pill.g{color:#047857!important;background:#d1fae5!important;border-color:#a7f3d0!important}
+.fx .mv .pill.a{color:#b45309!important;background:#fef3c7!important;border-color:#fde68a!important}
+.fx .mv .pill.b{color:#4338ca!important;background:#e0e7ff!important;border-color:#c7d2fe!important}
+.fx .mv .pill.c{color:#4338ca!important;background:#e0e7ff!important;border-color:#c7d2fe!important}
+
+/* 01 merge */
+.fx .mv.merge .t{color:#475569!important;border-color:#cbd5e1!important;background:#ffffff!important}
+.fx .mv.merge .t:before{border-color:#94a3b8!important}
+.fx .mv.merge .t.f{color:#b45309!important;border-color:#fcd34d!important;background:#fffbeb!important}
+.fx .mv.merge .t.f:before{border-color:#f59e0b!important}
+.fx .mv.merge .db{border:1px solid #c7d2fe!important;background:#eef2ff!important}
+.fx .mv.merge .dbh{color:#3730a3!important}
+.fx .mv.merge .dbh svg,.fx .mv.merge .dbh svg *{stroke:#4f46e5!important}
+.fx .mv.merge .dr span{color:#475569!important}
+.fx .mv.merge .dr i{background:#e2e8f0!important}
+.fx .mv.merge .dr b{background:#4f46e5!important}
+.fx .mv.merge .dr:nth-child(4) b,.fx .mv.merge .dr:last-child b{background:#10b981!important}
+
+/* 02 report */
+.fx .mv.rep .rc{background:#ffffff!important;border:1px solid #e2e8f0!important}
+.fx .mv.rep .cal{background:#ffffff!important;border:1px solid #c7d2fe!important}
+.fx .mv.rep .cal em{background:#4f46e5!important;color:#ffffff!important}
+.fx .mv.rep .cal b{color:#0f172a!important}
+.fx .mv.rep .rt2 b{color:#0f172a!important}
+.fx .mv.rep .rt2 span{color:#64748b!important}
+.fx .mv.rep .trk i{background:#ffffff!important;border-color:#cbd5e1!important}
+.fx .mv.rep .trk i.on{background:#10b981!important;border-color:#10b981!important}
+.fx .mv.rep .trk s{background:#e2e8f0!important}
+.fx .mv.rep .trk s.on{background:#10b981!important}
+.fx .mv.rep .tl{color:#64748b!important}
+.fx .mv.rep .tl b{color:#047857!important}
+
+/* 03 validated */
+.fx .mv.val .bad{background:#fff1f2!important;border:1px dashed #fda4af!important}
+.fx .mv.val .good{background:#ecfdf5!important;border:1px solid #6ee7b7!important}
+.fx .mv.val .k{color:#64748b!important}
+.fx .mv.val .bad .k{color:#9f1239!important}
+.fx .mv.val .bad .v{color:#e11d48!important;text-decoration-color:#f43f5e!important}
+.fx .mv.val .good .v{color:#0f172a!important}
+.fx .mv.val .klock svg{color:#059669!important}
+
+/* 04 feed */
+.fx .mv.feed .fr{border-bottom-color:#e2e8f0!important}
+.fx .mv.feed .fr .nm{color:#1e293b!important}
+.fx .mv.feed .fr .am{color:#0f172a!important}
+
+/* 05 roles */
+.fx .mv.roles .who{color:#1e293b!important}
+.fx .mv.roles .perm{color:#64748b!important}
+.fx .mv.roles .av{color:#ffffff!important}
+.fx .mv.roles .rr:nth-child(2) .av{background:#4f46e5!important}
+.fx .mv.roles .rr:nth-child(3) .av{background:#8b5cf6!important}
+.fx .mv.roles .rr:nth-child(4) .av{background:#f59e0b!important}
+.fx .mv.roles .tg{background:#10b981!important}
+.fx .mv.roles .tgs .tg:nth-child(2){background:#4f46e5!important}
+.fx .mv.roles .tg:after{background:#ffffff!important}
+.fx .mv.roles .tg.off,.fx .mv.roles .tgs .tg.off{background:#cbd5e1!important}
+.fx .mv.roles .tg.off:after{background:#ffffff!important}
+
+/* 06 margin */
+.fx .mv.mgn .kpi{background:transparent!important;border:none!important}
+.fx .mv.mgn .kpi .k,.fx .mv.mgn .xl{color:#64748b!important}
+.fx .mv.mgn .kpi b{color:#0f172a!important}
+.fx .mv.mgn .kpi .dl{color:#059669!important}
+.fx .mv.mgn .ch svg g rect{fill:#c7d2fe!important}
+.fx .mv.mgn .ch svg path[stroke]{stroke:#4f46e5!important}
+.fx .mv.mgn .ch svg circle{fill:#10b981!important}
+.fx .mv.mgn .ch svg linearGradient stop:first-child{stop-color:#6366f1!important;stop-opacity:.28!important}
+.fx .mv.mgn .ch svg linearGradient stop:last-child{stop-color:#6366f1!important}
+
+/* ===== showcase: framed thumbnails + colored industry pills ===== */
+.showcard{border:1px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 22px 50px -30px rgba(0,0,0,.85)!important}
+.showcard:hover{border-color:rgba(255,255,255,.24)!important}
+.showcard .shot{background:#191b22!important;padding:14px 14px 0!important;aspect-ratio:auto!important;border-bottom:none!important}
+.showcard .shot img{width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:cover!important;border-radius:10px!important;border:1px solid rgba(255,255,255,.24)!important;box-shadow:0 0 0 4px rgba(255,255,255,.045),0 12px 28px -14px rgba(0,0,0,.8)!important}
+.smeta{padding-top:18px!important}
+.smeta .ind{border-radius:999px;padding:5px 10px}
+.showcard:nth-child(1) .ind{color:#6ee7b7!important;background:rgba(16,185,129,.12)!important;border-color:rgba(16,185,129,.38)!important}
+.showcard:nth-child(2) .ind{color:#a5b4fc!important;background:rgba(99,102,241,.14)!important;border-color:rgba(99,102,241,.42)!important}
+.showcard:nth-child(3) .ind{color:#5eead4!important;background:rgba(20,184,166,.12)!important;border-color:rgba(20,184,166,.40)!important}
+.showcard:nth-child(4) .ind{color:#fcd34d!important;background:rgba(245,158,11,.12)!important;border-color:rgba(245,158,11,.38)!important}
+.showcard:nth-child(5) .ind{color:#c4b5fd!important;background:rgba(139,92,246,.14)!important;border-color:rgba(139,92,246,.42)!important}
+.showcard:nth-child(6) .ind{color:#fda4af!important;background:rgba(244,63,94,.12)!important;border-color:rgba(244,63,94,.38)!important}
+.note{background:#191b22!important;border-color:rgba(255,255,255,.12)!important}
+.note .sl{background:var(--em)!important}
+
+/* comparison + pricing checks */
+.cmp .us,.cmp .c.us{background:rgba(79,70,229,.10)!important}
+.cmp .hl{border-color:rgba(99,102,241,.55)!important;background:rgba(79,70,229,.06)!important}
+.cmp .us .ck,.cmpr .ck{color:#34d399!important}
+.cmpr .v.us{border-color:rgba(99,102,241,.5)!important;background:rgba(79,70,229,.10)!important}
+.offer{border-color:rgba(255,255,255,.14)!important}
+.offer-r{background:rgba(255,255,255,.02)!important;border-left-color:rgba(255,255,255,.10)!important}
+.offer-r .chk{color:#34d399!important;background:rgba(16,185,129,.14)!important;border-color:rgba(16,185,129,.35)!important}
+.oprice b{color:#fafafa}
+.intake{border-color:rgba(255,255,255,.12)!important}
+.idone .ok i{background:#10b981!important;color:#052e16!important}
+.iform input:focus,.iform textarea:focus{border-color:rgba(16,185,129,.6)!important;box-shadow:0 0 0 3px rgba(16,185,129,.14)!important}
+.cta{background:#14151a!important;border-top-color:rgba(255,255,255,.09)!important}
+footer{background:#111216!important;border-top-color:rgba(255,255,255,.10)!important}
+::selection{background:rgba(16,185,129,.35);color:#fff}
+
+@media (max-width:768px){
+ .ba .mid .hub{box-shadow:0 0 0 5px #111216,0 0 0 6px rgba(16,185,129,.45)!important}
+ .showcard .shot{padding:10px 10px 0!important}
+}
+
+/* v9 preview: longer plain-English pain pills must clear the card number */
+@media (min-width:769px){.fx .painp{font-size:10.5px!important;padding:6px 9px!important;gap:6px!important;letter-spacing:.01em!important}}
 </style>
 </head>
 <body>
@@ -1344,20 +1554,20 @@ h1 .flow{background:none!important;background-image:none!important;-webkit-text-
 
 <section id="fix"><div class="wrap">
   <div class="head">
-    <div><div class="eyebrow"><span class="sl"></span>What we fix</div><h2>Running the business<br><span class="dim">out of spreadsheets?</span></h2></div>
-    <p class="lead">Six spreadsheet problems owners describe to us all the time, and the custom web software we build to replace each one.</p>
+    <div><div class="eyebrow"><span class="sl"></span>What we fix</div><h2>Which one<br><span class="dim">sounds like you?</span></h2></div>
+    <p class="lead">Six everyday headaches owners tell us about all the time, and how we take each one off your plate.</p>
   </div>
   <div class="fixgrid">
     <article class="fx">
-      <div class="top"><span class="painp">5 tabs, 3 “FINAL” files</span><span class="num">01</span></div>
-      <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
-      <h3>One live database for every number</h3>
-      <p>Your tabs, copies and exports get merged into a single database, so everyone works from the same up-to-date record.</p>
+      <div class="top"><span class="painp">5 copies of the same sheet</span><span class="num">01</span></div>
+      <div class="ba2"><span>The problem</span><span>→</span><span class="to">The fix</span></div>
+      <h3>One place for the whole team</h3>
+      <p>Everyone works off the same live numbers instead of guessing which file is the latest.</p>
       <div class="mv merge" aria-hidden="true">
         <div class="src"><span class="t">Jobs_v1</span><span class="t">Jobs_v2 copy</span><span class="t f">Jobs_FINAL</span><span class="t f">Jobs_FINAL_2</span></div>
         <svg class="arr" width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M1 6h14M11 1.5 15.5 6 11 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div class="db">
-          <div class="dbh"><svg width="11" height="12" viewBox="0 0 11 12" fill="none"><ellipse cx="5.5" cy="2.5" rx="4.5" ry="1.8" stroke="#22d3ee" stroke-width="1.1"/><path d="M1 2.5v7c0 1 2 1.8 4.5 1.8S10 10.5 10 9.5v-7M1 6c0 1 2 1.8 4.5 1.8S10 7 10 6" stroke="#22d3ee" stroke-width="1.1"/></svg>Single database</div>
+          <div class="dbh"><svg width="11" height="12" viewBox="0 0 11 12" fill="none"><ellipse cx="5.5" cy="2.5" rx="4.5" ry="1.8" stroke="#22d3ee" stroke-width="1.1"/><path d="M1 2.5v7c0 1 2 1.8 4.5 1.8S10 10.5 10 9.5v-7M1 6c0 1 2 1.8 4.5 1.8S10 7 10 6" stroke="#22d3ee" stroke-width="1.1"/></svg>One live workspace</div>
           <div class="dr"><span>Jobs</span><i style="width:92%"></i><b style="width:80%"></b></div>
           <div class="dr"><span>Clients</span><i style="width:76%"></i><b style="width:64%"></b></div>
           <div class="dr"><span>Invoices</span><i style="width:86%"></i><b style="width:52%"></b></div>
@@ -1365,10 +1575,10 @@ h1 .flow{background:none!important;background-image:none!important;-webkit-text-
       </div>
     </article>
     <article class="fx">
-      <div class="top"><span class="painp">Monday CSV copy-paste</span><span class="num">02</span></div>
-      <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
-      <h3>Reports that build themselves</h3>
-      <p>Weekly reports generate straight from live data and land in your inbox. No exporting, pasting or reformatting.</p>
+      <div class="top"><span class="painp">Every Monday starts with copy-pasting</span><span class="num">02</span></div>
+      <div class="ba2"><span>The problem</span><span>→</span><span class="to">The fix</span></div>
+      <h3>Reports ready when you open your laptop</h3>
+      <p>Weekly summaries build and send themselves automatically — no exporting or reformatting.</p>
       <div class="mv rep" aria-hidden="true">
         <div class="rc">
           <div class="cal"><em>MON</em><b>08:00</b></div>
@@ -1380,21 +1590,21 @@ h1 .flow{background:none!important;background-image:none!important;-webkit-text-
       </div>
     </article>
     <article class="fx">
-      <div class="top"><span class="painp">Broken formulas &amp; #VALUE!</span><span class="num">03</span></div>
-      <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
-      <h3>Validated fields, reliable totals</h3>
-      <p>Totals, margins and statuses are calculated by the software with input checks, so a stray edit can’t break a formula.</p>
+      <div class="top"><span class="painp">One wrong click breaks the whole sheet</span><span class="num">03</span></div>
+      <div class="ba2"><span>The problem</span><span>→</span><span class="to">The fix</span></div>
+      <h3>Numbers that don’t break by accident</h3>
+      <p>Totals and calculations run behind the scenes so a stray edit can’t wipe out your figures.</p>
       <div class="mv val" aria-hidden="true">
-        <div class="box bad"><span class="k">Sheet total</span><span class="v">#VALUE!</span><span class="k">Broken formula</span></div>
+        <div class="box bad"><span class="k">Broken sheet</span><span class="v">#VALUE!</span><span class="k">Broken formula</span></div>
         <svg class="arr" width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M1 6h14M11 1.5 15.5 6 11 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div class="box good"><span class="k klock">Job total<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><rect x="1.8" y="4.4" width="6.4" height="4.4" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M3.3 4.4V3.2a1.7 1.7 0 0 1 3.4 0v1.2" stroke="currentColor" stroke-width="1.2"/></svg></span><span class="v">$12,480</span><div><span class="pill g"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.8 5.2 4 7.3 8.2 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Validated</span></div></div>
+        <div class="box good"><span class="k klock">Locked total<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><rect x="1.8" y="4.4" width="6.4" height="4.4" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M3.3 4.4V3.2a1.7 1.7 0 0 1 3.4 0v1.2" stroke="currentColor" stroke-width="1.2"/></svg></span><span class="v">$12,480</span><div><span class="pill g"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.8 5.2 4 7.3 8.2 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Checked</span></div></div>
       </div>
     </article>
     <article class="fx">
-      <div class="top"><span class="painp">WhatsApp status chasing</span><span class="num">04</span></div>
-      <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
-      <h3>Live job and payment status</h3>
-      <p>Jobs, invoices and payments update in real time, so nobody has to message around asking where things stand.</p>
+      <div class="top"><span class="painp">Chasing updates over WhatsApp all day</span><span class="num">04</span></div>
+      <div class="ba2"><span>The problem</span><span>→</span><span class="to">The fix</span></div>
+      <h3>See every job and payment at a glance</h3>
+      <p>Jobs, statuses and invoices stay up to date automatically — no more messaging around to check.</p>
       <div class="mv feed" aria-hidden="true">
         <div class="mh"><span>Jobs &amp; invoices</span><span class="rt"><span class="dot"></span>Live</span></div>
         <div>
@@ -1405,10 +1615,10 @@ h1 .flow{background:none!important;background-image:none!important;-webkit-text-
       </div>
     </article>
     <article class="fx">
-      <div class="top"><span class="painp">Everyone edits everything</span><span class="num">05</span></div>
-      <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
-      <h3>Role-based permissions</h3>
-      <p>Owners, staff and crew each see and edit only what they should, with a change history showing who changed what.</p>
+      <div class="top"><span class="painp">Staff can see or edit things they shouldn’t</span><span class="num">05</span></div>
+      <div class="ba2"><span>The problem</span><span>→</span><span class="to">The fix</span></div>
+      <h3>Everyone only sees their own screen</h3>
+      <p>Owners, managers and staff each get their own login, with billing and private numbers kept hidden.</p>
       <div class="mv roles" aria-hidden="true">
         <div class="hd"><span>Role</span><span>Access</span><span><i style="font-style:normal">View</i><i style="font-style:normal">Edit</i></span></div>
         <div class="rr"><span class="who"><span class="av">O</span>Owner</span><span class="perm">Everything + billing</span><span class="tgs"><span class="tg"></span><span class="tg"></span></span></div>
@@ -1417,12 +1627,12 @@ h1 .flow{background:none!important;background-image:none!important;-webkit-text-
       </div>
     </article>
     <article class="fx">
-      <div class="top"><span class="painp">Zero live margin view</span><span class="num">06</span></div>
-      <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
-      <h3>Real-time margin dashboard</h3>
-      <p>Revenue, costs and margin per job update as work happens, so you see profit today instead of at month-end.</p>
+      <div class="top"><span class="painp">Finding out if you made money a month late</span><span class="num">06</span></div>
+      <div class="ba2"><span>The problem</span><span>→</span><span class="to">The fix</span></div>
+      <h3>Know your profit today, not next month</h3>
+      <p>See revenue, costs and profit per job as work happens instead of waiting for month-end.</p>
       <div class="mv mgn" aria-hidden="true">
-        <div class="kpi"><span class="k">Margin · live</span><b>32.4%</b><span class="dl">▲ Updated just now</span></div>
+        <div class="kpi"><span class="k">Live profit</span><b>32.4%</b><span class="dl">▲ Updated just now</span></div>
         <div class="ch">
           <svg viewBox="0 0 200 52" preserveAspectRatio="none" aria-hidden="true">
             <defs><linearGradient id="mgFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".28"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>
