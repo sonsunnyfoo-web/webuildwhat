@@ -508,6 +508,114 @@ body.lbopen{overflow:hidden}
  .fx .painp{white-space:normal}
 }
 
+
+/* ===== v5: mini UI visuals inside the What we fix cards ===== */
+.fixgrid{grid-auto-rows:1fr}
+.fx .mv{margin-top:auto;height:108px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,#0a0b0c,#08090a);padding:11px 12px;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:hidden;font-family:var(--mono);font-size:10.5px;color:var(--fg-3);position:relative}
+.fx .mv *{box-sizing:border-box}
+.fx .mv .mh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-4)}
+.fx .mv .mh .rt{display:inline-flex;align-items:center;gap:5px;color:var(--acc);letter-spacing:.08em}
+.fx .mv .dot{width:5px;height:5px;border-radius:50%;background:var(--acc);box-shadow:0 0 6px rgba(34,211,238,.7);display:inline-block}
+.fx .mv .pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 7px;font-size:9px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;line-height:1.4}
+.fx .mv .pill.g{color:#4ade80;background:rgba(74,222,128,.11);border:1px solid rgba(74,222,128,.25)}
+.fx .mv .pill.c{color:var(--acc);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.26)}
+.fx .mv .pill.b{color:#5fd0ff;background:rgba(95,208,255,.11);border:1px solid rgba(95,208,255,.25)}
+.fx .mv .pill.a{color:#ffb547;background:rgba(255,181,71,.11);border:1px solid rgba(255,181,71,.25)}
+.fx .mv .arr{flex:0 0 auto;color:var(--acc);opacity:.9}
+/* 01 merge */
+.fx .mv.merge{flex-direction:row;align-items:center;gap:10px}
+.fx .mv.merge .src{display:grid;grid-template-columns:1fr;gap:4px;flex:0 0 104px}
+.fx .mv.merge .t{display:flex;align-items:center;gap:5px;height:18px;padding:0 6px;border-radius:6px;border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.025);color:#a3a59f;font-size:9.5px;white-space:nowrap;overflow:hidden}
+.fx .mv.merge .t:before{content:"";width:7px;height:8px;border-radius:1.5px;border:1px solid #6b6d68;flex:0 0 auto}
+.fx .mv.merge .t.f{color:#c99a86;border-color:rgba(248,113,113,.28)}
+.fx .mv.merge .t.f:before{border-color:rgba(248,113,113,.5)}
+.fx .mv.merge .db{flex:1 1 auto;min-width:0;border-radius:9px;border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.04);padding:7px 8px 6px}
+.fx .mv.merge .dbh{display:flex;align-items:center;gap:6px;color:var(--acc-soft);font-size:9.5px;letter-spacing:.06em;margin-bottom:5px;white-space:nowrap}
+.fx .mv.merge .dbh svg{flex:0 0 auto}
+.fx .mv.merge .dr{display:grid;grid-template-columns:44px 1fr 22px;align-items:center;gap:6px;height:13px}
+.fx .mv.merge .dr span{color:#9c9e98;font-size:8.5px}
+.fx .mv.merge .dr i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.13)}
+.fx .mv.merge .dr b{display:block;height:4px;border-radius:2px;background:rgba(34,211,238,.55)}
+/* 02 report */
+.fx .mv.rep .rc{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:10px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02)}
+.fx .mv.rep .cal{flex:0 0 auto;width:34px;height:36px;border-radius:7px;border:1px solid rgba(34,211,238,.3);background:#0b0d0e;display:flex;flex-direction:column;overflow:hidden;text-align:center}
+.fx .mv.rep .cal em{font-style:normal;font-size:7.5px;letter-spacing:.1em;background:rgba(34,211,238,.18);color:var(--acc-soft);padding:2px 0 1px}
+.fx .mv.rep .cal b{font-weight:500;font-size:11px;color:var(--fg);padding-top:3px}
+.fx .mv.rep .rt2{flex:1 1 auto;min-width:0;overflow:hidden}
+.fx .mv.rep .rc>.pill{flex:0 0 auto;margin-left:4px}
+.fx .mv.rep .rt2 b{display:block;font-family:var(--sans);font-weight:500;font-size:12px;color:var(--fg);white-space:nowrap}
+.fx .mv.rep .rt2 span{display:block;font-size:9px;color:var(--fg-4);margin-top:2px;white-space:nowrap}
+.fx .mv.rep .trk{display:flex;align-items:center;gap:0;padding:0 4px}
+.fx .mv.rep .trk i{width:7px;height:7px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:#0b0c0d;flex:0 0 auto}
+.fx .mv.rep .trk i.on{background:var(--acc);border-color:var(--acc)}
+.fx .mv.rep .trk s{flex:1 1 auto;height:1px;background:rgba(255,255,255,.12);text-decoration:none}
+.fx .mv.rep .trk s.on{background:rgba(34,211,238,.55)}
+.fx .mv.rep .tl{display:flex;justify-content:space-between;font-size:8.5px;color:var(--fg-4);letter-spacing:.04em;margin-top:-3px}
+.fx .mv.rep .tl b{font-weight:400;color:var(--acc)}
+/* 03 validated */
+.fx .mv.val{flex-direction:row;align-items:stretch;gap:9px}
+.fx .mv.val .box{flex:1 1 0;min-width:0;border-radius:9px;padding:8px 9px;display:flex;flex-direction:column;justify-content:space-between;gap:5px}
+.fx .mv.val .bad{border:1px dashed rgba(248,113,113,.3);background:rgba(248,113,113,.04)}
+.fx .mv.val .good{border:1px solid rgba(74,222,128,.28);background:rgba(74,222,128,.04)}
+.fx .mv.val .k{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-4);white-space:nowrap}
+.fx .mv.val .bad .v{font-size:15px;color:#e08a78;text-decoration:line-through;text-decoration-color:rgba(248,113,113,.85);text-decoration-thickness:1.5px;letter-spacing:.02em}
+.fx .mv.val .good .v{font-family:var(--display);font-weight:600;font-size:19px;color:var(--fg);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.fx .mv.val .arr{align-self:center}
+.fx .mv.val .klock{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.fx .mv.val .klock svg{color:#4ade80;opacity:.9}
+/* 04 feed */
+.fx .mv.feed .fr{display:grid;grid-template-columns:34px 1fr auto auto;align-items:center;gap:8px;height:21px;padding:0 2px;border-bottom:1px solid rgba(255,255,255,.045)}
+.fx .mv.feed .fr .id{color:var(--fg-4);font-size:9.5px}
+.fx .mv.feed .fr .nm{color:var(--fg-2);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx .mv.feed .fr .am{color:#eceee8;font-size:10px;font-variant-numeric:tabular-nums}
+.fx .mv.feed .fr .pill{min-width:74px;justify-content:center}
+/* 05 roles */
+.fx .mv.roles .rr{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:8px;height:22px}
+.fx .mv.roles .who{display:flex;align-items:center;gap:6px;color:var(--fg-2);font-size:10.5px}
+.fx .mv.roles .av{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:8px;color:#0b0c0d;background:#9c9e98;font-weight:600}
+.fx .mv.roles .rr:nth-child(2) .av{background:var(--acc-soft)}
+.fx .mv.roles .rr:nth-child(3) .av{background:#b9b3ff}
+.fx .mv.roles .rr:nth-child(4) .av{background:#ffd08a}
+.fx .mv.roles .perm{font-size:9px;color:var(--fg-4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx .mv.roles .tg{width:26px;height:14px;border-radius:999px;background:rgba(34,211,238,.85);position:relative;flex:0 0 auto;display:block}
+.fx .mv.roles .tg:after{content:"";position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#03161a}
+.fx .mv.roles .tg.off{background:rgba(255,255,255,.1)}
+.fx .mv.roles .tg.off:after{right:auto;left:2px;background:#7e807b}
+.fx .mv.roles .tgs{display:flex;gap:6px;width:58px}
+.fx .mv.roles .hd{display:grid;grid-template-columns:72px 1fr auto;gap:8px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#6f726d}
+.fx .mv.roles .hd span:last-child{width:58px;display:flex;justify-content:space-between}
+/* 06 margin */
+.fx .mv.mgn{flex-direction:row;align-items:stretch;gap:12px}
+.fx .mv.mgn .kpi{flex:0 0 104px;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.fx .mv.mgn .kpi .k{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-4)}
+.fx .mv.mgn .kpi b{font-family:var(--display);font-weight:600;font-size:28px;line-height:1;color:var(--fg);letter-spacing:-.02em}
+.fx .mv.mgn .kpi .dl{font-size:9px;color:#4ade80;white-space:nowrap}
+.fx .mv.mgn .ch{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.fx .mv.mgn .ch svg{display:block;width:100%;height:56px}
+.fx .mv.mgn .xl{display:flex;justify-content:space-between;font-size:8px;color:#8a8c86;letter-spacing:.06em}
+
+@media (max-width:400px){
+ .fx .mv.mgn .xl span{font-size:0}
+ .fx .mv.mgn .xl span:after{font-size:7.5px}
+ .fx .mv.mgn .xl span:nth-child(1):after{content:"M"}
+ .fx .mv.mgn .xl span:nth-child(2):after{content:"T"}
+ .fx .mv.mgn .xl span:nth-child(3):after{content:"W"}
+ .fx .mv.mgn .xl span:nth-child(4):after{content:"T"}
+ .fx .mv.mgn .xl span:nth-child(5):after{content:"F"}
+ .fx .mv.mgn .xl span:nth-child(6):after{content:"S"}
+ .fx .mv.mgn .xl span:nth-child(7):after{content:"S"}
+ .fx .mv.mgn .kpi{flex-basis:92px}
+ .fx .mv.mgn .kpi b{font-size:25px}
+}
+@media (max-width:420px){.fx .mv.merge .src{flex-basis:94px}.fx .mv.merge{gap:7px}.fx .mv.merge .dbh{font-size:9px;gap:4px;letter-spacing:.02em}.fx .mv.merge .t{font-size:9px;gap:4px;padding:0 5px}.fx .mv.merge .dbh svg{display:none}}
+/* card 02: keep title/subtitle clear of the Sent pill at narrower card widths */
+@media (max-width:1360px){
+ .fx .mv.rep .rc{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"cal txt" "cal pill";column-gap:10px;row-gap:5px;align-items:center;padding:7px 9px}
+ .fx .mv.rep .cal{grid-area:cal}
+ .fx .mv.rep .rt2{grid-area:txt}
+ .fx .mv.rep .rc>.pill{grid-area:pill;justify-self:start;margin-left:0}
+ .fx .mv.rep{gap:6px}
+}
 </style>
 </head>
 <body>
@@ -630,36 +738,87 @@ body.lbopen{overflow:hidden}
       <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
       <h3>One live database for every number</h3>
       <p>Your tabs, copies and exports get merged into a single database, so everyone works from the same up-to-date record.</p>
+      <div class="mv merge" aria-hidden="true">
+        <div class="src"><span class="t">Jobs_v1</span><span class="t">Jobs_v2 copy</span><span class="t f">Jobs_FINAL</span><span class="t f">Jobs_FINAL_2</span></div>
+        <svg class="arr" width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M1 6h14M11 1.5 15.5 6 11 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="db">
+          <div class="dbh"><svg width="11" height="12" viewBox="0 0 11 12" fill="none"><ellipse cx="5.5" cy="2.5" rx="4.5" ry="1.8" stroke="#22d3ee" stroke-width="1.1"/><path d="M1 2.5v7c0 1 2 1.8 4.5 1.8S10 10.5 10 9.5v-7M1 6c0 1 2 1.8 4.5 1.8S10 7 10 6" stroke="#22d3ee" stroke-width="1.1"/></svg>Single database</div>
+          <div class="dr"><span>Jobs</span><i style="width:92%"></i><b style="width:80%"></b></div>
+          <div class="dr"><span>Clients</span><i style="width:76%"></i><b style="width:64%"></b></div>
+          <div class="dr"><span>Invoices</span><i style="width:86%"></i><b style="width:52%"></b></div>
+        </div>
+      </div>
     </article>
     <article class="fx">
       <div class="top"><span class="painp">Monday CSV copy-paste</span><span class="num">02</span></div>
       <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
       <h3>Reports that build themselves</h3>
       <p>Weekly reports generate straight from live data and land in your inbox. No exporting, pasting or reformatting.</p>
+      <div class="mv rep" aria-hidden="true">
+        <div class="rc">
+          <div class="cal"><em>MON</em><b>08:00</b></div>
+          <div class="rt2"><b>Weekly ops report</b><span>From live data</span></div>
+          <span class="pill g"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.8 5.2 4 7.3 8.2 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Mon 08:00 · Sent</span>
+        </div>
+        <div class="trk"><i class="on"></i><s class="on"></s><i class="on"></i><s class="on"></s><i class="on"></i><s></s><i></i></div>
+        <div class="tl"><b>Generated</b><b>Delivered</b><span>Next Mon 08:00</span></div>
+      </div>
     </article>
     <article class="fx">
       <div class="top"><span class="painp">Broken formulas &amp; #VALUE!</span><span class="num">03</span></div>
       <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
       <h3>Validated fields, reliable totals</h3>
       <p>Totals, margins and statuses are calculated by the software with input checks, so a stray edit can’t break a formula.</p>
+      <div class="mv val" aria-hidden="true">
+        <div class="box bad"><span class="k">Sheet total</span><span class="v">#VALUE!</span><span class="k">Broken formula</span></div>
+        <svg class="arr" width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M1 6h14M11 1.5 15.5 6 11 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="box good"><span class="k klock">Job total<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><rect x="1.8" y="4.4" width="6.4" height="4.4" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M3.3 4.4V3.2a1.7 1.7 0 0 1 3.4 0v1.2" stroke="currentColor" stroke-width="1.2"/></svg></span><span class="v">$12,480</span><div><span class="pill g"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.8 5.2 4 7.3 8.2 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Validated</span></div></div>
+      </div>
     </article>
     <article class="fx">
       <div class="top"><span class="painp">WhatsApp status chasing</span><span class="num">04</span></div>
       <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
       <h3>Live job and payment status</h3>
       <p>Jobs, invoices and payments update in real time, so nobody has to message around asking where things stand.</p>
+      <div class="mv feed" aria-hidden="true">
+        <div class="mh"><span>Jobs &amp; invoices</span><span class="rt"><span class="dot"></span>Live</span></div>
+        <div>
+          <div class="fr"><span class="id">#231</span><span class="nm">Klang install</span><span class="am">$1,820</span><span class="pill g">Paid</span></div>
+          <div class="fr"><span class="id">#232</span><span class="nm">Harbour audit</span><span class="am">$3,100</span><span class="pill a">In progress</span></div>
+          <div class="fr"><span class="id">#233</span><span class="nm">Lumen Studio</span><span class="am">$2,450</span><span class="pill b">Scheduled</span></div>
+        </div>
+      </div>
     </article>
     <article class="fx">
       <div class="top"><span class="painp">Everyone edits everything</span><span class="num">05</span></div>
       <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
       <h3>Role-based permissions</h3>
       <p>Owners, staff and crew each see and edit only what they should, with a change history showing who changed what.</p>
+      <div class="mv roles" aria-hidden="true">
+        <div class="hd"><span>Role</span><span>Access</span><span><i style="font-style:normal">View</i><i style="font-style:normal">Edit</i></span></div>
+        <div class="rr"><span class="who"><span class="av">O</span>Owner</span><span class="perm">Everything + billing</span><span class="tgs"><span class="tg"></span><span class="tg"></span></span></div>
+        <div class="rr"><span class="who"><span class="av">M</span>Manager</span><span class="perm">Jobs, invoices, reports</span><span class="tgs"><span class="tg"></span><span class="tg"></span></span></div>
+        <div class="rr"><span class="who"><span class="av">C</span>Crew</span><span class="perm">Assigned jobs only</span><span class="tgs"><span class="tg"></span><span class="tg off"></span></span></div>
+      </div>
     </article>
     <article class="fx">
       <div class="top"><span class="painp">Zero live margin view</span><span class="num">06</span></div>
       <div class="ba2"><span>Spreadsheet</span><span>→</span><span class="to">Web software</span></div>
       <h3>Real-time margin dashboard</h3>
       <p>Revenue, costs and margin per job update as work happens, so you see profit today instead of at month-end.</p>
+      <div class="mv mgn" aria-hidden="true">
+        <div class="kpi"><span class="k">Margin · live</span><b>32.4%</b><span class="dl">▲ Updated just now</span></div>
+        <div class="ch">
+          <svg viewBox="0 0 200 52" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="mgFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".28"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>
+            <g fill="rgba(255,255,255,.11)"><rect x="4" y="34" width="12" height="18" rx="2"/><rect x="32" y="28" width="12" height="24" rx="2"/><rect x="60" y="31" width="12" height="21" rx="2"/><rect x="88" y="22" width="12" height="30" rx="2"/><rect x="116" y="25" width="12" height="27" rx="2"/><rect x="144" y="17" width="12" height="35" rx="2"/><rect x="172" y="12" width="12" height="40" rx="2"/></g>
+            <path d="M10 30 L38 26 L66 28 L94 19 L122 22 L150 13 L178 8 L178 52 L10 52 Z" fill="url(#mgFill)"/>
+            <path d="M10 30 L38 26 L66 28 L94 19 L122 22 L150 13 L178 8" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+            <circle cx="178" cy="8" r="2.6" fill="#22d3ee"/>
+          </svg>
+          <div class="xl"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+        </div>
+      </div>
     </article>
   </div>
 </div></section>
