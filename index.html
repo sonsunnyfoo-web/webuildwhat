@@ -1881,6 +1881,166 @@ table.a2-jt th.r,table.a2-jt td.r{text-align:right}
  #a2r-owner .a2-jr{padding-top:5px;padding-bottom:5px}
  #a2r-owner .a2-list .a2-lh{padding-top:6px;padding-bottom:6px}
 }
+
+/* ===== v12: lower sections — How 2 timeline, Why 3 split manifesto, Compare 1 spotlight table (scoped: hw2- / wy3- / cp1-) ===== */
+/* --- How 2: horizontal async timeline --- */
+.hw2-rail{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-top:4px}
+.hw2-track{position:absolute;left:16.66%;right:16.66%;top:62px;height:3px;border-radius:3px;background:linear-gradient(90deg,#10b981,#34d399,#10b981);box-shadow:0 0 18px rgba(16,185,129,.55),0 0 2px rgba(52,211,153,.9)}
+.hw2-col{display:flex;flex-direction:column;align-items:center;min-width:0}
+.hw2-time{font-family:var(--mono);font-size:12px;letter-spacing:.16em;font-weight:600;color:#d1fae5;background:rgba(16,185,129,.14);border:1px solid rgba(52,211,153,.5);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.hw2-node{margin-top:12px;width:30px;height:30px;border-radius:50%;background:#111216;border:3px solid #34d399;box-shadow:0 0 0 6px rgba(16,185,129,.15),0 0 22px rgba(16,185,129,.7);display:grid;place-items:center;position:relative;z-index:2}
+.hw2-node:after{content:"";width:10px;height:10px;border-radius:50%;background:#34d399}
+.hw2-stem{width:1px;height:28px;background:linear-gradient(#34d399,rgba(52,211,153,0))}
+.hw2-sc{width:100%;background:#191b22;border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:28px 28px 30px;flex:1 1 auto}
+.hw2-ic{width:52px;height:52px;border-radius:14px;background:#f8fafc;display:grid;place-items:center;box-shadow:0 8px 20px -10px #000}
+.hw2-ic svg{width:26px;height:26px}
+.hw2-n{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:#34d399;margin-top:22px}
+.hw2-sc h3{font-family:var(--display);font-weight:600;font-size:27px;letter-spacing:-.025em;margin-top:8px}
+.hw2-sc p{margin-top:10px;color:#b4b4bd;font-size:16px;line-height:1.55}
+.hw2-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hw2-chips span{white-space:nowrap;font-family:var(--mono);font-size:11.5px;color:#d4d4d8;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 11px;background:rgba(255,255,255,.03)}
+.hw2-guar{margin-top:40px;display:grid;grid-template-columns:auto 1fr 1fr 1fr;align-items:center;border-radius:22px;border:1px solid rgba(52,211,153,.35);background:linear-gradient(90deg,rgba(16,185,129,.12),rgba(16,185,129,.03) 60%),#191b22;overflow:hidden}
+.hw2-lbl{padding:26px 30px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:#d1fae5;border-right:1px solid rgba(255,255,255,.1);line-height:1.6}
+.hw2-it{padding:22px 30px;display:flex;align-items:baseline;gap:12px;border-right:1px solid rgba(255,255,255,.08)}
+.hw2-it:last-child{border-right:none}
+.hw2-guar b{font-family:var(--display);font-weight:700;font-size:40px;letter-spacing:-.03em;color:#34d399}
+.hw2-guar span{color:#d4d4d8;font-size:16px}
+
+/* --- Why 3: split manifesto + big stats --- */
+.wy3-split{display:grid;grid-template-columns:38fr 62fr;gap:64px;align-items:center}
+.wy3-left h2{font-size:62px;line-height:1.0}
+.wy3-manifesto{margin-top:28px;color:#d4d4d8;font-size:19px;line-height:1.55;max-width:440px}
+.wy3-cta{margin-top:36px;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:54px;padding:0 28px;border-radius:999px;font-weight:600;font-size:16.5px;background:#10b981;color:#052e16;border:1px solid #10b981;box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 1px 2px rgba(0,0,0,.35);text-decoration:none;white-space:nowrap;transition:background .18s,border-color .18s}
+.wy3-cta:hover{background:#34d399;border-color:#34d399;text-decoration:none}
+.wy3-cta:focus-visible{outline:2px solid #34d399;outline-offset:3px}
+.wy3-note{margin-top:16px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:#8f8f9b;text-transform:uppercase}
+.wy3-rows{display:flex;flex-direction:column;gap:14px}
+.wy3-card{background:#191b22;border:1px solid rgba(255,255,255,.12);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 40px -28px rgba(0,0,0,.8);position:relative;overflow:hidden}
+.wy3-prow{display:grid;grid-template-columns:210px 1fr;align-items:center;gap:26px;padding:24px 30px;min-height:132px}
+.wy3-stat{font-family:var(--display);font-weight:700;font-size:56px;line-height:.95;letter-spacing:-.045em;color:#34d399;white-space:nowrap;border-right:1px solid rgba(255,255,255,.10);padding-right:26px}
+.wy3-stat.w{color:#f4f4f5}
+.wy3-stat small{display:block;font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.12em;color:#8f8f9b;margin-top:8px;text-transform:uppercase}
+.wy3-ptxt .wy3-k{display:flex;align-items:center;gap:10px}
+.wy3-num{font-family:var(--mono);font-size:13px;color:#34d399;letter-spacing:.1em}
+.wy3-ptxt h3{font-family:var(--display);font-weight:600;letter-spacing:-.03em;font-size:28px;margin-top:6px}
+.wy3-ptxt p{margin-top:8px;color:#a8a8b3;font-size:16.5px;line-height:1.5}
+
+/* --- Compare 1: light-mode winner column --- */
+.cp1-tbl{position:relative;display:grid;grid-template-columns:200px repeat(4,1fr);margin-top:44px}
+.cp1-win{position:absolute;z-index:1;top:-44px;bottom:-14px;left:200px;width:calc((100% - 200px)/4);background:#fff;border-radius:22px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 30px 70px -20px rgba(0,0,0,.75),0 8px 24px -8px rgba(16,185,129,.18);overflow:hidden}
+.cp1-bar{height:6px;background:linear-gradient(90deg,#10b981,#34d399)}
+.cp1-panel{position:absolute;z-index:0;top:0;bottom:0;left:200px;right:0;background:#191b22;border:1px solid rgba(255,255,255,.10);border-radius:22px}
+.cp1-c{position:relative;z-index:2;padding:22px 24px;display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.4;color:#9d9da8;border-bottom:1px solid rgba(255,255,255,.07)}
+.cp1-c.cp1-hd{font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:-.02em;color:#b7b7c1;padding-top:30px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.09)}
+.cp1-c.cp1-rl{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8f8f9b;padding-left:4px}
+.cp1-c.cp1-us{color:#15171c;font-weight:500;border-bottom-color:#ececf0;padding-left:26px;padding-right:22px}
+.cp1-c.cp1-us.cp1-hd{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:12px;padding-top:34px;border-bottom-color:#ececf0}
+.cp1-nm{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.03em;color:#0f1115}
+.cp1-c.cp1-hd:not(.cp1-us){color:#b7b7c1}
+.cp1-bp{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;color:#047857;background:#d1fae5;border:1px solid #a7f3d0;border-radius:999px;padding:5px 10px;font-weight:600;white-space:nowrap}
+.cp1-c.cp1-last{border-bottom:none}
+.cp1-ck{flex:none;width:22px;height:22px;border-radius:50%;background:#10b981;color:#fff;display:inline-grid;place-items:center;font-size:13px;font-weight:800}
+.cp1-x{flex:none;width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700}
+.cp1-x.cp1-r{color:#fb7185;background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.28)}
+.cp1-x.cp1-a{color:#fbbf24;background:rgba(245,158,11,.11);border:1px solid rgba(245,158,11,.28)}
+.cp1-cards{display:none}
+
+/* tablet */
+@media (max-width:1100px) and (min-width:981px){
+ .cp1-tbl{grid-template-columns:150px repeat(4,1fr)}
+ .cp1-win{left:150px;width:calc((100% - 150px)/4)}
+ .cp1-panel{left:150px}
+ .cp1-c{padding:20px 16px;font-size:15px}
+ .cp1-c.cp1-us{padding-left:20px;padding-right:16px}
+ .wy3-split{gap:40px}
+ .wy3-left h2{font-size:50px}
+ .wy3-prow{grid-template-columns:170px 1fr;padding:22px 24px}
+ .wy3-stat{font-size:46px}
+}
+/* stacked / tablet-portrait + mobile */
+@media (max-width:980px){
+ .hw2-rail{grid-template-columns:1fr;gap:0;padding-left:44px}
+ .hw2-track{left:14px;right:auto;top:18px;bottom:40px;width:3px;height:auto;background:linear-gradient(180deg,#10b981,#34d399,#10b981)}
+ .hw2-col{display:grid;grid-template-columns:auto 1fr;align-items:center;justify-items:start;column-gap:12px;position:relative;padding-bottom:22px}
+ .hw2-col:last-child{padding-bottom:0}
+ .hw2-node{position:absolute;left:-44px;top:2px;margin-top:0;width:30px;height:30px}
+ .hw2-stem{display:none}
+ .hw2-time{grid-column:1/-1;margin-bottom:12px}
+ .hw2-sc{grid-column:1/-1}
+ .wy3-split{grid-template-columns:1fr;gap:36px}
+ .wy3-left h2{font-size:48px}
+ .cp1-tbl{display:none}
+ .cp1-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+}
+@media (max-width:768px){
+ .hw2-sc{padding:22px 20px 22px;border-radius:18px}
+ .hw2-ic{width:44px;height:44px;border-radius:12px}
+ .hw2-ic svg{width:22px;height:22px}
+ .hw2-n{margin-top:16px;font-size:11px}
+ .hw2-sc h3{font-size:22px}
+ .hw2-sc p{font-size:15px}
+ .hw2-chips{margin-top:14px}
+ .hw2-rail{padding-left:38px}
+ .hw2-node{left:-38px;width:26px;height:26px;border-width:3px}
+ .hw2-node:after{width:8px;height:8px}
+ .hw2-track{left:12px}
+ .hw2-guar{margin-top:24px;grid-template-columns:1fr;border-radius:18px}
+ .hw2-lbl{padding:16px 20px 12px;border-right:none;border-bottom:1px solid rgba(255,255,255,.1)}
+ .hw2-lbl br{display:none}
+ .hw2-it{padding:13px 20px;border-right:none;border-bottom:1px solid rgba(255,255,255,.07)}
+ .hw2-it:last-child{border-bottom:none}
+ .hw2-guar b{font-size:30px;min-width:64px}
+ .hw2-guar span{font-size:15px}
+ .wy3-split{gap:28px}
+ .wy3-manifesto{margin-top:18px;font-size:16.5px}
+ .wy3-cta{margin-top:24px;height:50px;width:100%;font-size:16px}
+ .wy3-note{font-size:10.5px;letter-spacing:.1em}
+ .wy3-rows{gap:12px}
+ .wy3-prow{grid-template-columns:1fr;gap:12px;padding:18px 18px 20px;min-height:0;border-radius:18px}
+ .wy3-stat{font-size:40px;border-right:none;border-bottom:1px solid rgba(255,255,255,.10);padding:0 0 12px}
+ .wy3-stat small{display:inline;margin:0 0 0 10px;vertical-align:baseline}
+ .wy3-ptxt h3{font-size:22px;margin-top:4px}
+ .wy3-ptxt p{font-size:15px}
+ .cp1-cards{grid-template-columns:1fr;gap:14px}
+ .cp1-card{position:relative;background:#191b22;border:1px solid rgba(255,255,255,.10);border-radius:18px;overflow:hidden}
+ .cp1-card .cp1-chd{padding:18px 18px 14px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+ .cp1-card .cp1-nm{font-size:22px;color:#d4d4d8;font-weight:600}
+ .cp1-card ul{list-style:none}
+ .cp1-card li{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.06);align-items:start}
+ .cp1-card li:last-child{border-bottom:none}
+ .cp1-card .cp1-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8f8f9b;padding-top:4px;line-height:1.3}
+ .cp1-card .cp1-v{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.4;color:#b4b4bd}
+ .cp1-card .cp1-ck,.cp1-card .cp1-x{margin-top:1px}
+ .cp1-uscard{background:#fff;border-color:#fff;box-shadow:0 24px 50px -22px rgba(0,0,0,.8),0 8px 24px -8px rgba(16,185,129,.18)}
+ .cp1-uscard .cp1-chd{padding-top:22px;border-bottom-color:#ececf0}
+ .cp1-uscard .cp1-nm{color:#0f1115;font-weight:700;font-size:24px}
+ .cp1-uscard li{border-bottom-color:#ececf0}
+ .cp1-uscard .cp1-k{color:#6b7280}
+ .cp1-uscard .cp1-v{color:#15171c;font-weight:500}
+}
+@media (min-width:769px) and (max-width:980px){
+ .cp1-card{position:relative;background:#191b22;border:1px solid rgba(255,255,255,.10);border-radius:20px;overflow:hidden}
+ .cp1-card .cp1-chd{padding:22px 22px 16px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+ .cp1-card .cp1-nm{font-size:23px;color:#d4d4d8;font-weight:600}
+ .cp1-card ul{list-style:none}
+ .cp1-card li{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:13px 22px;border-bottom:1px solid rgba(255,255,255,.06)}
+ .cp1-card li:last-child{border-bottom:none}
+ .cp1-card .cp1-k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8f8f9b;padding-top:4px}
+ .cp1-card .cp1-v{display:flex;align-items:flex-start;gap:10px;font-size:15.5px;line-height:1.4;color:#b4b4bd}
+ .cp1-uscard{background:#fff;border-color:#fff}
+ .cp1-uscard .cp1-chd{border-bottom-color:#ececf0}
+ .cp1-uscard .cp1-nm{color:#0f1115;font-weight:700}
+ .cp1-uscard li{border-bottom-color:#ececf0}
+ .cp1-uscard .cp1-v{color:#15171c;font-weight:500}
+}
+@media (max-width:380px){
+ .cp1-card li{grid-template-columns:92px 1fr;padding-left:14px;padding-right:14px}
+ .cp1-card .cp1-chd{padding-left:14px;padding-right:14px}
+}
+@media (max-width:768px){
+ .wy3-stat small{display:block;margin:8px 0 0}
+ .wy3-stat{padding-bottom:14px}
+}
 </style>
 </head>
 <body>
@@ -2269,71 +2429,80 @@ table.a2-jt th.r,table.a2-jt td.r{text-align:right}
 <section id="how"><div class="wrap">
   <div class="head">
     <div><div class="eyebrow"><span class="sl"></span>How it works</div><h2>Three steps.<br><span class="dim">Zero sales calls.</span></h2></div>
-    <p class="lead">Everything happens asynchronously, in writing. No discovery calls, no meetings, no back-and-forth scheduling.</p>
+    <p class="lead">Everything happens in writing, on your schedule. No discovery calls, no meetings, no back-and-forth.</p>
   </div>
-  <div class="steps three">
-    <div class="step"><div class="n">01</div><h3>Send your spreadsheet</h3><p>Share your spreadsheet or CSV, or just describe the workflow you run manually today.</p></div>
-    <div class="step"><div class="n">02</div><h3>Get a fixed quote</h3><p>Within 24 hours you receive a fixed quote, a 2-minute Loom walkthrough of the plan, and a payment link.</p></div>
-    <div class="step"><div class="n">03</div><h3>Receive your software</h3><p>Your working custom web software is delivered in days, with the full source code handed over to you.</p></div>
+  <div class="hw2-rail"><div class="hw2-track" aria-hidden="true"></div>
+   <div class="hw2-col"><span class="hw2-time">DAY 0</span><div class="hw2-node" aria-hidden="true"></div><div class="hw2-stem" aria-hidden="true"></div><div class="hw2-sc"><div class="hw2-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><div class="hw2-n">STEP 01</div><h3>Send your spreadsheet</h3><p>Upload your sheet or CSV — or just describe the manual work. Takes 5 minutes.</p><div class="hw2-chips"><span>.xlsx</span><span>.csv</span><span>Google Sheets</span></div></div></div>
+   <div class="hw2-col"><span class="hw2-time">WITHIN 24 HRS</span><div class="hw2-node" aria-hidden="true"></div><div class="hw2-stem" aria-hidden="true"></div><div class="hw2-sc"><div class="hw2-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div class="hw2-n">STEP 02</div><h3>Get a fixed quote</h3><p>One fixed price (from $450), a 2-min Loom walkthrough of the plan, and a payment link.</p><div class="hw2-chips"><span>From $450</span><span>▶ 2-min Loom</span><span>Pay link</span></div></div></div>
+   <div class="hw2-col"><span class="hw2-time">IN DAYS</span><div class="hw2-node" aria-hidden="true"></div><div class="hw2-stem" aria-hidden="true"></div><div class="hw2-sc"><div class="hw2-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></div><div class="hw2-n">STEP 03</div><h3>Your software goes live</h3><p>Your custom web app is live for your team — with the full source code handed over.</p><div class="hw2-chips"><span>Live in days</span><span>Full source code</span></div></div></div>
   </div>
+  <div class="hw2-guar"><div class="hw2-lbl">ZERO-FRICTION<br>GUARANTEE</div><div class="hw2-it"><b>0</b><span>discovery calls</span></div><div class="hw2-it"><b>0</b><span>surprise invoices</span></div><div class="hw2-it"><b>100%</b><span>source code ownership</span></div></div>
 </div></section>
 
 <section id="why"><div class="wrap">
-  <div class="head">
-    <div><div class="eyebrow"><span class="sl"></span>Why WeBuildWhat</div><h2>An AI developer agency,<br><span class="dim">built around one job.</span></h2></div>
-  </div>
-  <div class="why">
-    <div class="pcard"><div class="n">01</div><h3>Fixed price, agreed upfront.</h3><p>We review your spreadsheet first, then quote one fixed price in writing. No hourly billing and no scope creep surprises.</p></div>
-    <div class="pcard"><div class="n">02</div><h3>Live in days, not months.</h3><p>AI-assisted development lets us ship production-grade web software in days instead of a six-month agency timeline.</p></div>
-    <div class="pcard"><div class="n">03</div><h3>You own it outright.</h3><p>Full source code and accounts are handed over to you. It's your software, not a subscription.</p></div>
-    <div class="pcard"><div class="n">04</div><h3>Zero per-seat SaaS fees.</h3><p>Add your whole team without paying per user, per month, forever.</p></div>
+  <div class="wy3-split">
+    <div class="wy3-left">
+      <div class="eyebrow"><span class="sl"></span>Why WeBuildWhat</div>
+      <h2>An AI developer agency, <span class="dim">built around one job.</span></h2>
+      <p class="wy3-manifesto">We turn the messy spreadsheets holding your business back into clean custom web software you actually own.</p>
+      <a class="wy3-cta" href="#intake">Send your spreadsheet →</a>
+      <div class="wy3-note">Fixed quote in 24 hours · No sales calls</div>
+    </div>
+    <div class="wy3-rows">
+      <div class="wy3-card wy3-prow">
+        <div class="wy3-stat">$450<small>Starting from</small></div>
+        <div class="wy3-ptxt"><div class="wy3-k"><span class="wy3-num">01</span></div><h3>Fixed price, agreed upfront.</h3><p>One written quote before we start. No hourly billing and no scope creep.</p></div>
+      </div>
+      <div class="wy3-card wy3-prow">
+        <div class="wy3-stat w">Days<small>Not months</small></div>
+        <div class="wy3-ptxt"><div class="wy3-k"><span class="wy3-num">02</span></div><h3>Live in days, not months.</h3><p>AI-assisted builds ship your software in days, not a six-month agency timeline.</p></div>
+      </div>
+      <div class="wy3-card wy3-prow">
+        <div class="wy3-stat">100%<small>Yours to keep</small></div>
+        <div class="wy3-ptxt"><div class="wy3-k"><span class="wy3-num">03</span></div><h3>You own it outright.</h3><p>Full source code and accounts handed over. Your software, not a subscription.</p></div>
+      </div>
+      <div class="wy3-card wy3-prow">
+        <div class="wy3-stat w">$0/seat<small>Per month, forever</small></div>
+        <div class="wy3-ptxt"><div class="wy3-k"><span class="wy3-num">04</span></div><h3>Zero per-seat SaaS fees.</h3><p>Add 5 or 50 staff without ever paying per user, per month.</p></div>
+      </div>
+    </div>
   </div>
 </div></section>
 
 <section id="options"><div class="wrap">
   <div class="head">
-    <div><div class="eyebrow"><span class="sl"></span>Your options</div><h2>Four ways to run your ops.<br><span class="dim">Compare them side by side.</span></h2></div>
+    <div><div class="eyebrow"><span class="sl"></span>How we compare</div><h2>Four ways to run your ops.<br><span class="dim">Compare them side by side.</span></h2></div>
   </div>
-  <div class="cmp">
-    <div class="hl"></div>
-    <div class="c hd"></div><div class="c hd us">WeBuildWhat</div><div class="c hd">Traditional agency</div><div class="c hd">Off-the-shelf SaaS</div><div class="c hd">Staying on spreadsheets</div>
-    <div class="c rl">Kickoff</div><div class="c us"><span class="ck">✓</span>Send your spreadsheet, async</div><div class="c">Paid discovery and a long proposal</div><div class="c">Fixed features your team adjusts to</div><div class="c">The files and habits already in place</div>
-    <div class="c rl">Time to launch</div><div class="c us"><span class="ck">✓</span>Live in days</div><div class="c">Often several months</div><div class="c">Ready today, but one-size-fits-all</div><div class="c">Never</div>
-    <div class="c rl">Price</div><div class="c us"><span class="ck">✓</span>One fixed price from $450, agreed upfront</div><div class="c">Estimates that grow with scope</div><div class="c">Monthly fees per seat, forever</div><div class="c">Hours of staff time every week</div>
-    <div class="c rl">Meetings</div><div class="c us"><span class="ck">✓</span>Zero sales calls</div><div class="c">Workshops and weekly status calls</div><div class="c">Onboarding and sales demos</div><div class="c">Whoever maintains the sheet</div>
-    <div class="c rl last">Ownership</div><div class="c us last"><span class="ck">✓</span>Full source code is yours</div><div class="c last">Depends on the contract</div><div class="c last">You rent access</div><div class="c last">Lives on one person's laptop</div>
-  </div>
-  <div class="cmpm" aria-label="Comparison">
-    <div class="cmpr"><div class="k">Kickoff</div><div class="g">
-      <div class="v us"><span class="o">WeBuildWhat</span><span class="t"><span class="ck">✓</span>Send your spreadsheet, async</span></div>
-      <div class="v "><span class="o">Traditional agency</span><span class="t">Paid discovery and a long proposal</span></div>
-      <div class="v "><span class="o">Off-the-shelf SaaS</span><span class="t">Fixed features your team adjusts to</span></div>
-      <div class="v "><span class="o">Staying on spreadsheets</span><span class="t">The files and habits already in place</span></div>
-    </div></div>
-    <div class="cmpr"><div class="k">Time to launch</div><div class="g">
-      <div class="v us"><span class="o">WeBuildWhat</span><span class="t"><span class="ck">✓</span>Live in days</span></div>
-      <div class="v "><span class="o">Traditional agency</span><span class="t">Often several months</span></div>
-      <div class="v "><span class="o">Off-the-shelf SaaS</span><span class="t">Ready today, but one-size-fits-all</span></div>
-      <div class="v "><span class="o">Staying on spreadsheets</span><span class="t">Never</span></div>
-    </div></div>
-    <div class="cmpr"><div class="k">Price</div><div class="g">
-      <div class="v us"><span class="o">WeBuildWhat</span><span class="t"><span class="ck">✓</span>One fixed price from $450, agreed upfront</span></div>
-      <div class="v "><span class="o">Traditional agency</span><span class="t">Estimates that grow with scope</span></div>
-      <div class="v "><span class="o">Off-the-shelf SaaS</span><span class="t">Monthly fees per seat, forever</span></div>
-      <div class="v "><span class="o">Staying on spreadsheets</span><span class="t">Hours of staff time every week</span></div>
-    </div></div>
-    <div class="cmpr"><div class="k">Meetings</div><div class="g">
-      <div class="v us"><span class="o">WeBuildWhat</span><span class="t"><span class="ck">✓</span>Zero sales calls</span></div>
-      <div class="v "><span class="o">Traditional agency</span><span class="t">Workshops and weekly status calls</span></div>
-      <div class="v "><span class="o">Off-the-shelf SaaS</span><span class="t">Onboarding and sales demos</span></div>
-      <div class="v "><span class="o">Staying on spreadsheets</span><span class="t">Whoever maintains the sheet</span></div>
-    </div></div>
-    <div class="cmpr"><div class="k">Ownership</div><div class="g">
-      <div class="v us"><span class="o">WeBuildWhat</span><span class="t"><span class="ck">✓</span>Full source code is yours</span></div>
-      <div class="v "><span class="o">Traditional agency</span><span class="t">Depends on the contract</span></div>
-      <div class="v "><span class="o">Off-the-shelf SaaS</span><span class="t">You rent access</span></div>
-      <div class="v "><span class="o">Staying on spreadsheets</span><span class="t">Lives on one person's laptop</span></div>
-    </div></div>
+  <div class="cp1-tbl"><div class="cp1-win" aria-hidden="true"><div class="cp1-bar"></div></div><div class="cp1-panel" aria-hidden="true"></div><div class="cp1-c cp1-hd cp1-rl"></div><div class="cp1-c cp1-hd cp1-us"><span class="cp1-bp">BUILT FOR OWNERS</span><span class="cp1-nm">WeBuildWhat</span></div><div class="cp1-c cp1-hd">Traditional agency</div><div class="cp1-c cp1-hd">Off-the-Shelf SaaS</div><div class="cp1-c cp1-hd">Staying on spreadsheets</div><div class="cp1-c cp1-rl">Kickoff</div><div class="cp1-c cp1-us"><span class="cp1-ck">✓</span>Send your spreadsheet, async</div><div class="cp1-c"><span class="cp1-x cp1-r">✕</span>Paid discovery and a long proposal</div><div class="cp1-c"><span class="cp1-x cp1-a">–</span>Fixed features your team adjusts to</div><div class="cp1-c"><span class="cp1-x cp1-a">–</span>The files and habits already in place</div><div class="cp1-c cp1-rl">Time to launch</div><div class="cp1-c cp1-us"><span class="cp1-ck">✓</span>Live in days</div><div class="cp1-c"><span class="cp1-x cp1-r">✕</span>Often several months</div><div class="cp1-c"><span class="cp1-x cp1-a">–</span>Ready today, but one-size-fits-all</div><div class="cp1-c"><span class="cp1-x cp1-r">✕</span>Never</div><div class="cp1-c cp1-rl">Price</div><div class="cp1-c cp1-us"><span class="cp1-ck">✓</span>One fixed price from $450, agreed upfront</div><div class="cp1-c"><span class="cp1-x cp1-r">✕</span>Estimates that grow with scope</div><div class="cp1-c"><span class="cp1-x cp1-r">✕</span>Monthly fees per seat, forever</div><div class="cp1-c"><span class="cp1-x cp1-r">✕</span>Hours of staff time every week</div><div class="cp1-c cp1-rl">Meetings</div><div class="cp1-c cp1-us"><span class="cp1-ck">✓</span>Zero sales calls</div><div class="cp1-c"><span class="cp1-x cp1-r">✕</span>Workshops and weekly status calls</div><div class="cp1-c"><span class="cp1-x cp1-a">–</span>Onboarding and sales demos</div><div class="cp1-c"><span class="cp1-x cp1-a">–</span>Whoever maintains the sheet</div><div class="cp1-c cp1-rl cp1-last">Ownership</div><div class="cp1-c cp1-us cp1-last"><span class="cp1-ck">✓</span>Full source code is yours</div><div class="cp1-c cp1-last"><span class="cp1-x cp1-a">–</span>Depends on the contract</div><div class="cp1-c cp1-last"><span class="cp1-x cp1-r">✕</span>You rent access</div><div class="cp1-c cp1-last"><span class="cp1-x cp1-r">✕</span>Lives on one person's laptop</div></div>
+  <div class="cp1-cards" aria-label="Comparison">
+    <div class="cp1-card cp1-uscard"><div class="cp1-bar" aria-hidden="true"></div><div class="cp1-chd"><span class="cp1-bp">BUILT FOR OWNERS</span><span class="cp1-nm">WeBuildWhat</span></div><ul>
+      <li><span class="cp1-k">Kickoff</span><span class="cp1-v"><span class="cp1-ck">✓</span>Send your spreadsheet, async</span></li>
+      <li><span class="cp1-k">Time to launch</span><span class="cp1-v"><span class="cp1-ck">✓</span>Live in days</span></li>
+      <li><span class="cp1-k">Price</span><span class="cp1-v"><span class="cp1-ck">✓</span>One fixed price from $450, agreed upfront</span></li>
+      <li><span class="cp1-k">Meetings</span><span class="cp1-v"><span class="cp1-ck">✓</span>Zero sales calls</span></li>
+      <li><span class="cp1-k">Ownership</span><span class="cp1-v"><span class="cp1-ck">✓</span>Full source code is yours</span></li>
+    </ul></div>
+    <div class="cp1-card"><div class="cp1-chd"><span class="cp1-nm">Traditional agency</span></div><ul>
+      <li><span class="cp1-k">Kickoff</span><span class="cp1-v"><span class="cp1-x cp1-r">✕</span>Paid discovery and a long proposal</span></li>
+      <li><span class="cp1-k">Time to launch</span><span class="cp1-v"><span class="cp1-x cp1-r">✕</span>Often several months</span></li>
+      <li><span class="cp1-k">Price</span><span class="cp1-v"><span class="cp1-x cp1-r">✕</span>Estimates that grow with scope</span></li>
+      <li><span class="cp1-k">Meetings</span><span class="cp1-v"><span class="cp1-x cp1-r">✕</span>Workshops and weekly status calls</span></li>
+      <li><span class="cp1-k">Ownership</span><span class="cp1-v"><span class="cp1-x cp1-a">–</span>Depends on the contract</span></li>
+    </ul></div>
+    <div class="cp1-card"><div class="cp1-chd"><span class="cp1-nm">Off-the-Shelf SaaS</span></div><ul>
+      <li><span class="cp1-k">Kickoff</span><span class="cp1-v"><span class="cp1-x cp1-a">–</span>Fixed features your team adjusts to</span></li>
+      <li><span class="cp1-k">Time to launch</span><span class="cp1-v"><span class="cp1-x cp1-a">–</span>Ready today, but one-size-fits-all</span></li>
+      <li><span class="cp1-k">Price</span><span class="cp1-v"><span class="cp1-x cp1-r">✕</span>Monthly fees per seat, forever</span></li>
+      <li><span class="cp1-k">Meetings</span><span class="cp1-v"><span class="cp1-x cp1-a">–</span>Onboarding and sales demos</span></li>
+      <li><span class="cp1-k">Ownership</span><span class="cp1-v"><span class="cp1-x cp1-r">✕</span>You rent access</span></li>
+    </ul></div>
+    <div class="cp1-card"><div class="cp1-chd"><span class="cp1-nm">Staying on spreadsheets</span></div><ul>
+      <li><span class="cp1-k">Kickoff</span><span class="cp1-v"><span class="cp1-x cp1-a">–</span>The files and habits already in place</span></li>
+      <li><span class="cp1-k">Time to launch</span><span class="cp1-v"><span class="cp1-x cp1-r">✕</span>Never</span></li>
+      <li><span class="cp1-k">Price</span><span class="cp1-v"><span class="cp1-x cp1-r">✕</span>Hours of staff time every week</span></li>
+      <li><span class="cp1-k">Meetings</span><span class="cp1-v"><span class="cp1-x cp1-a">–</span>Whoever maintains the sheet</span></li>
+      <li><span class="cp1-k">Ownership</span><span class="cp1-v"><span class="cp1-x cp1-r">✕</span>Lives on one person's laptop</span></li>
+    </ul></div>
   </div>
 </div></section>
 
