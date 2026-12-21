@@ -1,4 +1,4 @@
-// WeBuildWhat — /api/intake
+// WeBuiltWhat — /api/intake
 // Receives the 5-step /start Typeform answers (+ optional spreadsheet) and emails the lead
 // to Jackson via Resend. Optionally mirrors the lead to a Google Sheet webhook.
 // Zero dependencies: CommonJS Vercel Node.js serverless function using global fetch.
@@ -174,7 +174,7 @@ module.exports = async (req, res) => {
 
   const html =
     '<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#111;line-height:1.5">' +
-    '<h2 style="margin:0 0 12px">New WeBuildWhat preview request</h2>' +
+    '<h2 style="margin:0 0 12px">New WeBuiltWhat preview request</h2>' +
     '<table cellpadding="6" cellspacing="0" style="border-collapse:collapse">' +
     rows.map(([k, v]) =>
       '<tr><td style="vertical-align:top;color:#555;white-space:nowrap;border-bottom:1px solid #eee"><b>' + escapeHtml(k) +
@@ -184,13 +184,13 @@ module.exports = async (req, res) => {
     '<p style="color:#777;margin-top:14px">Reply to this email to answer ' + escapeHtml(name) + ' directly.</p>' +
     '</div>';
 
-  const text = 'New WeBuildWhat preview request\n\n' + rows.map(([k, v]) => k.trim() + ': ' + v).join('\n') + '\n';
+  const text = 'New WeBuiltWhat preview request\n\n' + rows.map(([k, v]) => k.trim() + ': ' + v).join('\n') + '\n';
 
   const payload = {
-    from: process.env.RESEND_FROM_EMAIL || 'WeBuildWhat <onboarding@resend.dev>',
+    from: process.env.RESEND_FROM_EMAIL || 'WeBuiltWhat <onboarding@resend.dev>',
     to: [process.env.LEAD_NOTIFY_EMAIL || 'jacksonfoo.ads@gmail.com'],
     reply_to: email,
-    subject: 'New WeBuildWhat Preview Request — ' + name.replace(/[\r\n]+/g, ' ').slice(0, 120),
+    subject: 'New WeBuiltWhat Preview Request — ' + name.replace(/[\r\n]+/g, ' ').slice(0, 120),
     html,
     text,
   };
