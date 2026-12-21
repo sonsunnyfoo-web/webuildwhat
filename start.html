@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WeBuildWhat — Start your free preview</title>
+<title>WeBuiltWhat — Start your free preview</title>
 <meta name="description" content="Tell us about the software you wish you had. Free first-draft preview + fixed quote within 24 hours. You only pay if you love the preview.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23070808'/><text x='16' y='23' font-family='sans-serif' font-weight='700' font-size='20' fill='%2322d3ee' text-anchor='middle'>w</text></svg>">
-<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Bricolage Grotesque';src:url('/assets/fonts/bricolage.woff2') format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:'Geist';src:url('/assets/fonts/geist.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Geist Mono';src:url('/assets/fonts/geist-mono.woff2') format('woff2');font-weight:100 900;font-display:swap}
-:root{--bg:#111216;--fg:#f4f4f5;--fg-2:#d4d4d8;--muted:#9ca3af;--faint:#6b7280;--em:#10b981;--em-2:#34d399;--display:'Bricolage Grotesque','Geist',system-ui,sans-serif;--sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+@font-face{font-family:'Inter';src:url('/assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}
+:root{--bg:#111216;--fg:#f4f4f5;--fg-2:#d4d4d8;--muted:#9ca3af;--faint:#6b7280;--em:#10b981;--em-2:#34d399;--display:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;--sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%;background:var(--bg)}
 body{color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -110,10 +110,15 @@ h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.15;le
   .picked .fn{max-width:200px}
   .enter{display:none}
 }
+
+/* ===== Inter typography (Jackson X-cover spec) ===== */
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-feature-settings:'cv11','ss01','tnum'}
+input,textarea,select,button{font-feature-settings:inherit}
+h1,.sd h1,.brand,.brand b{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-weight:750;letter-spacing:-0.038em;font-feature-settings:'cv11','ss01'}
 </style></head>
 <body data-step="1">
 <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"><i id="pbar"></i></div>
-<a class="brand" href="/" aria-label="WeBuildWhat home">webuild<b>what.</b></a>
+<a class="brand" href="/" aria-label="WeBuiltWhat home">webuilt<b>what.</b></a>
 <a class="close" href="/" id="closeBtn"><span class="esc">Esc</span><span class="x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></a>
 
 <main class="stage">
@@ -200,7 +205,7 @@ h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.15;le
   <section class="q sd" data-q="done" aria-live="polite">
     <div class="tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h1>Got it — Jackson &amp; Kenneth are on it. Your free first-draft preview + fixed quote will land within 24 hours.</h1>
-    <a class="back" href="/">← Back to WeBuildWhat</a>
+    <a class="back" href="/">← Back to WeBuiltWhat</a>
   </section>
 </main>
 
@@ -340,7 +345,7 @@ h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.15;le
     submitErr.classList.remove('on');
     data.sheetLink=document.getElementById('a4link').value.trim(); data.fileName=file?file.name:'';
     var sheet = data.fileName ? 'File: '+data.fileName : data.sheetLink ? 'Link: '+data.sheetLink : 'Skipped — no sheet shared yet';
-    brief='WeBuildWhat — Spreadsheet-to-Software brief\n\n'
+    brief='WeBuiltWhat — Spreadsheet-to-Software brief\n\n'
       +'Name: '+data.name+'\nEmail: '+data.email+'\nWhatsApp / phone: '+(data.phone||'—')
       +'\n\nSoftware they wish they had:\n'+data.software
       +'\n\nProblem to solve:\n'+data.problem
