@@ -32,6 +32,9 @@ body[data-step="1"] .s1,body[data-step="2"] .s2,body[data-step="3"] .s3,body[dat
 .q.back.on{animation-name:fall}
 @keyframes fall{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.q.on{animation:none}.progress i{transition:none}}
+.privacy{display:inline-flex;align-items:flex-start;gap:9px;margin-top:16px;padding:9px 13px;border-radius:9px;border:1px solid rgba(52,211,153,.22);background:rgba(16,185,129,.06);font-size:14px;line-height:1.45;color:#cbd5e1;max-width:100%}
+.privacy svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--em-2)}
+@media (max-width:640px){.privacy{font-size:13.5px;padding:8px 11px}}
 .step{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--em-2);margin-bottom:12px}
 .step svg{margin-top:1px}
 h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.15;letter-spacing:-.025em;color:#fafafa}
@@ -139,6 +142,7 @@ h1,.sd h1,.brand,.brand b{font-family:'Inter',-apple-system,BlinkMacSystemFont,s
     <div class="step">2 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
     <h1 id="q2">What problem do you wish this software could solve for you?</h1>
     <p class="sub">Example: "My team spends hours updating 4 different spreadsheets every week, formulas keep breaking, and I'm chasing job updates on WhatsApp."</p>
+    <p class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><span>Dummy data or blank headers work fine — no real business numbers needed.</span></p>
     <div class="answer">
       <textarea class="ta" id="a2" rows="1" placeholder="Type your answer here..." aria-labelledby="q2"></textarea>
       <div class="err" id="e2">Please type a short answer to continue.</div>
@@ -164,7 +168,8 @@ h1,.sd h1,.brand,.brand b{font-family:'Inter',-apple-system,BlinkMacSystemFont,s
   <section class="q s4" data-q="4">
     <div class="step">4 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
     <h1 id="q4">Share a sample of the spreadsheet you want to turn into software</h1>
-    <p class="sub">Drop an .xlsx / .csv file or paste a Google Sheet link. Feel free to hide or swap out any sensitive names or numbers first.</p>
+    <p class="sub">Drop an .xlsx / .csv file or paste a Google Sheet link.</p>
+    <p class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><span>Dummy data or blank headers work fine — no real business numbers needed.</span></p>
     <div class="answer">
       <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop a spreadsheet or click to upload">
         <input type="file" id="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv">
