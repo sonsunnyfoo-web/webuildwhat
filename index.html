@@ -2387,6 +2387,80 @@ table.an-jt td.lockcell{font-family:var(--mono);color:#94a3b8;font-weight:500}
  .an-costpill{opacity:1;transform:none}
  .an-alert{opacity:1;transform:none}
 }
+
+/* ===== v14: The Founders (scoped: fnd-) ===== */
+#founders{padding-top:120px}
+.fnd-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
+.fnd-photo{position:relative;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#191b22;box-shadow:0 40px 90px -40px rgba(0,0,0,.85),0 0 0 6px rgba(255,255,255,.018);aspect-ratio:1/1}
+.fnd-photo img{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:center}
+.fnd-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(180deg,rgba(17,18,22,0),rgba(17,18,22,.55));pointer-events:none}
+.fnd-badge{position:absolute;left:20px;right:20px;bottom:20px;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(17,18,22,.62);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 12px 30px -14px rgba(0,0,0,.8)}
+.fnd-badge-ic{flex:none;width:30px;height:30px;display:grid;place-items:center}
+.fnd-badge-ic svg{width:28px;height:28px;display:block}
+.fnd-badge-tx{min-width:0}
+.fnd-badge-br{display:none}
+.fnd-badge-tx b{display:block;font-size:16px;font-weight:600;color:#fafafa;letter-spacing:-.005em;line-height:1.25}
+.fnd-badge-tx span{display:block;margin-top:2px;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:#c4c4cc;line-height:1.35}
+.fnd-copy{min-width:0}
+.fnd-eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#c4c4cc;margin-bottom:20px}
+.fnd-dot{width:7px;height:7px;border-radius:50%;background:#10b981;flex:none}
+.fnd-h{font-family:var(--display);font-weight:600;font-size:60px;line-height:1.0;letter-spacing:-.04em;color:#fafafa}
+.fnd-muted{color:#8b92a5}
+.fnd-p{margin-top:22px;color:#c4c4cc;font-size:17.5px;line-height:1.6;max-width:600px}
+.fnd-p+.fnd-p{margin-top:14px}
+.fnd-cards{margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fnd-card{background:#191b22;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px 22px 22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.fnd-k{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;letter-spacing:-.03em;color:#fafafa}
+.fnd-k.fnd-em{color:#34d399}
+.fnd-card span{color:#a1a1aa;font-size:15px;line-height:1.45}
+.fnd-link{margin-top:30px;display:inline-flex;align-items:center;gap:8px;color:#34d399;font-weight:600;font-size:16.5px;text-decoration:none;transition:color .2s,gap .2s}
+.fnd-link:hover{color:#6ee7b7;text-decoration:none;gap:12px}
+.fnd-link:focus-visible{outline:2px solid #34d399;outline-offset:4px;border-radius:4px}
+@media (max-width:1100px) and (min-width:981px){
+ .fnd-grid{gap:44px;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+ .fnd-h{font-size:50px}
+ .fnd-p{font-size:16.5px}
+}
+@media (max-width:980px){
+ .fnd-grid{grid-template-columns:1fr;gap:36px}
+ .fnd-photo{max-width:560px;width:100%;margin:0 auto;border-radius:24px}
+ .fnd-h{font-size:48px}
+}
+@media (max-width:768px){
+ #founders{padding-top:80px}
+ .fnd-grid{gap:28px}
+ .fnd-photo{border-radius:22px}
+ .fnd-badge{left:12px;right:12px;bottom:12px;padding:10px 12px;gap:10px;border-radius:14px}
+ .fnd-badge-ic,.fnd-badge-ic svg{width:26px;height:26px}
+ .fnd-badge-tx b{font-size:15px}
+ .fnd-badge-tx span{font-size:10.5px}
+ .fnd-badge-br{display:inline}
+ .fnd-eyebrow{font-size:11.5px;margin-bottom:14px}
+ .fnd-h{font-size:36px;line-height:1.04}
+ .fnd-p{margin-top:16px;font-size:16px;line-height:1.55}
+ .fnd-cards{margin-top:24px;gap:10px}
+ .fnd-card{padding:16px 14px;border-radius:16px;gap:6px}
+ .fnd-k{font-size:28px}
+ .fnd-card span{font-size:13.5px;line-height:1.4}
+ .fnd-link{margin-top:24px;font-size:16px}
+}
+@media (max-width:380px){
+ .fnd-h{font-size:34px}
+ .fnd-card{padding:14px 12px}
+ .fnd-card span{font-size:13px}
+ .fnd-badge-tx span{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+ .fnd-link{transition:none}
+}
+
+/* ===== Final CTA band (replaces inline intake form) ===== */
+#intake.fcta{padding:96px 0;border-top:1px solid rgba(255,255,255,.07)}
+.fcta-in{position:relative;text-align:center;border-radius:28px;border:1px solid rgba(255,255,255,.10);background:radial-gradient(70% 120% at 50% 0%,rgba(16,185,129,.10),transparent 70%),#131417;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 70px -44px rgba(0,0,0,.9);padding:64px 32px}
+.fcta-in h2{font-size:48px;line-height:1.08;letter-spacing:-.03em}
+.fcta-in p{margin:18px auto 0;color:#a1a1aa;font-size:17px;line-height:1.55}
+.fcta-in .btn{margin-top:32px}
+@media (max-width:720px){#intake.fcta{padding:64px 0}.fcta-in{padding:44px 20px;border-radius:22px}.fcta-in h2{font-size:32px!important}.fcta-in p{font-size:15.5px}.fcta-in .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -2395,7 +2469,7 @@ table.an-jt td.lockcell{font-family:var(--mono);color:#94a3b8;font-weight:500}
 <nav><div class="wrap">
   <a class="logo" href="#">webuild<b>what.</b></a>
   <div class="links"><a href="#fix">What we fix</a><a href="#work">Showcase</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
-  <div class="navcta"><a class="btn acc sm" href="#intake">Send your spreadsheet →</a></div>
+  <div class="navcta"><a class="btn acc sm" href="/start">Send your spreadsheet →</a></div>
 </div></nav>
 
 <header class="hero">
@@ -2403,7 +2477,7 @@ table.an-jt td.lockcell{font-family:var(--mono);color:#94a3b8;font-weight:500}
   <h1>Messy spreadsheets into<br><span class="flow">custom web software.</span></h1>
   <p class="sub">WeBuildWhat is an AI developer agency that turns messy spreadsheets, CSVs and manual ops sheets into custom web software you own outright. One flat price from $450. Live in days. Zero sales calls.</p>
   <div class="ctas">
-    <a class="btn acc" href="#intake">Send your spreadsheet →</a>
+    <a class="btn acc" href="/start">Send your spreadsheet →</a>
     <a class="btn ghost" href="#work">See the showcases →</a>
   </div>
   <div class="micro"><span>FIXED PRICE UPFRONT</span><span>LIVE IN DAYS</span><span>YOU OWN THE CODE</span><span>NO SALES CALLS</span></div>
@@ -2787,9 +2861,9 @@ table.an-jt td.lockcell{font-family:var(--mono);color:#94a3b8;font-weight:500}
     <p class="lead">Everything happens in writing, on your schedule. No discovery calls, no meetings, no back-and-forth.</p>
   </div>
   <div class="hw2-rail"><div class="hw2-track" aria-hidden="true"></div>
-   <div class="hw2-col"><span class="hw2-time">DAY 0</span><div class="hw2-node" aria-hidden="true"></div><div class="hw2-stem" aria-hidden="true"></div><div class="hw2-sc"><div class="hw2-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><div class="hw2-n">STEP 01</div><h3>Send your spreadsheet</h3><p>Upload your sheet or CSV — or just describe the manual work. Takes 5 minutes.</p><div class="hw2-chips"><span>.xlsx</span><span>.csv</span><span>Google Sheets</span></div></div></div>
-   <div class="hw2-col"><span class="hw2-time">WITHIN 24 HRS</span><div class="hw2-node" aria-hidden="true"></div><div class="hw2-stem" aria-hidden="true"></div><div class="hw2-sc"><div class="hw2-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div class="hw2-n">STEP 02</div><h3>Get a fixed quote</h3><p>One fixed price (from $450), a 2-min Loom walkthrough of the plan, and a payment link.</p><div class="hw2-chips"><span>From $450</span><span>▶ 2-min Loom</span><span>Pay link</span></div></div></div>
-   <div class="hw2-col"><span class="hw2-time">IN DAYS</span><div class="hw2-node" aria-hidden="true"></div><div class="hw2-stem" aria-hidden="true"></div><div class="hw2-sc"><div class="hw2-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></div><div class="hw2-n">STEP 03</div><h3>Your software goes live</h3><p>Your custom web app is live for your team — with the full source code handed over.</p><div class="hw2-chips"><span>Live in days</span><span>Full source code</span></div></div></div>
+   <div class="hw2-col"><span class="hw2-time">DAY 0</span><div class="hw2-node" aria-hidden="true"></div><div class="hw2-stem" aria-hidden="true"></div><div class="hw2-sc"><div class="hw2-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><div class="hw2-n">STEP 01</div><h3>Send your spreadsheet</h3><p>Share the messy sheet you're fighting plus a quick note on what your team needs.</p><div class="hw2-chips"><span>.xlsx</span><span>.csv</span><span>Google Sheets</span></div></div></div>
+   <div class="hw2-col"><span class="hw2-time">WITHIN 24 HRS</span><div class="hw2-node" aria-hidden="true"></div><div class="hw2-stem" aria-hidden="true"></div><div class="hw2-sc"><div class="hw2-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div class="hw2-n">STEP 02</div><h3>Get a first-draft preview + fixed quote</h3><p>We send you an interactive first-draft preview of your dashboard/software plus your exact fixed price. Like what you see? Pay to green-light the full build. Don't love it? Walk away paying $0.</p><div class="hw2-chips"><span>First-draft preview</span><span>Fixed quote from $450</span><span>$0 if you walk away</span></div></div></div>
+   <div class="hw2-col"><span class="hw2-time">IN DAYS</span><div class="hw2-node" aria-hidden="true"></div><div class="hw2-stem" aria-hidden="true"></div><div class="hw2-sc"><div class="hw2-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></div><div class="hw2-n">STEP 03</div><h3>Your software goes live</h3><p>We finish the build, connect your real data, deploy it for your team, and hand over 100% of the source code.</p><div class="hw2-chips"><span>Live in days</span><span>Full source code</span></div></div></div>
   </div>
   <div class="hw2-guar"><div class="hw2-lbl">ZERO-FRICTION<br>GUARANTEE</div><div class="hw2-it"><b>0</b><span>discovery calls</span></div><div class="hw2-it"><b>0</b><span>surprise invoices</span></div><div class="hw2-it"><b>100%</b><span>source code ownership</span></div></div>
 </div></section>
@@ -2800,8 +2874,8 @@ table.an-jt td.lockcell{font-family:var(--mono);color:#94a3b8;font-weight:500}
       <div class="eyebrow"><span class="sl"></span>Why WeBuildWhat</div>
       <h2>An AI developer agency, <span class="dim">built around one job.</span></h2>
       <p class="wy3-manifesto">We turn the messy spreadsheets holding your business back into clean custom web software you actually own.</p>
-      <a class="wy3-cta" href="#intake">Send your spreadsheet →</a>
-      <div class="wy3-note">Fixed quote in 24 hours · No sales calls</div>
+      <a class="wy3-cta" href="/start">Send your spreadsheet →</a>
+      <div class="wy3-note">First-draft preview + fixed quote in 24h · Pay only if you love it</div>
     </div>
     <div class="wy3-rows">
       <div class="wy3-card wy3-prow">
@@ -2861,6 +2935,29 @@ table.an-jt td.lockcell{font-family:var(--mono);color:#94a3b8;font-weight:500}
   </div>
 </div></section>
 
+<section id="founders"><div class="wrap">
+  <div class="fnd-grid">
+    <div class="fnd-photo">
+      <img src="assets/founders.webp" width="960" height="960" loading="lazy" decoding="async" alt="Jackson and Kenneth Foo, co-founders of WeBuildWhat">
+      <div class="fnd-badge">
+        <span class="fnd-badge-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#10b981"/><path d="M6 10.3l2.6 2.6L14.2 7.4" stroke="#052e16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="fnd-badge-tx"><b>Jackson &amp; Kenneth Foo</b><span>Co-Founders · WeBuildWhat · <br class="fnd-badge-br">Direct to Builders</span></div>
+      </div>
+    </div>
+    <div class="fnd-copy">
+      <div class="fnd-eyebrow"><span class="fnd-dot" aria-hidden="true"></span>The Founders</div>
+      <h2 class="fnd-h">Two brothers who<br><span class="fnd-muted">build your software.</span></h2>
+      <p class="fnd-p">We're Jackson and Kenneth. We start with how your business actually runs — the spreadsheets you're fighting every week and the hours your team loses copying numbers by hand.</p>
+      <p class="fnd-p">You work with us directly from first message to handover. No sales reps, no account managers, and no passing your project off to strangers.</p>
+      <div class="fnd-cards">
+        <div class="fnd-card"><b class="fnd-k fnd-em">Direct</b><span>You talk to the two builders shipping your app</span></div>
+        <div class="fnd-card"><b class="fnd-k">24h</b><span>First-draft preview + fixed quote before you pay a dollar</span></div>
+      </div>
+      <a class="fnd-link" href="/start">Send us your spreadsheet <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div></section>
+
 <section id="pricing"><div class="wrap">
   <div class="head center">
     <div><div class="eyebrow" style="justify-content:center"><span class="sl"></span>Pricing</div><h2>One offer.<br><span class="dim">One flat price.</span></h2></div>
@@ -2871,8 +2968,8 @@ table.an-jt td.lockcell{font-family:var(--mono);color:#94a3b8;font-weight:500}
       <h3>Your spreadsheet,<br>turned into custom web software.</h3>
       <div class="oprice"><span>Starting from</span><b>$450</b></div>
       <p class="odesc">Fixed price agreed upfront after reviewing your spreadsheet. Live in days, full code ownership, zero per-seat SaaS fees.</p>
-      <a class="btn acc" href="#intake">Send your spreadsheet →</a>
-      <div class="omicro">FIXED QUOTE WITHIN 24 HOURS · NO SALES CALLS</div>
+      <a class="btn acc" href="/start">Send your spreadsheet →</a>
+      <div class="omicro">FIRST-DRAFT PREVIEW + FIXED QUOTE IN 24H · PAY ONLY IF YOU LOVE IT</div>
     </div>
     <div class="offer-r">
       <div class="oh">Every build includes</div>
@@ -2881,46 +2978,17 @@ table.an-jt td.lockcell{font-family:var(--mono);color:#94a3b8;font-weight:500}
         <li><span class="chk">✓</span><div><b>Live in days</b><span>A working custom web dashboard delivered on a clear timeline.</span></div></li>
         <li><span class="chk">✓</span><div><b>Full code ownership</b><span>Source code and accounts handed over. You own it outright.</span></div></li>
         <li><span class="chk">✓</span><div><b>Zero per-seat SaaS fees</b><span>One-time build. No monthly per-user bill.</span></div></li>
-        <li><span class="chk">✓</span><div><b>100% async</b><span>Quote, Loom walkthrough and delivery, all in writing.</span></div></li>
+        <li><span class="chk">✓</span><div><b>100% async</b><span>First-draft preview, fixed quote and delivery, all in writing.</span></div></li>
       </ul>
     </div>
   </div>
 </div></section>
 
-<section id="intake"><div class="wrap">
-  <div class="intake">
-    <div class="intake-l">
-      <div class="eyebrow"><span class="sl"></span>Start async</div>
-      <h2>Send your<br><span class="dim">spreadsheet.</span></h2>
-      <p>Tell us about the spreadsheet or workflow you want turned into software. No call needed.</p>
-      <ol class="isteps">
-        <li><span>01</span>Send your spreadsheet or describe the workflow</li>
-        <li><span>02</span>Fixed quote + 2-minute Loom walkthrough + payment link within 24 hours</li>
-        <li><span>03</span>Working custom web software delivered in days</li>
-      </ol>
-    </div>
-    <form class="iform" id="intakeForm" novalidate>
-      <div class="frow">
-        <label>Name<input name="name" type="text" placeholder="Your name" required autocomplete="name"></label>
-        <label>Email<input name="email" type="email" placeholder="you@company.com" required autocomplete="email"></label>
-      </div>
-      <label>Industry<input name="industry" type="text" placeholder="e.g. Home services, logistics"></label>
-      <label>Spreadsheet or workflow summary<textarea name="summary" rows="5" placeholder="Which sheets or CSVs do you use today, and what should the software show or do?" required></textarea></label>
-      <label class="file">Spreadsheet or CSV (optional)<input name="file" type="file" accept=".xlsx,.xls,.csv,.ods,.numbers"><span class="fname2" id="fname">No file selected</span></label>
-      <div class="ferr" id="ferr" hidden>Please add your name, a valid email and a short summary.</div>
-      <button class="btn acc block" type="submit">Send for a fixed quote →</button>
-      <div class="fnote">Async only · Fixed quote within 24 hours · Zero sales calls</div>
-    </form>
-    <div class="idone" id="idone" hidden>
-      <div class="ok"><i>✓</i></div>
-      <h3>Your brief is ready, <span id="dname"></span>.</h3>
-      <p id="dmsg"></p>
-      <div class="dsum" id="dsum"></div>
-      <div class="dactions">
-        <button class="btn acc" type="button" id="copyBrief">Copy brief</button>
-        <button class="btn ghost" type="button" id="resetForm">Edit brief</button>
-      </div>
-    </div>
+<section id="intake" class="fcta"><div class="wrap">
+  <div class="fcta-in">
+    <h2>Ready to see your spreadsheet as software?</h2>
+    <p>Free first-draft preview + fixed quote in 24h · Pay $0 unless you love it</p>
+    <a class="btn acc" href="/start">Send your spreadsheet →</a>
   </div>
 </div></section>
 
@@ -2932,8 +3000,8 @@ table.an-jt td.lockcell{font-family:var(--mono);color:#94a3b8;font-weight:500}
   </div>
   <div class="qs">
     <div class="q open"><div class="qh"><span class="n">01</span>What does Spreadsheet-to-Software include?<span class="ic">×</span></div><div class="qa">Reviewing your spreadsheet, designing and building your custom web dashboard, deploying it, and handing over the full source code. Your fixed price is agreed upfront after we review your spreadsheet.</div></div>
-    <div class="q open"><div class="qh"><span class="n">02</span>How much does it cost?<span class="ic">×</span></div><div class="qa">Spreadsheet-to-Software starts from $450. The exact fixed price depends on your spreadsheet and workflow, and you get it in writing within 24 hours of sending it.</div></div>
-    <div class="q open"><div class="qh"><span class="n">03</span>Do I need to get on a call?<span class="ic">×</span></div><div class="qa">No. The whole process is async: you send your spreadsheet, we reply within 24 hours with a fixed quote, a 2-minute Loom walkthrough and a payment link, and we deliver in days.</div></div>
+    <div class="q open"><div class="qh"><span class="n">02</span>How much does it cost?<span class="ic">×</span></div><div class="qa">Spreadsheet-to-Software starts from $450. Within 24 hours of sending it, you get an interactive first-draft preview and your exact fixed price in writing. Like what you see? Pay to green-light the build. Don't love it? Walk away paying $0.</div></div>
+    <div class="q open"><div class="qh"><span class="n">03</span>Do I need to get on a call?<span class="ic">×</span></div><div class="qa">No. The whole process is async: you send your spreadsheet, we reply within 24 hours with an interactive first-draft preview and your fixed quote. Like what you see? Pay to green-light the build. Don't love it? Walk away paying $0. Then we deliver in days.</div></div>
     <div class="q open"><div class="qh"><span class="n">04</span>What if I don't have a tidy spreadsheet?<span class="ic">×</span></div><div class="qa">That's fine. Messy sheets, CSV exports and manual trackers are exactly what we work with, and you can simply describe the workflow instead.</div></div>
     <div class="q open"><div class="qh"><span class="n">05</span>Will I own the code?<span class="ic">×</span></div><div class="qa">Yes. You own the software outright, including the full source code. There are no per-seat SaaS fees.</div></div>
     <div class="q open"><div class="qh"><span class="n">06</span>How quickly will it be live?<span class="ic">×</span></div><div class="qa">Most builds go live in days. Your delivery date is confirmed with your fixed quote.</div></div>
@@ -2943,8 +3011,8 @@ table.an-jt td.lockcell{font-family:var(--mono);color:#94a3b8;font-weight:500}
 <div class="cta">
   <div style="position:relative;z-index:2">
     <h2>Still running on<br><span class="dim">spreadsheets?</span></h2>
-    <p>Send your spreadsheet and get a fixed quote, a 2-minute Loom walkthrough and a payment link within 24 hours. Zero sales calls.</p>
-    <div class="ctas"><a class="btn acc" href="#intake">Send your spreadsheet →</a><a class="btn ghost" href="#work">See the showcases</a></div>
+    <p>Send your spreadsheet and get an interactive first-draft preview and your fixed quote within 24 hours. Like what you see? Pay to green-light the build. Don't love it? Walk away paying $0. Zero sales calls.</p>
+    <div class="ctas"><a class="btn acc" href="/start">Send your spreadsheet →</a><a class="btn ghost" href="#work">See the showcases</a></div>
   </div>
 </div>
 
@@ -2955,32 +3023,6 @@ table.an-jt td.lockcell{font-family:var(--mono);color:#94a3b8;font-weight:500}
   </div>
   <div class="fbot"><span>© 2026 WeBuildWhat. All rights reserved.</span><span>Fixed-price builds from $450 · No sales calls.</span></div>
 </div></footer>
-
-<script>
-(function(){
-  var f=document.getElementById('intakeForm'), done=document.getElementById('idone'), err=document.getElementById('ferr');
-  var fileInput=f.querySelector('input[type=file]'), fname=document.getElementById('fname'), brief='';
-  fileInput.addEventListener('change',function(){fname.textContent=fileInput.files[0]?fileInput.files[0].name:'No file selected';});
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var d=new FormData(f), name=(d.get('name')||'').trim(), email=(d.get('email')||'').trim(), ind=(d.get('industry')||'').trim(), sum=(d.get('summary')||'').trim();
-    var okEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if(!name||!okEmail||!sum){err.hidden=false;return;}
-    err.hidden=true;
-    var file=fileInput.files[0]?fileInput.files[0].name:'';
-    brief='WeBuildWhat — Spreadsheet-to-Software brief\n\nName: '+name+'\nEmail: '+email+'\nIndustry: '+(ind||'—')+'\nSpreadsheet / workflow:\n'+sum+(file?'\n\nFile to attach: '+file:'');
-    document.getElementById('dname').textContent=name.split(' ')[0];
-    document.getElementById('dsum').textContent=brief;
-    document.getElementById('dmsg').textContent='Nothing has been sent from this website yet. Copy the brief below'+(file?' and attach '+file:' along with your spreadsheet or CSV')+' and send it to us by DM on X (@JacksonOnAds). You\'ll get a fixed quote, a 2-minute Loom walkthrough and a payment link within 24 hours.';
-    f.hidden=true; done.hidden=false;
-  });
-  document.getElementById('copyBrief').addEventListener('click',function(){
-    var b=this; (navigator.clipboard?navigator.clipboard.writeText(brief):Promise.reject()).then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy brief';},2000);},function(){});
-  });
-  document.getElementById('resetForm').addEventListener('click',function(){done.hidden=true;f.hidden=false;});
-})();
-</script>
-
 
 <script>
 (function(){

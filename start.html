@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeBuildWhat — Start your free preview</title>
+<meta name="description" content="Tell us about the software you wish you had. Free first-draft preview + fixed quote within 24 hours. You only pay if you love the preview.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23070808'/><text x='16' y='23' font-family='sans-serif' font-weight='700' font-size='20' fill='%2322d3ee' text-anchor='middle'>w</text></svg>">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url('/assets/fonts/bricolage.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Geist';src:url('/assets/fonts/geist.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url('/assets/fonts/geist-mono.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#111216;--fg:#f4f4f5;--fg-2:#d4d4d8;--muted:#9ca3af;--faint:#6b7280;--em:#10b981;--em-2:#34d399;--display:'Bricolage Grotesque','Geist',system-ui,sans-serif;--sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--bg)}
+body{color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{display:block}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.06);z-index:20}
+.progress i{display:block;height:100%;width:20%;background:var(--em);transition:width .45s cubic-bezier(.4,0,.2,1)}
+.brand{position:fixed;top:30px;left:40px;font-weight:700;font-size:17px;letter-spacing:-.04em;color:#e5e7eb;opacity:.85;text-decoration:none;z-index:10}
+.brand b{color:var(--em-2);font-weight:700}
+.close{position:fixed;top:26px;right:36px;display:flex;align-items:center;gap:10px;color:var(--faint);font-size:13px;background:none;border:0;text-decoration:none;z-index:10}
+.close .x{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--muted);transition:background .15s,color .15s}
+.close:hover .x{background:rgba(255,255,255,.06);color:#e5e7eb}
+.stage{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:96px 24px 96px}
+.q{width:660px;max-width:660px;padding-bottom:24px;display:none}
+body[data-step="1"] .s1,body[data-step="2"] .s2,body[data-step="3"] .s3,body[data-step="4"] .s4,body[data-step="5"] .s5,body[data-step="done"] .sd{display:block}
+.q.on{animation:rise .38s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.q.back.on{animation-name:fall}
+@keyframes fall{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.q.on{animation:none}.progress i{transition:none}}
+.step{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--em-2);margin-bottom:12px}
+.step svg{margin-top:1px}
+h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.15;letter-spacing:-.025em;color:#fafafa}
+.sub{margin-top:12px;font-size:17px;line-height:1.5;color:var(--muted)}
+.answer{margin-top:36px}
+.ta{display:block;width:100%;resize:none;overflow:hidden;background:transparent;border:0;border-bottom:1.5px solid rgba(255,255,255,.18);color:var(--fg);font-family:var(--sans);font-size:24px;line-height:1.4;padding:8px 2px 12px;outline:none;min-height:56px;transition:border-color .15s}
+.ta::placeholder,.uline::placeholder{color:#5b6270}
+.ta:focus,.uline:focus{border-bottom-color:var(--em-2)}
+.uline{display:block;width:100%;background:transparent;border:0;border-bottom:1.5px solid rgba(255,255,255,.18);color:var(--fg);font-family:var(--sans);font-size:22px;padding:10px 2px 12px;outline:none;transition:border-color .15s}
+.uline.link{margin-top:30px;font-size:20px}
+.orline{margin-top:28px;font-size:13px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+.skip{display:inline-block;margin-top:22px;font-size:14px;color:var(--muted);text-decoration:underline;text-decoration-color:rgba(156,163,175,.45);text-underline-offset:4px;background:none;border:0;padding:0}
+.skip:hover{color:#e5e7eb}
+.drop{position:relative;min-height:150px;border:1.5px dashed rgba(255,255,255,.18);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--fg-2);transition:.15s;padding:20px;text-align:center;cursor:pointer}
+.drop:hover,.drop:focus-visible{border-color:rgba(52,211,153,.55);background:rgba(16,185,129,.04);outline:none}
+.drop.over{border-color:var(--em);background:rgba(16,185,129,.10)}
+.drop .ic{color:var(--em-2)}
+.drop .prompt{display:flex;flex-direction:column;align-items:center;gap:12px}
+.drop .prompt{display:flex;flex-direction:column;align-items:center;gap:12px}
+.drop span{font-size:16px}
+.drop span u{text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
+.drop input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.picked{display:none;align-items:center;gap:12px;max-width:100%}
+.drop.has .prompt{display:none}
+.drop.has .picked{display:flex}
+.picked .fn{font-size:16px;color:#fafafa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:440px}
+.picked .fs{font-size:13px;color:var(--faint)}
+.rm{flex:none;width:30px;height:30px;border-radius:7px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--muted);display:grid;place-items:center}
+.rm:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;padding:13px 16px 13px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.025);color:#d4d4d8;font-size:17px;text-align:left;transition:border-color .15s,background .15s}
+.opt:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.045)}
+.key{flex:none;width:26px;height:26px;border-radius:5px;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-family:var(--sans);font-size:12.5px;font-weight:600;color:#a8a8b3}
+.opt.sel .key{border-color:rgba(52,211,153,.6);color:var(--em-2)}
+.opt .t{flex:1}
+.opt .ck{flex:none;width:20px;height:20px;color:var(--em-2);opacity:0}
+.opt.sel{border-color:var(--em)!important;background:rgba(16,185,129,.14)!important;color:#fff;box-shadow:0 0 0 1px var(--em) inset}
+.opt.sel .ck{opacity:1}
+.fields{display:flex;flex-direction:column;gap:30px}
+.f label{display:block;font-size:14px;color:var(--muted);margin-bottom:2px}
+.f label span{color:var(--faint)}
+.actions{margin-top:36px;display:flex;align-items:center;gap:14px}
+.ok{height:42px;padding:0 20px;border-radius:7px;border:0;background:var(--em);color:#052e16;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;transition:background .15s}
+.ok:hover{background:var(--em-2)}
+.ok.big{height:50px;padding:0 26px;font-size:17px}
+.ok[disabled]{opacity:.6;cursor:default}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(5,46,22,.3);border-top-color:#052e16;animation:spin .7s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:1.6s}}
+#submitErr{margin-top:14px}
+.enter{font-size:13px;color:var(--faint)}
+.enter b{font-weight:500;color:var(--muted)}
+.err{display:none;margin-top:14px;font-size:14px;color:#fca5a5}
+.err.on{display:block}
+.nav{position:fixed;right:36px;bottom:28px;display:flex;gap:2px;border-radius:7px;overflow:hidden;z-index:10}
+.nav button{width:36px;height:34px;border:0;background:rgba(16,185,129,.16);color:var(--em-2);display:grid;place-items:center}
+.nav button:hover:not([disabled]){background:rgba(16,185,129,.28)}
+.nav button[disabled]{background:rgba(255,255,255,.04);color:#4b5563;cursor:default}
+.sd{text-align:center}
+.sd .tick{width:56px;height:56px;border-radius:50%;margin:0 auto 26px;display:grid;place-items:center;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.45);color:var(--em-2)}
+.sd h1{font-size:32px}
+.sd .back{display:inline-block;margin-top:34px;font-size:15px;color:var(--muted);text-decoration:none}
+.sd .back:hover{color:#e5e7eb}
+@media (max-width:720px){
+  .brand{top:22px;left:20px;font-size:16px}
+  .close{top:18px;right:16px}
+  .close .esc{display:none}
+  .stage{align-items:flex-start;padding:92px 20px 104px}
+  h1,.sd h1{font-size:27px}
+  .sub{font-size:15.5px}
+  .ta{font-size:20px}
+  .uline{font-size:19px}
+  .uline.link{font-size:18px}
+  .opt{font-size:16px;padding:12px 14px 12px 10px}
+  .nav{right:16px;bottom:16px}
+  .picked .fn{max-width:200px}
+  .enter{display:none}
+}
+</style></head>
+<body data-step="1">
+<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"><i id="pbar"></i></div>
+<a class="brand" href="/" aria-label="WeBuildWhat home">webuild<b>what.</b></a>
+<a class="close" href="/" id="closeBtn"><span class="esc">Esc</span><span class="x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></a>
+
+<main class="stage">
+  <!-- STEP 1 -->
+  <section class="q s1" data-q="1">
+    <div class="step">1 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <h1 id="q1">What is the software you wish you had for your business right now?</h1>
+    <p class="sub">Example: "I want a simple dashboard where I can see all active jobs, who's assigned to each one, and our real profit this week."</p>
+    <div class="answer">
+      <textarea class="ta" id="a1" rows="1" placeholder="Type your answer here..." aria-labelledby="q1"></textarea>
+      <div class="err" id="e1">Please type a short answer to continue.</div>
+    </div>
+    <div class="actions"><button class="ok" type="button" data-next>OK <svg width="15" height="15" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg></button><span class="enter">press <b>Enter ↵</b></span></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="q s2" data-q="2">
+    <div class="step">2 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <h1 id="q2">What problem do you wish this software could solve for you?</h1>
+    <p class="sub">Example: "My team spends hours updating 4 different spreadsheets every week, formulas keep breaking, and I'm chasing job updates on WhatsApp."</p>
+    <div class="answer">
+      <textarea class="ta" id="a2" rows="1" placeholder="Type your answer here..." aria-labelledby="q2"></textarea>
+      <div class="err" id="e2">Please type a short answer to continue.</div>
+    </div>
+    <div class="actions"><button class="ok" type="button" data-next>OK <svg width="15" height="15" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg></button><span class="enter">press <b>Enter ↵</b></span></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="q s3" data-q="3">
+    <div class="step">3 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <h1 id="q3">Who is this software for?</h1>
+    <div class="answer opts" role="radiogroup" aria-labelledby="q3">
+      <button class="opt" type="button" role="radio" aria-checked="false" data-k="A"><span class="key">A</span><span class="t">Just me</span><svg class="ck" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg></button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-k="B"><span class="key">B</span><span class="t">My internal team (2–10 people)</span><svg class="ck" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg></button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-k="C"><span class="key">C</span><span class="t">A bigger internal team (11–30+ people)</span><svg class="ck" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg></button>
+      <button class="opt" type="button" role="radio" aria-checked="false" data-k="D"><span class="key">D</span><span class="t">My team + our clients</span><svg class="ck" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg></button>
+    </div>
+    <div class="err" id="e3">Please choose one option to continue.</div>
+    <div class="actions"><button class="ok" type="button" data-next>OK <svg width="15" height="15" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg></button><span class="enter">press <b>Enter ↵</b></span></div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="q s4" data-q="4">
+    <div class="step">4 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <h1 id="q4">Share a sample of the spreadsheet you want to turn into software</h1>
+    <p class="sub">Drop an .xlsx / .csv file or paste a Google Sheet link. Feel free to hide or swap out any sensitive names or numbers first.</p>
+    <div class="answer">
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop a spreadsheet or click to upload">
+        <input type="file" id="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv">
+        <div class="prompt">
+          <svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          <span>Drop .xlsx or .csv here, or <u>click to upload</u></span>
+        </div>
+        <div class="picked">
+          <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+          <span class="fn" id="fname"></span><span class="fs" id="fsize"></span>
+          <button class="rm" type="button" id="fremove" aria-label="Remove file"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+      </div>
+      <div class="orline">or</div>
+      <input class="uline link" id="a4link" type="url" inputmode="url" placeholder="Paste a Google Sheet link..." aria-label="Google Sheet link" style="margin-top:12px">
+      <div class="err" id="e4">Please choose an .xlsx, .xls or .csv file.</div>
+      <div><button class="skip" type="button" id="skip4">No sheet handy right now — skip</button></div>
+    </div>
+    <div class="actions"><button class="ok" type="button" data-next>OK <svg width="15" height="15" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg></button><span class="enter">press <b>Enter ↵</b></span></div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="q s5" data-q="5">
+    <div class="step">5 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <h1 id="q5">Where should we send your free 24-hour preview + fixed quote?</h1>
+    <p class="sub">You only pay if you love the preview. Zero sales calls.</p>
+    <form class="answer fields" id="contactForm" novalidate>
+      <div class="f"><label for="cName">Your name</label><input class="uline" id="cName" name="name" type="text" autocomplete="name" placeholder="Type your answer here..."></div>
+      <div class="f"><label for="cEmail">Work email</label><input class="uline" id="cEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+      <div class="f"><label for="cPhone">WhatsApp or phone <span>(optional)</span></label><input class="uline" id="cPhone" name="phone" type="tel" autocomplete="tel" placeholder="+60 ..."></div>
+      <div class="err" id="e5" style="margin-top:0">Please add your name and a valid work email.</div>
+    </form>
+    <div class="actions"><button class="ok big" type="button" id="submitBtn">Get my free preview <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="enter">press <b>Enter ↵</b></span></div>
+    <div class="err" id="submitErr" role="alert" aria-live="assertive"></div>
+  </section>
+
+  <!-- DONE -->
+  <section class="q sd" data-q="done" aria-live="polite">
+    <div class="tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>Got it — Jackson &amp; Kenneth are on it. Your free first-draft preview + fixed quote will land within 24 hours.</h1>
+    <a class="back" href="/">← Back to WeBuildWhat</a>
+  </section>
+</main>
+
+<div class="nav" id="navArrows">
+  <button type="button" id="up" aria-label="Previous question" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button type="button" id="down" aria-label="Next question"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+</div>
+
+<script>
+(function(){
+  var body=document.body, pbar=document.getElementById('pbar'), pwrap=document.querySelector('.progress');
+  var up=document.getElementById('up'), down=document.getElementById('down');
+  var cur=1, skipped4=false, file=null;
+  var data={software:'',problem:'',audience:'',audienceKey:'',fileName:'',sheetLink:'',sheetSkipped:false,name:'',email:'',phone:''};
+  var PROG={1:20,2:40,3:60,4:80,5:100,done:100};
+
+  function grow(t){ t.style.height='auto'; t.style.height=Math.max(56,t.scrollHeight)+'px'; }
+  document.querySelectorAll('.ta').forEach(function(t){ t.addEventListener('input',function(){grow(t);}); });
+
+  function show(n, back){
+    cur=n; body.dataset.step=String(n);
+    document.querySelectorAll('.q').forEach(function(q){ q.classList.remove('on','back'); });
+    var s=document.querySelector('.q[data-q="'+n+'"]'); s.classList.add('on'); if(back) s.classList.add('back');
+    pbar.style.width=PROG[n]+'%'; pwrap.setAttribute('aria-valuenow',PROG[n]);
+    var isNum=typeof n==='number';
+    document.getElementById('navArrows').style.display = n==='done' ? 'none' : '';
+    up.disabled = !isNum || n===1;
+    down.disabled = !isNum || n===5;
+    setTimeout(function(){
+      var f = n===1?document.getElementById('a1'): n===2?document.getElementById('a2'): n===4?null: n===5?document.getElementById('cName'):null;
+      if(f) f.focus({preventScroll:true});
+    },60);
+    window.scrollTo(0,0);
+  }
+
+  function err(id,on){ document.getElementById(id).classList.toggle('on',!!on); }
+
+  function validate(n){
+    if(n===1){ var v=document.getElementById('a1').value.trim(); err('e1',!v); if(!v) return false; data.software=v; return true; }
+    if(n===2){ var w=document.getElementById('a2').value.trim(); err('e2',!w); if(!w) return false; data.problem=w; return true; }
+    if(n===3){ var ok=!!data.audienceKey; err('e3',!ok); return ok; }
+    if(n===4){ data.sheetLink=document.getElementById('a4link').value.trim(); data.fileName=file?file.name:''; data.sheetSkipped = !(file||data.sheetLink); return true; }
+    if(n===5) return validateContact();
+    return true;
+  }
+  function validateContact(){
+    var name=document.getElementById('cName').value.trim(), email=document.getElementById('cEmail').value.trim();
+    var okEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if(!name||!okEmail){ err('e5',true); return false; }
+    err('e5',false);
+    data.name=name; data.email=email; data.phone=document.getElementById('cPhone').value.trim();
+    return true;
+  }
+
+  function next(){
+    if(cur==='done') return;
+    if(cur===5){ submit(); return; }
+    if(!validate(cur)) return;
+    show(cur+1,false);
+  }
+  function prev(){ if(typeof cur!=='number'||cur<=1) return; show(cur-1,true); }
+
+  document.querySelectorAll('[data-next]').forEach(function(b){ b.addEventListener('click',next); });
+  up.addEventListener('click',prev); down.addEventListener('click',next);
+
+  // Step 3 options
+  var opts=[].slice.call(document.querySelectorAll('.opt'));
+  function pick(k){
+    opts.forEach(function(o){ var on=o.dataset.k===k; o.classList.toggle('sel',on); o.setAttribute('aria-checked',on?'true':'false'); if(on){ data.audienceKey=k; data.audience=o.querySelector('.t').textContent.trim(); } });
+    err('e3',false);
+  }
+  opts.forEach(function(o){ o.addEventListener('click',function(){ pick(o.dataset.k); }); });
+
+  // Step 4 dropzone
+  var drop=document.getElementById('drop'), fileInput=document.getElementById('file');
+  function fmtSize(b){ return b<1024?b+' B': b<1048576?(b/1024).toFixed(0)+' KB':(b/1048576).toFixed(1)+' MB'; }
+  var MAX_FILE=3*1024*1024, e4=document.getElementById('e4');
+  function fileErr(msg){ e4.textContent=msg; e4.classList.add('on'); }
+  function setFile(f){
+    if(!f) return;
+    if(!/\.(xlsx|xls|csv)$/i.test(f.name)){ fileInput.value=''; fileErr('Please choose an .xlsx, .xls or .csv file.'); return; }
+    if(f.size>MAX_FILE){ fileInput.value=''; fileErr('That file is '+fmtSize(f.size)+' — over the 3 MB limit. Please upload a smaller spreadsheet or paste a Google Sheet link instead.'); return; }
+    err('e4',false); file=f; skipped4=false;
+    document.getElementById('fname').textContent=f.name; document.getElementById('fsize').textContent=fmtSize(f.size);
+    drop.classList.add('has');
+  }
+  function clearFile(){ file=null; fileInput.value=''; drop.classList.remove('has'); }
+  drop.addEventListener('click',function(e){ if(e.target.closest('#fremove')) return; if(drop.classList.contains('has')) return; fileInput.click(); });
+  drop.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&!drop.classList.contains('has')){ e.preventDefault(); fileInput.click(); } });
+  fileInput.addEventListener('change',function(){ setFile(fileInput.files[0]); });
+  document.getElementById('fremove').addEventListener('click',function(e){ e.stopPropagation(); clearFile(); });
+  ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop',function(e){ var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]; if(f) setFile(f); });
+  document.addEventListener('dragover',function(e){ e.preventDefault(); });
+  document.addEventListener('drop',function(e){ e.preventDefault(); });
+  document.getElementById('a4link').addEventListener('input',function(){ skipped4=false; });
+  document.getElementById('skip4').addEventListener('click',function(){ skipped4=true; clearFile(); document.getElementById('a4link').value=''; data.sheetSkipped=true; data.fileName=''; data.sheetLink=''; show(5,false); });
+
+  // Keyboard
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ location.href='/'; return; }
+    if(cur==='done') return;
+    if(cur===3 && !e.metaKey && !e.ctrlKey && !e.altKey && /^[a-dA-D]$/.test(e.key)){ pick(e.key.toUpperCase()); return; }
+    if(e.key==='Enter'){
+      var t=e.target;
+      if(t && t.tagName==='TEXTAREA' && e.shiftKey) return;
+      if(t && (t.id==='skip4' || t.id==='fremove' || t.id==='up' || t.id==='down' || t.classList.contains('close') || t.classList.contains('brand'))) return;
+      if(t===drop && !drop.classList.contains('has')) return;
+      e.preventDefault(); next();
+    }
+  });
+
+  // Submit — POST all 5 steps (+ optional spreadsheet as base64) to /api/intake.
+  // The confirmation screen only appears after the server responds HTTP 200.
+  var brief='';
+  var submitBtn=document.getElementById('submitBtn'), submitErr=document.getElementById('submitErr');
+  var BTN_HTML=submitBtn.innerHTML, sending=false;
+  var FALLBACK_ERR='Sorry — we couldn\u2019t send your request right now. Please check your connection and try again.';
+  function setSending(on){
+    sending=on; submitBtn.disabled=on;
+    submitBtn.innerHTML = on ? '<span class="spin" aria-hidden="true"></span>Sending...' : BTN_HTML;
+    submitBtn.setAttribute('aria-busy', on?'true':'false');
+  }
+  function showSubmitErr(msg){ submitErr.textContent=msg||FALLBACK_ERR; submitErr.classList.add('on'); }
+  function readAsBase64(f){
+    return new Promise(function(resolve,reject){
+      var r=new FileReader();
+      r.onload=function(){ var s=String(r.result||''); var i=s.indexOf('base64,'); resolve(i>=0?s.slice(i+7):''); };
+      r.onerror=function(){ reject(r.error||new Error('read failed')); };
+      r.readAsDataURL(f);
+    });
+  }
+  async function submit(){
+    if(sending) return;
+    if(!validateContact()) return;
+    submitErr.classList.remove('on');
+    data.sheetLink=document.getElementById('a4link').value.trim(); data.fileName=file?file.name:'';
+    var sheet = data.fileName ? 'File: '+data.fileName : data.sheetLink ? 'Link: '+data.sheetLink : 'Skipped — no sheet shared yet';
+    brief='WeBuildWhat — Spreadsheet-to-Software brief\n\n'
+      +'Name: '+data.name+'\nEmail: '+data.email+'\nWhatsApp / phone: '+(data.phone||'—')
+      +'\n\nSoftware they wish they had:\n'+data.software
+      +'\n\nProblem to solve:\n'+data.problem
+      +'\n\nWho it is for: '+(data.audience||'—')
+      +'\n\nSpreadsheet sample: '+sheet;
+    setSending(true);
+    try{
+      var filePayload=null;
+      if(file){
+        if(file.size>MAX_FILE){ throw {msg:'Your spreadsheet is over 3 MB. Please go back to step 4 and upload a smaller file or paste a Google Sheet link.'}; }
+        var b64=await readAsBase64(file);
+        filePayload={filename:file.name, mimeType:file.type||'', base64:b64};
+      }
+      var payload={
+        softwareWish:data.software,
+        problemToSolve:data.problem,
+        whoIsItFor:data.audience||'',
+        sheetUrl:data.sheetLink||'',
+        name:data.name,
+        email:data.email,
+        phone:data.phone||'',
+        file:filePayload
+      };
+      var res;
+      try{
+        res=await fetch('/api/intake',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      }catch(_){ throw {msg:FALLBACK_ERR}; }
+      var json=null; try{ json=await res.json(); }catch(_){}
+      if(!(res.ok && res.status===200)){
+        throw {msg:(json&&typeof json.error==='string'&&json.error)||FALLBACK_ERR};
+      }
+      try{ sessionStorage.setItem('wbw_start_brief', brief); sessionStorage.setItem('wbw_start_data', JSON.stringify(data)); }catch(_){}
+      setSending(false);
+      show('done',false);
+    }catch(e){
+      setSending(false);
+      showSubmitErr(e&&e.msg);
+    }
+  }
+  submitBtn.addEventListener('click',submit);
+  document.getElementById('contactForm').addEventListener('submit',function(e){ e.preventDefault(); submit(); });
+
+  show(1,false);
+})();
+</script>
+</body></html>
