@@ -2466,6 +2466,140 @@ table.an-jt td.lockcell{font-family:var(--mono);color:#94a3b8;font-weight:500}
 html,body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-feature-settings:'cv11','ss01','tnum'}
 input,textarea,select,button{font-feature-settings:inherit}
 h1,h2,h3,.fnd-h,.logo,.logo b,.fnd-k{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-weight:750;letter-spacing:-0.038em;font-feature-settings:'cv11','ss01'}
+
+/* ===== WB-12: mobile-only compact hero Before/After + What We Fix visuals (<=768px; desktop untouched) ===== */
+@media (max-width:768px){
+ /* --- Hero Before: header + 5 data rows, compact chrome, overlays docked in the lower band --- */
+ .ba .panel.messy{height:364px!important}
+ .wxl{left:6px!important;right:6px!important;top:6px!important;bottom:6px!important}
+ .wxl .tbar{height:26px!important;flex-basis:26px!important;font-size:10.5px!important}
+ .wxl .ribbon{height:20px!important;flex-basis:20px!important;font-size:10px!important}
+ .wxl table tr:nth-child(n+8){display:none!important}
+ .wxl table tr td{height:24px!important}
+ .wxl table tr:first-child td{height:18px!important}
+ .wxl .tabs{height:24px!important;flex-basis:24px!important;font-size:10px!important}
+ .wxl .tabs span{padding:3px 7px!important}
+ .bub.b2,.bub.b3{display:none!important}
+ .bub.b1{top:auto!important;bottom:36px!important;right:8px!important;max-width:136px!important;font-size:10.5px!important;padding:5px 8px 5px!important}
+ .bub.b1 .tm{display:none!important}
+ .csv2{left:8px!important;bottom:34px!important;width:150px!important}
+ .csv2 .cbar{height:20px!important;font-size:9.5px!important}
+ .csv2 .cgrid span{min-height:0!important;padding:2px 5px!important}
+ .csv2 .cgrid{font-size:9px!important}
+
+ /* --- Hero After: compact KPIs, chart + jobs table side by side, 4 job rows --- */
+ .appwin .chrome{height:28px!important}
+ .ahdr{height:34px!important}
+ .abody{padding:8px 9px 9px!important;gap:7px!important}
+ .k4{gap:6px!important}
+ .k4 .kpi{padding:6px 8px 5px!important}
+ .k4 .kpi .v{font-size:17px!important}
+ .split{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;gap:6px!important}
+ .split .pcard{padding:7px 7px!important}
+ .split .pcard .ph{font-size:9.5px!important;margin-bottom:4px!important}
+ .split .pcard .ph small{display:none!important}
+ .split .pcard .ph .leg{gap:5px!important;font-size:8.5px!important}
+ .split .bars{min-height:0!important;height:auto!important;flex:1 1 auto!important;gap:4px!important}
+ .split .bars .g i{width:6px!important}
+ .split .bars .g i.c{width:5px!important}
+ .split .bars .g{gap:1px!important}
+ .xl2{font-size:8px!important}
+ table.jt{font-size:10px!important}
+ table.jt th{font-size:8px!important;padding:2px 3px 4px!important;letter-spacing:.03em!important}
+ table.jt td{padding:4px 3px!important}
+ table.jt tr:nth-child(6){display:none!important}
+ table.jt .st{padding:1px 5px!important;font-size:8.5px!important}
+
+ /* --- What We Fix: tighter stage + description on mobile --- */
+ .a2-stage{padding:14px 12px 12px!important}
+ .a2-cap{margin-bottom:8px!important}
+ .a2-expin>div{padding:10px 12px 14px 16px!important}
+ .a2-exp p{font-size:14.5px!important;line-height:1.45!important}
+ .a2-exp ul{gap:6px!important;margin-top:10px!important}
+ .a2-exp li{font-size:13.5px!important}
+ .an1,.an3,.an5{min-height:0!important;height:318px!important;flex:none!important}
+ .an1 .an-win,.an3 .an-win,.an5 .an-win{height:100%!important}
+ .an-bar{height:28px!important}
+
+ /* panel 01: 4 crisp rows, smart column widths so client names never clip */
+ .an1 .an-sheet{grid-template-columns:42px minmax(0,1fr) 60px 76px!important;grid-auto-rows:minmax(30px,1fr)!important;font-size:11px!important}
+ .an1 .an-sheet .c{padding:0 6px!important}
+ .an1 .an-sheet .c:nth-child(n+21){display:none!important}
+ .an1 .an-xlfoot{height:22px!important}
+ .an1 .an-appbody{padding:8px 8px!important;gap:7px!important}
+ .an1 .an-kpis{gap:5px!important}
+ .an1 .an-kpi{padding:5px 6px!important}
+ .an1 .an-kpi b{font-size:16px!important}
+ .an1 table.an-jt{font-size:11px!important;table-layout:fixed!important}
+ .an1 table.an-jt th,.an1 table.an-jt td{padding:5px 6px!important}
+ .an1 table.an-jt th:nth-child(1),.an1 table.an-jt td:nth-child(1){width:42px!important}
+ .an1 table.an-jt th:nth-child(3),.an1 table.an-jt td:nth-child(3){width:60px!important}
+ .an1 table.an-jt th:nth-child(4),.an1 table.an-jt td:nth-child(4){width:78px!important}
+ .an1 table.an-jt tbody tr:nth-child(5){display:none!important}
+ .an1 .an-pill{font-size:8.5px!important;padding:2px 6px!important}
+
+ /* panel 02 */
+ .an-files{gap:5px!important}
+ .an-fc{padding:6px 7px!important;gap:4px!important}
+ .an-fic{width:22px!important;height:26px!important}
+ .an-rail{height:30px!important}
+ .an-rep{min-height:0!important}
+ .an-rb{padding:8px 8px!important;gap:6px!important}
+ .an-chart{height:104px!important}
+ .an-bars{height:auto!important}
+
+ /* panel 03 */
+ .an-p3b{padding:8px 8px!important}
+ .an-views{min-height:0!important}
+ .an-view{min-height:0!important}
+
+ /* panel 04 */
+ .an-board{padding:8px 8px!important}
+ .an-job{padding:6px 8px!important}
+ .an-feed{padding:8px 8px 9px!important}
+ .an-toast{padding-top:6px!important;padding-bottom:6px!important}
+
+ /* panel 05 */
+ .an-p5b{padding:8px 8px!important}
+ .an-pj{padding:7px 9px!important}
+ /* hero before: lift overlays clear of the sheet tabs; hero after: give the jobs table room, drop chart legend */
+ .csv2{bottom:42px!important;width:166px!important}
+ .bub.b1{bottom:44px!important}
+ .split{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)!important}
+ .split .pcard:first-child .ph .leg{display:none!important}
+ /* panel 04 compact */
+ .an-bh{margin-bottom:4px!important}
+ .an-board{gap:5px!important}
+ .an-job{padding:5px 8px!important}
+ .an-feed{gap:5px!important;padding:7px 8px 8px!important}
+ .an-toast{padding:6px 8px!important}
+ .an-wawrap{min-height:26px!important;margin-top:2px!important}
+ .an-done{padding:6px 8px!important}
+ .an-toast p{font-size:11px!important}
+ .an-feed{padding-bottom:4px!important}
+ .csv2{width:190px!important}
+ .csv2 .cgrid{grid-template-columns:20px minmax(0,.8fr) minmax(0,1.5fr) minmax(0,.9fr)!important}
+ .csv2 .cgrid span{padding:2px 4px!important}
+ /* panel 04: slightly tighter board header/cards on small phones; hero after: chart title may wrap instead of clipping */
+ .an-board{padding:6px 8px!important}
+ .an-bh{margin-bottom:2px!important}
+ .split .pcard:first-child .ph span:first-child{white-space:normal!important;line-height:1.2}
+ .split .bars{gap:4px!important;overflow:hidden}
+ .split .bars .g:nth-child(n+6),.split .xl2 span:nth-child(n+6){display:none!important}
+ .split .bars .g i{width:6px!important}
+ .split .bars .g i.c{width:5px!important}
+ .split .xl2{font-size:7.5px!important;padding:0!important}
+ /* panel 05: full address-bar text on phones (was ellipsised) */
+ .an5 .an-url{max-width:80%!important}
+}
+@media (max-width:380px){
+ .an1 .an-sheet{grid-template-columns:38px minmax(0,1fr) 56px 72px!important}
+ .an1 .an-sheet .c{padding:0 5px!important}
+ .an1 table.an-jt th:nth-child(1),.an1 table.an-jt td:nth-child(1){width:38px!important}
+ .an1 table.an-jt th:nth-child(3),.an1 table.an-jt td:nth-child(3){width:56px!important}
+ .an1 table.an-jt th:nth-child(4),.an1 table.an-jt td:nth-child(4){width:74px!important}
+ .split .pcard .ph .leg{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -2588,8 +2722,8 @@ h1,h2,h3,.fnd-h,.logo,.logo b,.fnd-k{font-family:'Inter',-apple-system,BlinkMacS
 
 <section id="fix"><div class="wrap">
   <div class="head">
-    <div><div class="eyebrow"><span class="sl"></span>What we fix</div><h2>Which one<br><span class="dim">sounds like you?</span></h2></div>
-    <p class="lead">Click the headache that sounds like you to see how we fix it, in plain English.</p>
+    <div><div class="eyebrow"><span class="sl"></span>What we fix</div><h2>Does this sound<br><span class="dim">familiar?</span></h2></div>
+    <p class="lead">These headaches are common. They don't have to&nbsp;be.</p>
   </div>
   <div class="a2" id="a2">
    <div class="a2-acc" id="a2acc">
@@ -2798,10 +2932,8 @@ h1,h2,h3,.fnd-h,.logo,.logo b,.fnd-k{font-family:'Inter',-apple-system,BlinkMacS
 
 <section id="work"><div class="wrap">
   <div class="head">
-    <div><div class="eyebrow"><span class="sl"></span>Showcase</div><h2>Spreadsheet in.<br><span class="dim">Web dashboard out.</span></h2></div>
-    <p class="lead">Six desktop web dashboards, each built around a different industry's ops spreadsheet. Full sidebar, KPIs, charts and tables.</p>
+    <div><div class="eyebrow"><span class="sl"></span>Showcase</div><h2>From a whole lotta sheet<br><span class="dim">to scalable systems.</span></h2></div>
   </div>
-  <div class="note"><span class="sl"></span><div><b>About these builds:</b> concept builds that show the kind of custom web software we deliver, filled with sample data and generic business names. None of the figures are client results.</div></div>
   <div class="show">
     <article class="showcard">
       <div class="shot"><img src="assets/home-services-dispatch.webp" width="2000" height="1125" loading="eager" decoding="async" alt="Home Services web dashboard showcase: Dispatch board for crews, jobs and margins."></div>
@@ -2991,7 +3123,7 @@ h1,h2,h3,.fnd-h,.logo,.logo b,.fnd-k{font-family:'Inter',-apple-system,BlinkMacS
 
 <section id="intake" class="fcta"><div class="wrap">
   <div class="fcta-in">
-    <h2>Ready to see your spreadsheet as software?</h2>
+    <h2>Stop sheet-ing around. Start scaling.</h2>
     <p>Free first-draft preview + fixed quote in 24h · Pay $0 unless you love it</p>
     <a class="btn acc" href="/start">Send your spreadsheet →</a>
   </div>
